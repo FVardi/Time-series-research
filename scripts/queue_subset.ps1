@@ -21,10 +21,11 @@ $datasets = @("uea_basicmotions", "tfc_epilepsy", "ucr_acsf1", "uea_uwavegesture
               "ucr_refrigerationdevices", "cwru", "ucr_fordb", "forda", "uci_har", "tfc_ecg", "hust", "paderborn",
               "tfc_sleepeeg", "speech_commands_v2")
 $ssl = @("ts2vec", "tstcc", "tfc", "tfjepa")
-$skip = @("tfjepa_speech_commands_v2", "tfjepa_paderborn")  # none / run last
+$skip = @("tfjepa_speech_commands_v2", "tfjepa_paderborn",  # none / run last
+           "minirocket_tfc_sleepeeg")  # D281: its probe would take days and hold about 30 GB of RAM; not run for now
 $queues = @{
     gpu = @(foreach ($d in $datasets) { foreach ($m in $ssl) { if ("${m}_$d" -notin $skip) { "${m}_$d" } } }) + @("tfjepa_paderborn")
-    cpu = @(foreach ($d in $datasets) { "fft_$d"; "minirocket_$d" })
+    cpu = @(foreach ($d in $datasets) { foreach ($m in @("fft", "minirocket")) { if ("${m}_$d" -notin $skip) { "${m}_$d" } } })
 }
 
 $log = "runs\queue_subset_$Queue.log"

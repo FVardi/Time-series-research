@@ -121,6 +121,16 @@ def standardise(X, stats):
     return (X - stats["mean"]) / stats["std"]
 
 
+def standardise_in_place(X, stats):
+    """standardise(), written into X itself, so large inputs are not copied (D281: Speech Commands ran out of
+    memory). The same two float64 operations, so the same values; float64 only, as standardise() returns float64."""
+    if X.dtype != np.float64:
+        raise ValueError(f"standardise_in_place needs float64 windows, got {X.dtype}")
+    X -= stats["mean"]
+    X /= stats["std"]
+    return X
+
+
 def standardise_per_window(X):
     """Each window and channel z-scored with its own mean and SD (DSCN, Wang et al., 2019, Eq. 14;
     XJTU-SY, D232 item 3). Done in place, to avoid a second copy of large inputs; returns X."""

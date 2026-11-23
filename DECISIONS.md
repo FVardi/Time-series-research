@@ -37,6 +37,7 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D278 | 2026-11-20 | UWaveGestureLibrary: windows of the first 314 of 315 samples for every method, so TF-C and TF-JEPA run (both need an even length) | Accepted |
 | D279 | 2026-11-21 | Verify TF-C, TF-JEPA and FEI on SleepEEG → Epilepsy: harness adapters for pretraining, each paper's own downstream step, 5 seeds, in `studies/transfer_check/`; transfer stays parked for the benchmark | Accepted |
 | D280 | 2026-11-23 | Transfer checks (D279) with seed 0 only | Accepted |
+| D281 | 2026-11-23 | Failed subset runs: memory fixes without change of results (in-place standardisation, large arrays saved in parts, one process per Paderborn combination) and rerun; TF-JEPA on all 10 Paderborn combinations; MiniRocket on SleepEEG not run for now | Accepted |
 
 ## Entries
 
@@ -177,3 +178,17 @@ values with more).
 **Decision (user):** seed 0 only. A single run is compared with the published mean; its spread is not known.
 **Alternatives:** five seeds (about 14 h of GPU time for TF-C and TF-JEPA).
 **Consequences:** both configs; `tfc_ours.py` takes SD 0 for one seed (it gave NaN, so every check read "outside").
+
+## D281 — Restart of the failed subset runs (2026-11-23)
+**Status:** Accepted
+**Context:** Of the subset queue (D276): Speech Commands (TS2Vec, TS-TCC, TF-C, |FFT|, MiniRocket) ran out of RAM
+while standardising (a second 10.1 GB copy); TF-JEPA on Paderborn ran out of GPU memory from combination 1, with part
+of combination 0 still on the GPU (combination 0 itself collapsed: RankMe 2.1, accuracy 0.34 at chance); MiniRocket on
+SleepEEG computed its features but could not save the 15 GB array on Windows.
+**Decision (user):** three fixes that leave results unchanged — float64 windows standardised in place (same values),
+arrays over 1 GB saved in parts (same file as np.save), each Paderborn combination in its own process — and rerun.
+TF-JEPA runs all 10 Paderborn combinations; the collapse is recorded (P14). MiniRocket on SleepEEG is not run for now
+(its probe would take days and about 30 GB of RAM). The broken 4.3 GB Z_train.npy of that run is deleted. Whether ECG
+stays (every method and baseline at the floor) is decided when reporting.
+**Alternatives:** stopping TF-JEPA on Paderborn after combination 0; MiniRocket on SleepEEG now.
+**Consequences:** `harness/windows.py`, `scripts/pretrain.py`, `scripts/run_combinations.py`, `scripts/queue_subset.ps1`.

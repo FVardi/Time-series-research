@@ -109,10 +109,27 @@ def windowed_inputs(cfg, meta, folder):
         names = windows.FEATURE_SETS[features].names(cfg["channels"]) if features else cfg["channels"]
         runs.save_json(os.path.join(folder, "standardisation.json"),
                        {"channels": names, "mean": stats["mean"].tolist(), "std": stats["std"].tolist()})
-        X_pre, X_train, X_test = (windows.standardise(X, stats) for X in (X_pre, X_train, X_test))
+        # in place for float64 windows (no second copy, D281); stored features of another type as before
+        X_pre, X_train, X_test = (windows.standardise_in_place(X, stats) if X.dtype == np.float64
+                                  else windows.standardise(X, stats) for X in (X_pre, X_train, X_test))
     print(f"windows: {len(X_train)} training, {len(X_test)} test, {len(X_only)} pretraining only "
           f"({len(X_pre)} for pretraining)", flush=True)
     return X_pre, X_train, t_train.label.to_numpy(), X_test, t_test.label.to_numpy(), table
+
+
+def save_array(path, X):
+    """np.save, but arrays over 1 GB are written in parts of about 256 MB: on Windows a single write of several
+    GB fails ('... requested and ... written', MiniRocket on SleepEEG, D281). The same file as np.save."""
+    X = np.asarray(X)
+    if X.nbytes < 2**30 or X.ndim == 0 or len(X) == 0:
+        np.save(path, X)
+        return
+    out = np.lib.format.open_memmap(path, mode="w+", dtype=X.dtype, shape=X.shape)  # header as np.save
+    rows = max(1, 2**28 // max(1, X[0].nbytes))  # rows per part
+    for i in range(0, len(X), rows):
+        out[i:i + rows] = X[i:i + rows]
+    out.flush()
+    del out
 
 
 def clock(device):
@@ -227,8 +244,8 @@ def main(config_path, seeds=None, combination=None):
         Z_test = method.encode(model, X_test)
         t3 = clock(cfg["device"])
         method.save(model, os.path.join(out, "model"))
-        np.save(os.path.join(out, "Z_train.npy"), Z_train)
-        np.save(os.path.join(out, "Z_test.npy"), Z_test)
+        save_array(os.path.join(out, "Z_train.npy"), Z_train)  # in parts when large (D281)
+        save_array(os.path.join(out, "Z_test.npy"), Z_test)
         if getattr(model, "save_live_encoder", False):  # D207: diagnostic, live encoder of ts2vec_split
             np.save(os.path.join(out, "Z_train_live.npy"), method.encode_live(model, X_train))
             np.save(os.path.join(out, "Z_test_live.npy"), method.encode_live(model, X_test))
