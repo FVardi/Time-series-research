@@ -1,0 +1,11 @@
+# RefrigerationDevices (UCR), household electricity use over 24 h (2-min readings), 3 device types, official split (D275).
+# SimMTM; only the values the input shape forces are changed (D159, D256).
+#   uv run python scripts/pretrain.py configs/simmtm_ucr_refrigerationdevices.yaml --seeds 0
+defaults: [datasets/ucr_refrigerationdevices.yaml, methods/simmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: simmtm_ucr_refrigerationdevices
+
+simmtm:
+  changed:  # SleepEEG values changed for the input shape (D159); the SleepEEG value in the comment
+    TSlength_aligned: 720  # 178; window length (the decoder outputs input_channels x this many values, D159)
+    CNNoutput_channel: 32  # 10; encoder output length for 720 samples (checked by the adapter)
+    input_channels: 1  # 1; the only channel

@@ -1,0 +1,11 @@
+# Speech Commands v0.02, 35 words, official split (D274).
+# SimMTM; only the values the input shape forces are changed (D159, D256). The decoder (CNNoutput_channel x final_out_channels -> 16,000) is large.
+#   uv run python scripts/pretrain.py configs/simmtm_speech_commands_v2.yaml --seeds 0
+defaults: [datasets/speech_commands_v2.yaml, methods/simmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: simmtm_speech_commands_v2
+
+simmtm:
+  changed:  # SleepEEG values changed for the input shape (D159); the SleepEEG value in the comment
+    TSlength_aligned: 16000  # 178; window length (the decoder outputs input_channels x this many values, D159)
+    CNNoutput_channel: 669  # 10; encoder output length for 16,000 samples (checked by the adapter)
+    input_channels: 1  # 1; the only channel

@@ -1,0 +1,5 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# PatchTST (mean pooling, D87); the patch count follows from the length: 10 patches of 12, the first 8 samples unused (D158, D256).
+#   uv run python scripts/pretrain.py configs/patchtst_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/patchtst.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: patchtst_uci_har

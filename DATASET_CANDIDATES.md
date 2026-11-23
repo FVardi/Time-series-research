@@ -240,7 +240,7 @@ TUAB and TUEV, so those sets are in-domain for BIOT.
 
 ### Where the compared SSL methods report results
 
-#### C35 — TF-C fine-tuning sets: SleepEEG, Epilepsy, Gesture, EMG
+#### C35 — TF-C fine-tuning sets: SleepEEG, Epilepsy, Gesture, EMG — *Adopted as D272 (all six sets, dataset `tfc_sets`); SleepEEG, Epilepsy, ECG used without transfer (D276)*
 - Preprocessed by the TF-C authors and put on figshare (same source as FD-A/FD-B, D39).
 - SleepEEG: 153 whole-night EEG recordings from 82 healthy subjects (sleep cassette), 1 lead, 100 Hz. TF-C uses it for pretraining.
 - Epilepsy: single-channel EEG from 500 subjects, 23.6 s each; TF-C merged the first 4 classes, giving a binary seizure label.
@@ -249,7 +249,7 @@ TUAB and TUEV, so those sets are in-domain for BIOT.
 - Why: TF-C and follow-ups (e.g. SimMTM, FEI; not all rechecked) report on these, so they are the cheapest way to make harness numbers comparable with published ones. Train/val/test file layout not checked.
 - https://figshare.com/articles/dataset/TF-C_Pretrain_SleepEEG/19930178 ; .../TF-C_Pretrain_Epilepsy/19930199 ; .../TF-C_Pretrain_Gesture/19930247 ; .../TF-C_Pretrain_EMG/19930250 ; code https://github.com/mims-harvard/TFC-pretraining
 
-#### C36 — UCR (128 univariate) and UEA (30 multivariate) archives; Multiverse archive (2026)
+#### C36 — UCR (128 univariate) and UEA (30 multivariate) archives; Multiverse archive (2026) — *Subset adopted as D275 (FordB, ACSF1, RefrigerationDevices, Phoneme, UEA Epilepsy, BasicMotions; Pig* and ShakeGestureWiimoteZ converted, parked)*
 - UCR expanded from 85 to 128 datasets in 2018; UEA has 30 multivariate classification datasets (2018). Each dataset has a fixed train/test split. FordA (D27) comes from UCR.
 - Multiverse (Middlehurst et al., arXiv 2603.20352, March 2026): expands the UEA archive from 30 to 133 classification problems, or 147 including preprocessed versions of datasets with missing values or unequal lengths.
 - Why: TS2Vec-style evaluations average over whole archives (not rechecked today). Mostly short, low-rate series, unlike bearings.
@@ -316,7 +316,7 @@ TUAB and TUEV, so those sets are in-domain for BIOT.
 
 ### Human activity / wearables
 
-#### C47 — UCI HAR (Human Activity Recognition Using Smartphones)
+#### C47 — UCI HAR (Human Activity Recognition Using Smartphones) — *Adopted as D273*
 - 30 volunteers wearing a waist-mounted smartphone; 3-axis accelerometer and gyroscope at 50 Hz; 6 activities. Windows of 128 samples.
 - **Official subject-wise split:** 21 volunteers train / 9 test, giving 7,352 / 2,947 windows. 58 MB.
 - Used by TS-TCC and AdaTime. https://archive.ics.uci.edu/dataset/240
@@ -334,7 +334,7 @@ TUAB and TUEV, so those sets are in-domain for BIOT.
 
 ### Audio (high sampling rate)
 
-#### C50 — Google Speech Commands v2
+#### C50 — Google Speech Commands v2 — *Adopted as D274*
 - 105,829 one-second clips, 35 words, 16 kHz mono WAV. Fixed split through `validation_list.txt` / `testing_list.txt`. CC BY 4.0.
 - Why: a high-rate 1-D signal with a standard split, useful for the open problem of high sampling rates.
 - https://arxiv.org/abs/1804.03209
@@ -422,3 +422,32 @@ Raw files in `data/raw/` (unpacked by `scripts/unpack_raw.py`, which deletes eac
 - `adatime_har/`, `adatime_hhar/`, `adatime_wisdm/`, `adatime_ssc/` (NTU DR-NTU dataverse, CC BY-NC 4.0; AdaTime's FD set not downloaded because of the Paderborn overlap).
 - `speech_commands_v2/` (download.tensorflow.org, v0.02).
 - `dcase2021_task2/dev_data/`, `eval_data/` and `ground_truth_data/` (Zenodo 4562016, 4660992, 4884786, 5257674; CC BY-NC-SA 4.0).
+
+---
+
+## Added 2026-11-19: audio benchmarks (the BYOL-A downstream set)
+
+The six tasks asked about are the downstream set of BYOL-A (Niizumi et al. 2021; v2 TASLP 2022), evaluated by linear probes on frozen encoders. BYOL-A v2's evaluation package EVAR (github.com/nttcslab/eval-audio-repr) is the reference implementation for the splits. Same criteria as 2026-11-18 (easy public access, official or common split). Disk on the repo drive: 15 GB free (2026-11-19).
+
+#### C57 — Speech Commands v2, 35 classes (SPCV2) — *already downloaded* (`data/raw/speech_commands_v2/`, C50) — *Adopted as D274*
+- Official split via `validation_list.txt` (9,981) / `testing_list.txt` (11,005), the rest train (84,843): the counts BYOL-A v2 reports. 1 s, 16 kHz. Tier 1.
+
+#### C58 — SPCV2/12 (same data, 12 classes)
+- Defined in BYOL-A v1: ten basic command words selected from the 35, plus *silence* (made from the background-noise recordings) and *others* (all other 25 words); highly imbalanced. Same split lists as C57.
+- The paper does not give the procedure for cutting the silence clips; BYOL-A v2 and EVAR no longer use SPCV2/12. Needs no download, but the silence class would be a decision (or taken from an implementation that defines it; not checked).
+
+#### C59 — NSynth (Magenta; instrument family, 11 classes)
+- 305,979 four-second notes at 16 kHz from 1,006 instruments. **Official split** train 289,205 / valid 12,678 / test 4,096, with no instrument shared between train and valid/test. CC BY 4.0. Open download (json/wav or tfrecord) from magenta.tensorflow.org/datasets/nsynth.
+- Tier 1, but large: about 25 GB to download (train set dominates); does not fit on the drive now.
+
+#### C60 — UrbanSound8K (US8K; urban sounds, 10 classes)
+- 8,732 clips of up to 4 s, 10 predefined folds; the dataset authors say not to reshuffle (clips from one recording are in one fold). BYOL-A uses leave-one-fold-out CV over the ten official folds (10 runs). CC BY-NC 3.0 (non-commercial). Zenodo record 1203745, 6.0 GB, open.
+- Tier 2 (common protocol is cross-validation).
+
+#### C61 — VoxCeleb1 (VC1; speaker identification, 1,251 speakers)
+- Official identification split `iden_split.txt` (train 138,361 / val 6,904 / test 8,251 in BYOL-A v2). Audio from YouTube interviews; CC BY 4.0. Note: BYOL-A v1 used 1,211 speakers / 153,514 samples, v2 the official 1,251-speaker split.
+- **Access:** the audio must be requested from the authors (TFDS: "requires registration"); dev audio about 33 GB plus test 1 GB. Unofficial mirrors exist (Hugging Face, Academic Torrents). Drop under the access criterion, and too big for the drive now.
+
+#### C62 — VoxForge (VF; language identification, 6 languages)
+- English, Spanish, French, German, Russian, Italian; user-submitted recordings before 2020-01-01. Split defined by TFDS so that each speaker is in exactly one split; EVAR ships it as `evar/metadata/voxforge.csv` (BYOL-A v2: 121,281 / 26,684 / 28,463, average 5.8 s).
+- Open download, but as many .tgz archives from voxforge.org listed by TFDS (EVAR: `evar/utils/download_voxforge.py`); TFDS warns that building it needs about 100 GB of disk. Licence not checked. Tier 1 by split, but heavy to download.

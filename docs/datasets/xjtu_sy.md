@@ -32,6 +32,7 @@ conditions (our choice); pretraining on every non-test bearing.
   z-score (Eq. 14), which removed the amplitude (FFT no better than the floor) (D254).
 
 ## Open
+- Out of the benchmark subset for now (user, 2026-11-20; D276).
 - Input-length test (2026-11-12, diagnostics, FFT baseline, seed 0): first 2,560 points per minute vs whole
   minute. Stage logreg 1/10/100 %: 0.931/0.806/0.711 vs 0.893/0.818/0.824 (floor 0.450). RUL ridge RMSE (min)
   26.6/40.5/21.5 vs 24.7/21.7/20.0, R² at 100 % −0.76 vs −0.74 (floor RMSE 96–105). Runs
@@ -41,4 +42,4 @@ conditions (our choice); pretraining on every non-test bearing.
 - Option, not built (D263): both tasks pretrain on the same 12 bearings, so one pretrained model per
   method could serve both and halve the GPU time.
 
-History: D189, D191, D193, D224, D228–D232, D243, D247, D254, D256, D264, D266.
+History: D189, D191, D193, D224, D228–D232, D243, D247, D254, D256, D264, D266, D276.

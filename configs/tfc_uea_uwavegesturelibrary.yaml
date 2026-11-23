@@ -1,0 +1,5 @@
+# UWaveGestureLibrary (UEA), 8 gestures, official split (D275, D276).
+# TF-C (positives, D123); sized from the data; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfc_uea_uwavegesturelibrary.yaml --seeds 0
+defaults: [datasets/uea_uwavegesturelibrary.yaml, methods/tfc.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfc_uea_uwavegesturelibrary

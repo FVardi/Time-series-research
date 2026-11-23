@@ -1,0 +1,5 @@
+# Speech Commands v0.02, 35 words, official split (D274).
+# PatchTST (mean pooling, D87); the patch count follows from the length: 1,333 patches of 12, the first 4 samples unused (D158, D256).
+#   uv run python scripts/pretrain.py configs/patchtst_speech_commands_v2.yaml --seeds 0
+defaults: [datasets/speech_commands_v2.yaml, methods/patchtst.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: patchtst_speech_commands_v2

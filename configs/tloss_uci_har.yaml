@@ -1,0 +1,5 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# T-Loss; settings as on every dataset, no shape-dependent setting (D153, D256).
+#   uv run python scripts/pretrain.py configs/tloss_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/tloss.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tloss_uci_har

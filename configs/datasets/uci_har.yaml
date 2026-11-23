@@ -1,0 +1,22 @@
+# Shared settings of every uci_har config (D260): dataset, split, windows and evaluation.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this dataset: docs/datasets/uci_har.md (D273).
+dataset: uci_har
+data_root: data/canonical
+channels: [body_acc_x, body_acc_y, body_acc_z, body_gyro_x, body_gyro_y, body_gyro_z, total_acc_x, total_acc_y, total_acc_z]  # all nine inertial signals as distributed (D273)
+labels: uci_har  # the activity, 6 classes; group = subject (harness/labels.py; D273)
+windows:  # D273
+  length: 128  # the distributed windows (2.56 s), one per capture (README)
+  sample_rate_hz: 50  # as recorded (README)
+  standardise: true  # per channel, statistics of the pretraining windows (D137)
+split:  # official split by subject (README: 21 / 9 volunteers); pretraining = training windows (D164)
+  train: {official_split: train}
+  test: {official_split: test}
+  pretrain_only: {official_split: []}  # selects no captures
+seeds: [0]  # standard run: seed 0 (D239)
+rankme_epsilon: 1.0e-7  # D152 (as D94): RankMe of the final training representations, diagnostic only
+evaluation:  # D26, D40, D133
+  label_fractions: [0.01, 0.1, 1.0]  # 7,352 training windows: 1 % = 73
+  probes: [logreg, floor]
+  cv_groups: true  # logreg folds grouped by subject, the unit of the split (P17, as D129 for bearings)
+  published_accuracy: null  # no frozen-encoder result on this split to compare with

@@ -1,0 +1,5 @@
+# Epilepsy (UEA), wrist accelerometer (3 axes, 16 Hz), 4 activities incl. mimicked seizures, official split (D275).
+# TF-C (positives, D123); sized from the data.
+#   uv run python scripts/pretrain.py configs/tfc_uea_epilepsy.yaml --seeds 0
+defaults: [datasets/uea_epilepsy.yaml, methods/tfc.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfc_uea_epilepsy

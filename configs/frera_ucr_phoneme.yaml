@@ -1,0 +1,5 @@
+# Phoneme (UCR), segmented speech audio, 39 phonemes, official split (D275).
+# FreRA; sized from the data on every dataset (D158); projector Linear(d, d) with d = 128 x 130 = 16,640.
+#   uv run python scripts/pretrain.py configs/frera_ucr_phoneme.yaml --seeds 0
+defaults: [datasets/ucr_phoneme.yaml, methods/frera.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: frera_ucr_phoneme

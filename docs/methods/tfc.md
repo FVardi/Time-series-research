@@ -18,7 +18,8 @@ Three things share the name; results are always reported under the specific one 
 - Augmentations redrawn every batch: time — one of jitter (σ 0.1), scaling N(1, 0.1) (our choice),
   permutation (≤ 5 segments); frequency — remove one and add one component (α 0.5),
   symmetric so the spectrum stays that of a real signal (D41, D42).
-- Adam lr 3e-4, betas (0.9, 0.99), weight decay 5e-4, batch 64, 40 epochs (D41, D124, D145).
+- Adam lr 3e-4, betas (0.9, 0.99), weight decay 5e-4, batch 64, 40 epochs (D41, D124, D145); batch at
+  most the number of training series in pretraining (TS2Vec's official rule, D277).
 - Frozen-probe pipeline like every method; representation z = [z_T; z_F] (D123).
 - Sized from the data on every dataset; FFT per channel (D158, D173).
 - Every benchmark dataset gets a TF-C (positives) config (D123).
@@ -27,7 +28,7 @@ Three things share the name; results are always reported under the specific one 
 `tfc_<dataset>_<variant>.yaml`: `paper` (pairs as negatives, δ = 1; stage E), `left_out`
 (C = S_TF; stage D), `left_out_x3` (C = 3·S_TF; stage F), `positives` (standard config), and
 λ = 0 arms `left_out_lambda0`, `positives_lambda0` (consistency term only). Run on FordA, CWRU,
-HUST, Herning, Paderborn; XJTU-SY to redo.
+HUST, Herning, Paderborn; XJTU-SY to redo. Not run on the datasets added since (D276: positives only).
 - **Open:** which variant the benchmark uses — keep positives (D122), switch, or more evidence
   first. So far (seed 0): paper worst and collapsed (RankMe 4–8); λ = 0 as good or best on FordA,
   CWRU, HUST; Paderborn ranks `left_out` first; positives vs left-out not separated.
@@ -44,11 +45,11 @@ HUST, Herning, Paderborn; XJTU-SY to redo.
 
 ## Study
 Ablation by building blocks and collapse examination: `studies/tfc_ablation/` (D95–D97, D101).
+Check against the paper on SleepEEG → Epilepsy: `studies/transfer_check/` (D279).
 
 ## Open
 - FD-A → FD-B transfer with all four variants: pipeline, probes, seeds (D211).
-- `tfc.scores` AUROC fails on binary tasks (blocks fine-tuning on two-class data).
 - Collapse examination of the official code; `collapse_fd.yaml` placeholders; more seeds for the
   ablation stages (D96).
 
-History: D35–D38, D41–D46, D95–D97, D101, D122–D124, D142, D145, D202, D211, D217, D227, D243.
+History: D35–D38, D41–D46, D95–D97, D101, D122–D124, D142, D145, D202, D211, D217, D227, D243, D276, D277, D279.

@@ -1,0 +1,5 @@
+# Speech Commands v0.02, 35 words, official split (D274).
+# TS2Vec; no shape-dependent setting; the official code cuts training series longer than max_train_length (3,000) into sections (D153, D256).
+#   uv run python scripts/pretrain.py configs/ts2vec_speech_commands_v2.yaml --seeds 0
+defaults: [datasets/speech_commands_v2.yaml, methods/ts2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: ts2vec_speech_commands_v2

@@ -1,0 +1,9 @@
+# BasicMotions (UEA), smart watch accelerometer and gyroscope (6 channels, 10 Hz), 4 activities, official split (D275).
+# TS-JEPA (masking fixed); epochs from FordA's optimiser steps (D256).
+#   uv run python scripts/pretrain.py configs/tsjepa_uea_basicmotions.yaml --seeds 0
+defaults: [datasets/uea_basicmotions.yaml, methods/tsjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsjepa_uea_basicmotions
+
+tsjepa:
+  epochs: 5000  # D256: FordA's optimiser steps (D66: 5,000 epochs x 113 batches = 565,000), capped at 5,000 epochs;
+              # here 40 series = 2 batches per epoch: min(5,000, round(565,000 / 2)) = 5,000 epochs

@@ -1,0 +1,6 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# TF-JEPA (single pass, channel-independent; D113, D155); official one-token model, width = window length (128); FordA settings otherwise
+# unchanged (D276); batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfjepa_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/tfjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfjepa_uci_har

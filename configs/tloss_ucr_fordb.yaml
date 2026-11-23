@@ -1,0 +1,5 @@
+# FordB (UCR), engine noise, symptom present or not (2 classes), official split (D275).
+# T-Loss; settings as on every dataset, no shape-dependent setting (D153, D256).
+#   uv run python scripts/pretrain.py configs/tloss_ucr_fordb.yaml --seeds 0
+defaults: [datasets/ucr_fordb.yaml, methods/tloss.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tloss_ucr_fordb

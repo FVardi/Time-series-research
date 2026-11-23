@@ -144,8 +144,14 @@ def pretrain(X, s, device, train=True):
     dataset = official_dataloader.Load_Dataset(data, configs, "self_supervised")  # draws both views (D107 item 1)
     if dataset.x_data.shape != samples.shape:  # Load_Dataset guesses which axis holds the channels
         raise ValueError(f"Load_Dataset rearranged the data to {tuple(dataset.x_data.shape)}")
+    # D277: at most one batch of all series (TS2Vec's official rule, min(batch size, n)); with drop_last a
+    # set smaller than the batch would otherwise give no training step. Unchanged where n >= batch size.
+    # Set on configs, because the official NT-Xent loss is built for configs.batch_size.
+    configs.batch_size = min(configs.batch_size, len(X))
     loader = torch.utils.data.DataLoader(dataset, batch_size=configs.batch_size, shuffle=True,
                                          drop_last=configs.drop_last, num_workers=0)
+    if len(loader) == 0:
+        raise ValueError(f"no training batch: {len(X)} series, batch size {configs.batch_size}")
 
     # Models and optimisers as in main.py (weight decay is hard-coded there).
     model = official_model.base_Model(configs).to(device)

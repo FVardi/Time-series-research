@@ -1,0 +1,11 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# TS-TCC (permutation fixed, D156); HAR is TS-TCC's own config, so the shape values are HAR's.
+#   uv run python scripts/pretrain.py configs/tstcc_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/tstcc.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tstcc_uci_har
+
+tstcc:  # D105: the TS2Vec paper's setup (Appendix C.3) = official HAR config, 320 output channels, batch 128
+  changed:  # shape values; on UCI HAR they equal the official HAR config (the HAR value in the comment)
+    input_channels: 9  # HAR 9; the nine inertial signals
+    features_len: 18  # HAR 18; encoder output length for 128 samples; only sizes the unused classifier layer
+    num_classes: 6  # HAR 6; only sizes the unused classifier layer

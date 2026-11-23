@@ -1,0 +1,9 @@
+# TF-JEPA on Paderborn: Lessmeier et al. (2016) Section 7.3 (D220), inputs D222, pretraining on the training windows (D225).
+# TF-JEPA (single pass; D113, D155); official one-token model, width = window length (5,120); FordA settings otherwise
+# unchanged (D276); batch at most the number of series (D277).
+# Width 5,120 as the official FD-A config (TSlength_aligned 5120): about 0.84 B trained parameters plus as many in the
+# EMA targets, about 17 GB for weights, gradients and AdamW states (estimate, D276); the subset queue runs it last.
+# All 10 combinations, seed 0 (D239):
+#   uv run python scripts/run_combinations.py configs/tfjepa_paderborn.yaml --seeds 0
+defaults: [datasets/paderborn.yaml, methods/tfjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfjepa_paderborn

@@ -1,0 +1,11 @@
+# Epilepsy (UEA), wrist accelerometer (3 axes, 16 Hz), 4 activities incl. mimicked seizures, official split (D275).
+# SimMTM; only the values the input shape forces are changed (D159, D256).
+#   uv run python scripts/pretrain.py configs/simmtm_uea_epilepsy.yaml --seeds 0
+defaults: [datasets/uea_epilepsy.yaml, methods/simmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: simmtm_uea_epilepsy
+
+simmtm:
+  changed:  # SleepEEG values changed for the input shape (D159); the SleepEEG value in the comment
+    TSlength_aligned: 206  # 178; window length (the decoder outputs input_channels x this many values, D159)
+    CNNoutput_channel: 11  # 10; encoder output length for 206 samples (checked by the adapter)
+    input_channels: 3  # 1; the 3 dimensions

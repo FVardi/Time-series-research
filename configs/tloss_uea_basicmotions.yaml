@@ -1,0 +1,5 @@
+# BasicMotions (UEA), smart watch accelerometer and gyroscope (6 channels, 10 Hz), 4 activities, official split (D275).
+# T-Loss; settings as on every dataset, no shape-dependent setting (D153, D256).
+#   uv run python scripts/pretrain.py configs/tloss_uea_basicmotions.yaml --seeds 0
+defaults: [datasets/uea_basicmotions.yaml, methods/tloss.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tloss_uea_basicmotions

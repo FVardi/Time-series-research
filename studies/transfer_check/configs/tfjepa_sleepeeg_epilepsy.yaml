@@ -1,0 +1,47 @@
+# TF-JEPA, SleepEEG -> Epilepsy (D279): pretraining with the harness adapter and the benchmark settings (copied
+# below from configs/methods/tfjepa.yaml on 2026-11-21; shared parts cannot be named from a study folder), then
+# the official fine-tuning and test (src/train.py: finetune_tf_jepa, test_tf_jepa) with main.py's settings.
+# Data as distributed (D272); the official code does not standardise either.
+#   uv run python studies/transfer_check/tfjepa_transfer.py studies/transfer_check/configs/tfjepa_sleepeeg_epilepsy.yaml
+name: tfjepa_sleepeeg_epilepsy
+method: tfjepa
+dataset: tfc_sets
+source_run: sleepeeg  # pretraining data (its 'train' split, 371,055 windows)
+target_run: epilepsy  # fine-tuning (train, 60) and test (test, 11,420); val unused, as main.py
+channels: [x]
+data_root: data/canonical
+seeds: [0]  # one seed (user, D280); the TF-C paper reports 5 runs
+device: cuda
+
+tfjepa:  # pretraining: the benchmark settings (configs/methods/tfjepa.yaml)
+  views: single  # D113
+  jitter_ratio: 0.8  # paper; no effect with views: single
+  batch_size: 128  # D114
+  drop_last: true  # D113
+  epochs: 20  # D114 (main.py default 5)
+  ema_momentum: 0.995  # paper and code
+  encoder:
+    embed_dim: 128  # paper and code
+    nhead: 2  # code
+    nlayers: 2  # code
+    ff_mult: 2  # code
+  optimizer:
+    lr: 3.0e-4  # code
+    betas: [0.9, 0.99]  # code
+    eps: 1.0e-8  # PyTorch AdamW default (code does not set it)
+    weight_decay: 3.0e-4  # code
+  representation: z  # D113 (not used by the official fine-tuning, which builds its own input)
+  encode_batch_size: 256
+
+downstream:  # official main.py: `python main.py --exp sleepeeg` (defaults), code at fda93c1
+  config_file: SleepEEG_Configs.py  # src/config_files/: augmentations, contrastive temperature, drop_last, input_channels
+  target_key: Epilepsy  # src/configs.py TGT_INFO: 2 classes, target batch size 60, loss weights [1, 1]
+  epochs: 50  # main.py --epochs-ft default
+  alpha: 1.0  # main.py call
+  beta: 1.0  # main.py call
+  lam: 0.1  # main.py call
+  freeze_backbone_epochs: 3  # main.py call
+
+evaluation:
+  published_accuracy: 0.9531  # TF-JEPA (ICLR 2026 TSALM workshop), Table 1, SleepEEG -> Epilepsy: accuracy 95.31, F1 92.24
+  published_f1: 0.9224

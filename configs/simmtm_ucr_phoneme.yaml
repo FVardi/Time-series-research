@@ -1,0 +1,11 @@
+# Phoneme (UCR), segmented speech audio, 39 phonemes, official split (D275).
+# SimMTM; only the values the input shape forces are changed (D159, D256).
+#   uv run python scripts/pretrain.py configs/simmtm_ucr_phoneme.yaml --seeds 0
+defaults: [datasets/ucr_phoneme.yaml, methods/simmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: simmtm_ucr_phoneme
+
+simmtm:
+  changed:  # SleepEEG values changed for the input shape (D159); the SleepEEG value in the comment
+    TSlength_aligned: 1024  # 178; window length (the decoder outputs input_channels x this many values, D159)
+    CNNoutput_channel: 45  # 10; encoder output length for 1,024 samples (checked by the adapter)
+    input_channels: 1  # 1; the only channel

@@ -283,11 +283,14 @@ def pretrain(X, s, device, train=True):
     opt = adam(model.parameters(), p)
     if not train:  # random-init baseline (D134): the model as built above, no training
         return model, pd.DataFrame(columns=["epoch", "loss"])
+    # D277: at most one batch of all series (TS2Vec's official rule, min(batch size, n)); with drop_last a
+    # set smaller than the batch would otherwise give no training step. Unchanged where n >= batch size.
+    batch_size = min(p["batch_size"], len(x_all))
     log = []
     for epoch in range(1, p["epochs"] + 1):
         model.train()
         losses = []
-        for idx in batches(len(x_all), p["batch_size"], p["drop_last"]):
+        for idx in batches(len(x_all), batch_size, p["drop_last"]):
             loss = tfc_loss(*augmented_step(model, x_all[idx.to(device)], s), s["loss"])
             opt.zero_grad()  # every step (the official code resets once per epoch)
             loss.backward()
@@ -319,7 +322,9 @@ def scores(y, probs):
             "precision": precision_score(y, pred, average="macro", zero_division=0),
             "recall": recall_score(y, pred, average="macro", zero_division=0),
             "f1": f1_score(y, pred, average="macro", zero_division=0),
-            "auroc": roc_auc_score(y, probs, average="macro", multi_class="ovr"),
+            # one-vs-rest on the one-hot labels: equal to multi_class="ovr" with K > 2 classes, and also works
+            # with 2 classes (where "ovr" with label vectors raises; D279)
+            "auroc": roc_auc_score(onehot, probs, average="macro"),
             "auprc": average_precision_score(onehot, probs, average="macro")}
 
 

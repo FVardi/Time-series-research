@@ -1,0 +1,6 @@
+# HUST, the dataset authors' 7-class classification protocol (Thuan & Hong, arXiv 2302.12533; D226).
+# TF-JEPA (single pass; D113, D155); official one-token model, width = window length (2,048); FordA settings otherwise
+# unchanged (D276); batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfjepa_hust.yaml --seeds 0
+defaults: [datasets/hust.yaml, methods/tfjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfjepa_hust

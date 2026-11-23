@@ -1,0 +1,5 @@
+# Epilepsy (UEA), wrist accelerometer (3 axes, 16 Hz), 4 activities incl. mimicked seizures, official split (D275).
+# PatchTST (mean pooling, D87); the patch count follows from the length: 17 patches of 12, the first 2 samples unused (D158, D256).
+#   uv run python scripts/pretrain.py configs/patchtst_uea_epilepsy.yaml --seeds 0
+defaults: [datasets/uea_epilepsy.yaml, methods/patchtst.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: patchtst_uea_epilepsy

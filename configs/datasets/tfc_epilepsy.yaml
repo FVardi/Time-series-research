@@ -1,0 +1,22 @@
+# Shared settings of every tfc_epilepsy config (D260): dataset, split, windows and evaluation.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this dataset: docs/datasets/tfc_sets.md (D276).
+dataset: tfc_sets
+data_root: data/canonical
+channels: [x]  # the only channel, as in the files
+labels: official_label  # the class as in the files, 2 classes; no group (harness/labels.py; D276)
+windows:  # D276
+  length: 178  # the distributed windows, one per capture
+  sample_rate_hz: 178.0  # as stored by the conversion (TF-C README rate; tfc_sets.py)
+  standardise: true  # per channel, statistics of the pretraining windows (P7, D137)
+split:  # the files' split (train / test, 60 / 11,420); the val windows are not used, choices by CV in the training data (P19); pretraining = training windows (P6)
+  train: {run_id: epilepsy, official_split: train}
+  test: {run_id: epilepsy, official_split: test}
+  pretrain_only: {official_split: []}  # selects no captures
+seeds: [0]  # standard run: seed 0 (D239)
+rankme_epsilon: 1.0e-7  # D152 (as D94): RankMe of the final training representations, diagnostic only
+evaluation:  # D26, D40, D133
+  label_fractions: [1.0]  # 60 training windows, 30 per class: 1 % dropped (fewer labels than classes, D178); 10 % = 6, fewer than 5 in every class, so the 5-fold CV cannot run (as D178)
+  probes: [logreg, floor]
+  cv_groups: false  # plain stratified 5-fold: the files give no subject or recording to group by
+  published_accuracy: null  # published results on these files are transfer (pretraining on another set); not comparable

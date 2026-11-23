@@ -1,0 +1,5 @@
+# FordB (UCR), engine noise, symptom present or not (2 classes), official split (D275).
+# FreRA; sized from the data on every dataset (D158); projector Linear(d, d) with d = 128 x 65 = 8,320.
+#   uv run python scripts/pretrain.py configs/frera_ucr_fordb.yaml --seeds 0
+defaults: [datasets/ucr_fordb.yaml, methods/frera.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: frera_ucr_fordb

@@ -1,0 +1,5 @@
+# Epilepsy (UEA), wrist accelerometer (3 axes, 16 Hz), 4 activities incl. mimicked seizures, official split (D275).
+# T-Loss; settings as on every dataset, no shape-dependent setting (D153, D256).
+#   uv run python scripts/pretrain.py configs/tloss_uea_epilepsy.yaml --seeds 0
+defaults: [datasets/uea_epilepsy.yaml, methods/tloss.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tloss_uea_epilepsy

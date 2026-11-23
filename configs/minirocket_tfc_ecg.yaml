@@ -1,0 +1,5 @@
+# TF-C ECG, 4 classes, the files' split, no transfer (D276).
+# Baseline (D75 e): MiniRocket, official defaults; standardised as every input (D253, D255).
+#   uv run python scripts/pretrain.py configs/minirocket_tfc_ecg.yaml --seeds 0
+defaults: [datasets/tfc_ecg.yaml, methods/minirocket.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: minirocket_tfc_ecg

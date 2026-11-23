@@ -10,6 +10,8 @@ main.py's self-supervised steps and calls the official `Load_Dataset`, `base_Mod
 ## Current rules
 - Setup of the TS2Vec paper's TS-TCC baseline: official HAR config with 320 output channels and
   batch 128 (D105). Hard-coded official values written out: weight decay 3e-4, λ1 = 1, λ2 = 0.7.
+- Batch at most the number of training series (TS2Vec's official rule), set on the official config,
+  whose NT-Xent loss is built for it; a run without a batch stops (D277).
 - Representation: encoder output max-pooled over time (D106).
 - Permutation fixed for multichannel data: the same segment order for every channel (official:
   channel 0 copied into every channel) (D156). Identical on univariate data.
@@ -28,4 +30,4 @@ main.py's self-supervised steps and calls the official `Load_Dataset`, `base_Mod
 ## Dropped
 - CA-TCC (D208).
 
-History: D104–D108, D156, D173, D208, D256.
+History: D104–D108, D156, D173, D208, D256, D277.

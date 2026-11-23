@@ -1,0 +1,5 @@
+# TF-C Epilepsy, seizure or not, the files' split, no transfer (D276).
+# TF-C (positives, D123); sized from the data; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfc_tfc_epilepsy.yaml --seeds 0
+defaults: [datasets/tfc_epilepsy.yaml, methods/tfc.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfc_tfc_epilepsy

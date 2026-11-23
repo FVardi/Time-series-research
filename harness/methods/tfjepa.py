@@ -101,8 +101,13 @@ def loader(X, s):
     samples = torch.from_numpy(np.transpose(X, (0, 2, 1)).astype(np.float32))  # (n, 1, time), 32-bit (D23)
     data = {"samples": samples, "labels": torch.zeros(len(X))}  # labels are not used in pretraining
     dataset = official_data.Load_Dataset(data, cfg, "pre_train")
-    return cfg, torch.utils.data.DataLoader(dataset, batch_size=s["batch_size"], shuffle=True,
-                                            drop_last=s["drop_last"], num_workers=0)
+    # D277: at most one batch of all series (TS2Vec's official rule, min(batch size, n)); with drop_last a
+    # set smaller than the batch would otherwise give no training step. Unchanged where n >= batch size.
+    out = torch.utils.data.DataLoader(dataset, batch_size=min(s["batch_size"], len(samples)), shuffle=True,
+                                      drop_last=s["drop_last"], num_workers=0)
+    if len(out) == 0:
+        raise ValueError(f"no training batch: {len(samples)} series, batch size {s['batch_size']}")
+    return cfg, out
 
 
 def pretrain(X, s, device, train=True):

@@ -26,9 +26,10 @@ standardised per channel. Stored once in `data/derived/herning/band_features.h5`
 - Methods: official settings, shape-forced changes only (D173, D195).
 
 ## Open
+- Out of the benchmark subset for now (user, 2026-11-20; D276).
 - Intended test: temperature hold-out (D56; QUESTIONS.md Q1); probe folds grouped by hold (D59).
 - Sweep vs window representations (Q2); VFD interference and the UL band above 40 kHz (Q3).
 - Work resumes when the dataset is updated; MSSP rerun under D255 in the meantime.
 
-History: D12, D20, D22, D25, D52, D55, D56, D59–D61, D165, D169, D170, D172, D173, D181, D186–D188, D195.
+History: D12, D20, D22, D25, D52, D55, D56, D59–D61, D165, D169, D170, D172, D173, D181, D186–D188, D195, D276.
 Superseded: D51, D62, D64.

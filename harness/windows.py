@@ -56,7 +56,7 @@ def select(meta, filters):
     return caps[keep].reset_index(drop=True)
 
 
-def cut(root, dataset, captures, channels, length, rate_hz, transform=None, hop=None, max_windows=None):
+def cut(root, dataset, captures, channels, length, rate_hz, transform=None, hop=None, max_windows=None, pad_short=False):
     """Load each capture, resample it to rate_hz if it has another rate (D136), and cut
     consecutive windows of 'length' samples from its first sample; the incomplete last
     window is dropped (D137). With hop, a window starts every 'hop' samples, so windows
@@ -65,6 +65,11 @@ def cut(root, dataset, captures, channels, length, rate_hz, transform=None, hop=
     it runs capture by capture, so the raw samples of all captures are never in memory at once.
     With max_windows, only the first max_windows windows of each capture are kept (XJTU-SY: the first
     2,560 points of each one-minute sample, DSCN Section 4.1.4; D247).
+    With pad_short, a capture shorter than 'length' is padded with zeros at its end to one window instead
+    of being dropped (Speech Commands: clips padded to 1 s, as the dataset's TensorFlow input pipeline,
+    tf.audio.decode_wav with desired_samples; D274).
+
+    rate_hz 'as_recorded': no resampling, for archives that give no sampling rate (UCR/UEA, D275).
 
     Returns X (n_windows, length, n_channels) and a table with one row per window:
     run_id, capture_id, start and stop (samples of the signal at rate_hz, stop exclusive)
@@ -74,10 +79,12 @@ def cut(root, dataset, captures, channels, length, rate_hz, transform=None, hop=
     X, rows = [], []
     for c in captures.itertuples():
         x = canonical.load_captures(root, dataset, c.run_id, [c.capture_id], channels)[0]  # (samples, channels)
-        if c.sample_rate_hz != rate_hz:
+        if rate_hz != "as_recorded" and c.sample_rate_hz != rate_hz:  # D275: 'as_recorded' = no resampling (rate not given)
             # polyphase resampling with scipy's built-in anti-alias filter, e.g. 48 -> 12 kHz is up 1, down 4
             ratio = Fraction(int(rate_hz), int(c.sample_rate_hz))
             x = resample_poly(x, ratio.numerator, ratio.denominator, axis=0)
+        if pad_short and len(x) < length:  # D274: zeros after the last sample, one window
+            x = np.pad(x, ((0, length - len(x)), (0, 0)))
         n = (len(x) - length) // hop + 1 if len(x) >= length else 0  # equals len(x) // length when hop = length
         if max_windows is not None:
             n = min(n, max_windows)  # D247
@@ -252,7 +259,7 @@ def prepare(cfg, meta):
             X, table = cut_stored(w["features_file"], w["features"], caps, cfg["channels"], w["length"], w["sample_rate_hz"])
         else:
             X, table = cut(cfg["data_root"], cfg["dataset"], caps, cfg["channels"], w["length"], w["sample_rate_hz"],
-                           transform, w.get("hop"), w.get("max_windows_per_capture"))
+                           transform, w.get("hop"), w.get("max_windows_per_capture"), w.get("pad_short_captures", False))
         # class and group of each window's capture (a lookup keeps the rows in the order of X)
         key = list(zip(caps.run_id, caps.capture_id))
         label, group = dict(zip(key, caps.label)), dict(zip(key, caps.group))

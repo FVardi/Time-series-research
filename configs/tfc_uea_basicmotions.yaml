@@ -1,0 +1,5 @@
+# BasicMotions (UEA), smart watch accelerometer and gyroscope (6 channels, 10 Hz), 4 activities, official split (D275).
+# TF-C (positives, D123); sized from the data.
+#   uv run python scripts/pretrain.py configs/tfc_uea_basicmotions.yaml --seeds 0
+defaults: [datasets/uea_basicmotions.yaml, methods/tfc.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfc_uea_basicmotions

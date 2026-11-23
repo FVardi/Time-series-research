@@ -1,0 +1,5 @@
+# RefrigerationDevices (UCR), household electricity use over 24 h (2-min readings), 3 device types, official split (D275).
+# T-Loss; settings as on every dataset, no shape-dependent setting (D153, D256).
+#   uv run python scripts/pretrain.py configs/tloss_ucr_refrigerationdevices.yaml --seeds 0
+defaults: [datasets/ucr_refrigerationdevices.yaml, methods/tloss.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tloss_ucr_refrigerationdevices

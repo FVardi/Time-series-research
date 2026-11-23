@@ -1,0 +1,5 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# TF-C (positives, D123); sized from the data.
+#   uv run python scripts/pretrain.py configs/tfc_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/tfc.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfc_uci_har

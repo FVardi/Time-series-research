@@ -1,0 +1,23 @@
+# Shared settings of every speech_commands_v2 config (D260): dataset, split, windows and evaluation.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this dataset: docs/datasets/speech_commands_v2.md (D274).
+dataset: speech_commands_v2
+data_root: data/canonical
+channels: [microphone]  # the only channel
+labels: speech_commands_v2  # the word, 35 classes; group = speaker (harness/labels.py; D274)
+windows:  # D274
+  length: 16000  # one clip = one window of 1 s (README; BYOL-A, EVAR)
+  sample_rate_hz: 16000  # as recorded
+  pad_short_captures: true  # clips shorter than 1 s padded with zeros at the end, as the dataset's TensorFlow input pipeline (decode_wav, desired_samples)
+  standardise: true  # per channel, statistics of the pretraining windows (D137)
+split:  # official split (README: validation_list.txt, testing_list.txt, the rest training); pretraining = training windows (D164)
+  train: {official_split: train}
+  test: {official_split: test}
+  pretrain_only: {official_split: []}  # selects no captures; the validation clips are not used (choices are made by CV in the training data, P19)
+seeds: [0]  # standard run: seed 0 (D239)
+rankme_epsilon: 1.0e-7  # D152 (as D94): RankMe of the final training representations, diagnostic only
+evaluation:  # D26, D40, D133
+  label_fractions: [0.01, 0.1, 1.0]  # 84,843 training clips: 1 % = 848
+  probes: [logreg, floor]
+  cv_groups: true  # logreg folds grouped by speaker, the unit of the split (P17, as UCI HAR, D273)
+  published_accuracy: null  # published SSL numbers (BYOL-A etc.) use log-mel inputs and their own encoders; not comparable

@@ -59,7 +59,8 @@ def main(config_path):
     print(summary)
 
     acc = results.accuracy
-    mean, sd, pub = acc.mean(), acc.std(), cfg["evaluation"]["published_accuracy"]
+    mean, pub = acc.mean(), cfg["evaluation"]["published_accuracy"]
+    sd = acc.std() if len(acc) > 1 else 0.0  # one seed: no spread, only the 0.01 margin (D280)
     ok = abs(pub - mean) <= max(2 * sd, 0.01)
     print(f"Published TF-C: ours {mean:.4f} ± {sd:.4f} (n={len(acc)}), published {pub}: {'WITHIN' if ok else 'OUTSIDE'}")
 

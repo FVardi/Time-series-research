@@ -1,0 +1,9 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# TS-JEPA (masking fixed); epochs from FordA's optimiser steps (D256).
+#   uv run python scripts/pretrain.py configs/tsjepa_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/tsjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsjepa_uci_har
+
+tsjepa:
+  epochs: 2457  # D256: FordA's optimiser steps (D66: 5,000 epochs x 113 batches = 565,000); here 7,352 windows = 230 batches
+                # per epoch: round(565,000 / 230) = 2,457 epochs. LR and EMA schedules run over these epochs

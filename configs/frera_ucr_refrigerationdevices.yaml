@@ -1,0 +1,5 @@
+# RefrigerationDevices (UCR), household electricity use over 24 h (2-min readings), 3 device types, official split (D275).
+# FreRA; sized from the data on every dataset (D158); projector Linear(d, d) with d = 128 x 92 = 11,776.
+#   uv run python scripts/pretrain.py configs/frera_ucr_refrigerationdevices.yaml --seeds 0
+defaults: [datasets/ucr_refrigerationdevices.yaml, methods/frera.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: frera_ucr_refrigerationdevices

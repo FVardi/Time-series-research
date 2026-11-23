@@ -1,0 +1,11 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# SimMTM; only the values the input shape forces are changed (D159, D256).
+#   uv run python scripts/pretrain.py configs/simmtm_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/simmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: simmtm_uci_har
+
+simmtm:
+  changed:  # SleepEEG values changed for the input shape (D159); the SleepEEG value in the comment
+    TSlength_aligned: 128  # 178; window length (the decoder outputs input_channels x this many values, D159)
+    CNNoutput_channel: 7  # 10; encoder output length for 128 samples (checked by the adapter)
+    input_channels: 9  # 1; the nine inertial signals

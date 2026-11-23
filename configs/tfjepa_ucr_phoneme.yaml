@@ -1,0 +1,6 @@
+# Phoneme (UCR), segmented speech audio, 39 phonemes, official split (D275).
+# TF-JEPA (single pass; D113, D155); official one-token model, width = window length (1,024); FordA settings otherwise
+# unchanged (D276); batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfjepa_ucr_phoneme.yaml --seeds 0
+defaults: [datasets/ucr_phoneme.yaml, methods/tfjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfjepa_ucr_phoneme

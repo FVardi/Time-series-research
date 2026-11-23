@@ -43,3 +43,4 @@ Contents
 - `jim-tec/butter_cannon_eda.ipynb` — interactive examination of the Jim-Tec / Arla butter cannon CSV logs
   (file table, one file up close, block statistics over all files, RPM, spectra per operating point,
   spectrogram, envelope spectrum placeholder, open questions).
+- `ucr_uea/` — screening of the UCR and UEA archives for periodic structure and spectral class information (`spectral_screen.py`, results in `spectral_screen.csv`, findings in its README; 2026-11-19).

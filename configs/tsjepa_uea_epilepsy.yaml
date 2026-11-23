@@ -1,0 +1,9 @@
+# Epilepsy (UEA), wrist accelerometer (3 axes, 16 Hz), 4 activities incl. mimicked seizures, official split (D275).
+# TS-JEPA (masking fixed); epochs from FordA's optimiser steps (D256).
+#   uv run python scripts/pretrain.py configs/tsjepa_uea_epilepsy.yaml --seeds 0
+defaults: [datasets/uea_epilepsy.yaml, methods/tsjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsjepa_uea_epilepsy
+
+tsjepa:
+  epochs: 5000  # D256: FordA's optimiser steps (D66: 5,000 epochs x 113 batches = 565,000), capped at 5,000 epochs;
+              # here 137 series = 5 batches per epoch: min(5,000, round(565,000 / 5)) = 5,000 epochs

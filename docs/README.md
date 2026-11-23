@@ -33,5 +33,5 @@ Methods: [TS2Vec](methods/ts2vec.md) · [T-Loss](methods/tloss.md) · [TS-TCC](m
 Datasets: [FordA](datasets/forda.md) · [FD-A/FD-B](datasets/fd.md) · [CWRU](datasets/cwru.md) ·
 [Paderborn](datasets/paderborn.md) · [HUST](datasets/hust.md) · [XJTU-SY](datasets/xjtu_sy.md) ·
 [Paderborn RTF](datasets/paderborn_rtf.md) · [UOS](datasets/uos.md) · [Ottawa](datasets/ottawa_vafdc.md) ·
-[DCASE 2022 bearing](datasets/dcase2022_bearing.md) · [Herning](datasets/herning.md) ·
+[DCASE 2022 bearing](datasets/dcase2022_bearing.md) · [TF-C sets](datasets/tfc_sets.md) · [UCI HAR](datasets/uci_har.md) · [Speech Commands v2](datasets/speech_commands_v2.md) · [UCR/UEA subset](datasets/ucr_uea.md) · [Herning](datasets/herning.md) ·
 [synthetic](datasets/synthetic.md). Jim-Tec: no card yet (nothing decided; EDA notebook in `eda/jim-tec/`).

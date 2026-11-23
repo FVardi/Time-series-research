@@ -123,6 +123,27 @@ def xjtu_sy_health_stage(captures):
     return labels, list(captures.bearing)
 
 
+def uci_har(captures):
+    """UCI HAR (D273): class = the activity (6 classes, activity_labels.txt); group = the subject. The
+    official split is by subject (21 / 9 volunteers), so subjects stay on one side of it."""
+    return list(captures.activity), list(captures.subject)
+
+
+def speech_commands_v2(captures):
+    """Speech Commands v0.02 (D274): class = the word (35 classes, the folder name); group = the speaker
+    (the official lists assign whole speakers). The background-noise recordings have neither."""
+    labels = [None if c.word == "_background_noise_" else c.word for c in captures.itertuples()]
+    groups = [None if c.word == "_background_noise_" else c.speaker for c in captures.itertuples()]
+    return labels, groups
+
+
+def official_label(captures):
+    """The class label as distributed, for archives whose label column is the task (UCR/UEA, D275); no group
+    (the archives give no unit such as subject or recording)."""
+    return list(captures.label), [None] * len(captures)
+
+
 LABELS = {"cwru": cwru, "cwru_zhao": cwru_zhao, "paderborn_lessmeier": paderborn_lessmeier, "herning": herning, "hust": hust, "synthetic": synthetic,
           "synthetic_kappa": synthetic_kappa, "synthetic_shared": synthetic_shared,
-          "xjtu_sy_rul": xjtu_sy_rul, "xjtu_sy_health_stage": xjtu_sy_health_stage}
+          "xjtu_sy_rul": xjtu_sy_rul, "xjtu_sy_health_stage": xjtu_sy_health_stage, "uci_har": uci_har,
+          "speech_commands_v2": speech_commands_v2, "official_label": official_label}

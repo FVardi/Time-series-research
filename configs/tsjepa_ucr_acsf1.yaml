@@ -1,0 +1,9 @@
+# ACSF1 (UCR), appliance power consumption, 10 appliance types, official split (D275).
+# TS-JEPA (masking fixed); epochs from FordA's optimiser steps (D256).
+#   uv run python scripts/pretrain.py configs/tsjepa_ucr_acsf1.yaml --seeds 0
+defaults: [datasets/ucr_acsf1.yaml, methods/tsjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsjepa_ucr_acsf1
+
+tsjepa:
+  epochs: 5000  # D256: FordA's optimiser steps (D66: 5,000 epochs x 113 batches = 565,000), capped at 5,000 epochs;
+              # here 100 series = 4 batches per epoch: min(5,000, round(565,000 / 4)) = 5,000 epochs

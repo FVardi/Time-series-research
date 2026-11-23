@@ -1,0 +1,5 @@
+# RefrigerationDevices (UCR), household electricity use over 24 h (2-min readings), 3 device types, official split (D275).
+# PatchTST (mean pooling, D87); the patch count follows from the length: 60 patches of 12, no sample unused (D158, D256).
+#   uv run python scripts/pretrain.py configs/patchtst_ucr_refrigerationdevices.yaml --seeds 0
+defaults: [datasets/ucr_refrigerationdevices.yaml, methods/patchtst.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: patchtst_ucr_refrigerationdevices

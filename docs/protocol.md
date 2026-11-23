@@ -1,6 +1,6 @@
 # Harness protocol — rules that hold for every dataset and method
 
-Current state, 2026-11-12. Each rule cites the decisions that establish it; superseded
+Current state, 2026-11-20. Each rule cites the decisions that establish it; superseded
 decisions are not listed. Dataset- and method-specific rules and departures are in their cards.
 
 ## 1. Data layer
@@ -48,7 +48,8 @@ decisions are not listed. Dataset- and method-specific rules and departures are 
   its card. No tuning and no search over training length on any dataset (D69, D88, D145, D151).
   Data-dependent official rules are applied to each dataset's data (D151).
 - **P12 Only shape-forced changes** between datasets (input channels, lengths and the sizes that
-  follow from them), applied by the adapters' formulas (D151, D173, D256). Multichannel
+  follow from them), applied by the adapters' formulas (D151, D173, D256). TS-TCC, TF-C and TF-JEPA
+  use a batch of at most the number of training series, TS2Vec's official rule (D277). Multichannel
   adaptations are decided once per method and applied everywhere (D154, D155, D156, D159).
 - **P13 Every setting in the config** with its source; `null` placeholders stop a run; no silent
   library defaults (D16, CLAUDE.md). Shared settings are in config parts (D260).
@@ -69,7 +70,7 @@ decisions are not listed. Dataset- and method-specific rules and departures are 
   by bearing (D129, D148); plain stratified 5-fold where windows are split at random (D175).
 - **P18 Label budgets** 1 %, 10 %, 100 % of the training labels, a new stratified subset per seed
   (regression: unstratified) (D29, D40, D170); a budget is dropped where it leaves fewer labels
-  than classes (D178).
+  than classes (D178), or fewer than 5 labels in every class, so the 5-fold CV cannot run (D275).
 - **P19 Test set used once**; every choice (C, α) is made inside the training data (D26).
 - **P20 Metrics.** Accuracy and macro-F1; MAE and R² for regression (D26, D59); dataset protocol
   metrics in addition where the protocol has them (e.g. XJTU-SY DSCN score, D231). Anomaly
@@ -77,16 +78,19 @@ decisions are not listed. Dataset- and method-specific rules and departures are 
   implemented yet).
 - **P21 Speed** is measured per stage (fit, encode, probe), on the device the method would use,
   hardware recorded (D79, D81).
-- **P22 Baselines** every SSL method must beat: floor; |FFT| (one-sided, linear); squared envelope
-  spectrum (bearing data); MiniRocket; domain baselines on Herning (MSSP statistics, pooled band
-  features) (D75, D76, D150, D161, D181, D187, D188, D267; catch24 and raw samples dropped, D267).
+- **P22 Baselines** every SSL method must beat: floor; |FFT| (one-sided, linear); MiniRocket; domain
+  baselines on Herning (MSSP statistics, pooled band features) (D75, D76, D150, D181, D187, D188, D267;
+  catch24 and raw samples dropped, D267; squared envelope spectrum dropped, D276).
   Untrained (random-init) encoders as a diagnostic (D134, D135).
   Details: [methods/baselines.md](methods/baselines.md).
 
 ## 5. Runs and reporting
 
 - **P23 Standard runs.** One per method and dataset: `configs/<method>_<dataset>.yaml`, the
-  dataset's one split, seed 0; only these enter benchmark tables (D239). `--seeds` overrides the
+  dataset's one split, seed 0; only these enter benchmark tables (D239). Trained now (D276): TS2Vec,
+  TS-TCC, TF-C (positives), TF-JEPA, FEI (to add), and the baselines, on FordA, CWRU, HUST, Paderborn,
+  UCI HAR, Speech Commands, the UCR/UEA subset and the TF-C sets SleepEEG, Epilepsy, ECG; Herning and
+  XJTU-SY out for now; existing runs of the other methods are kept. `--seeds` overrides the
   config's seeds while exploring (D201); more seeds for conclusions later. Baselines use the same
   seeds so differences are paired (D78).
 - **P24 Run folders** (`runs/<date_time>_<name>/`, not committed): resolved config and its source

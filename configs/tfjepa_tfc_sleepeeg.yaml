@@ -1,0 +1,5 @@
+# TF-C SleepEEG, 5 sleep stages, the files' split, no transfer (D276).
+# TF-JEPA (single pass; D113, D155); official one-token model, width = window length (178); FordA settings otherwise unchanged; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfjepa_tfc_sleepeeg.yaml --seeds 0
+defaults: [datasets/tfc_sleepeeg.yaml, methods/tfjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfjepa_tfc_sleepeeg

@@ -1,0 +1,5 @@
+# UWaveGestureLibrary (UEA), 8 gestures, official split (D275, D276).
+# TF-JEPA (single pass, channel-independent; D113, D155); official one-token model, width = window length (314, D278); FordA settings otherwise unchanged; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfjepa_uea_uwavegesturelibrary.yaml --seeds 0
+defaults: [datasets/uea_uwavegesturelibrary.yaml, methods/tfjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfjepa_uea_uwavegesturelibrary

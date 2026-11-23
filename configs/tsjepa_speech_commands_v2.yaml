@@ -1,0 +1,9 @@
+# Speech Commands v0.02, 35 words, official split (D274).
+# TS-JEPA (masking fixed); epochs from FordA's optimiser steps (D256).
+#   uv run python scripts/pretrain.py configs/tsjepa_speech_commands_v2.yaml --seeds 0
+defaults: [datasets/speech_commands_v2.yaml, methods/tsjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsjepa_speech_commands_v2
+
+tsjepa:
+  epochs: 213  # D256: FordA's optimiser steps (D66: 5,000 epochs x 113 batches = 565,000); here 84,843 clips = 2,652 batches
+               # per epoch: round(565,000 / 2,652) = 213 epochs. LR and EMA schedules run over these epochs

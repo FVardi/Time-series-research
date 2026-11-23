@@ -1,0 +1,9 @@
+# RefrigerationDevices (UCR), household electricity use over 24 h (2-min readings), 3 device types, official split (D275).
+# TS-JEPA (masking fixed); epochs from FordA's optimiser steps (D256).
+#   uv run python scripts/pretrain.py configs/tsjepa_ucr_refrigerationdevices.yaml --seeds 0
+defaults: [datasets/ucr_refrigerationdevices.yaml, methods/tsjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsjepa_ucr_refrigerationdevices
+
+tsjepa:
+  epochs: 5000  # D256: FordA's optimiser steps (D66: 5,000 epochs x 113 batches = 565,000), capped at 5,000 epochs;
+              # here 375 series = 12 batches per epoch: min(5,000, round(565,000 / 12)) = 5,000 epochs
