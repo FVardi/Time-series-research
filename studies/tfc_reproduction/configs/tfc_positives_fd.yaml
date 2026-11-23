@@ -8,6 +8,7 @@ source_run: fd_a  # pretraining data (its 'train' split)
 target_run: fd_b  # fine-tuning (train), epoch selection (val), test (test)
 channels: [x]
 data_root: data/canonical
+standardise: none  # as distributed (D39); D282 made the setting explicit
 seeds: [0, 1, 2, 3, 4]  # D38
 device: cuda
 

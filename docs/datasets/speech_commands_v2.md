@@ -26,7 +26,7 @@ columns. Status `final`. Reader `harness/data/speech_commands_v2.py`, script `sc
   by the adapters); TS-JEPA 213 epochs (D256 rule: 2,652 batches per epoch); PatchTST 1,333 patches of 12, the
   first 4 samples unused (D158). FreRA not set up: its official model already did not fit on the GPU at 5,120
   samples (as Paderborn, XJTU-SY); TF-JEPA not run: the official one-token model would have 8.2 B trained
-  parameters at 16,000 samples (D276).
+  parameters at 16,000 samples (D276). TS-TCC does not fit on the GPU either (its attention over 2,002 steps, D282).
 
 ## Notes
 - Some clips are shorter than 1 s (7 of 23 in a check of one folder on 2026-11-19, the shortest 8,192 samples);
@@ -37,4 +37,4 @@ columns. Status `final`. Reader `harness/data/speech_commands_v2.py`, script `sc
 - Published SSL numbers (BYOL-A and others) use log-mel spectrograms and fine-tuned or linear heads on their own
   encoders; not comparable with this probe.
 
-History: D274, D276.
+History: D274, D276, D282.

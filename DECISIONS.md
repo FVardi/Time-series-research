@@ -38,6 +38,7 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D279 | 2026-11-21 | Verify TF-C, TF-JEPA and FEI on SleepEEG → Epilepsy: harness adapters for pretraining, each paper's own downstream step, 5 seeds, in `studies/transfer_check/`; transfer stays parked for the benchmark | Accepted |
 | D280 | 2026-11-23 | Transfer checks (D279) with seed 0 only | Accepted |
 | D281 | 2026-11-23 | Failed subset runs: memory fixes without change of results (in-place standardisation, large arrays saved in parts, one process per Paderborn combination) and rerun; TF-JEPA on all 10 Paderborn combinations; MiniRocket on SleepEEG not run for now | Accepted |
+| D282 | 2026-11-23 | Transfer checks with each dataset standardised by its own training statistics; TS-TCC on Speech Commands recorded as not fitting; no copy of the training windows for pretraining when there are no pretraining-only windows | Accepted |
 
 ## Entries
 
@@ -192,3 +193,17 @@ TF-JEPA runs all 10 Paderborn combinations; the collapse is recorded (P14). Mini
 stays (every method and baseline at the floor) is decided when reporting.
 **Alternatives:** stopping TF-JEPA on Paderborn after combination 0; MiniRocket on SleepEEG now.
 **Consequences:** `harness/windows.py`, `scripts/pretrain.py`, `scripts/run_combinations.py`, `scripts/queue_subset.ps1`.
+
+## D282 — Transfer checks standardised per dataset; Speech Commands leftovers (2026-11-23)
+**Status:** Accepted
+**Context:** On the data as distributed, both checks (D279) predicted (nearly) one class: TF-C accuracy 0.802 (the larger
+class), TF-JEPA 0.816, against 0.950 and 0.953 published. SleepEEG has SD 18.9, Epilepsy is min-max scaled to [0, 1]
+(SD 0.08), so an encoder pretrained on one sees almost constant inputs from the other. TS-TCC on Speech Commands ran out
+of GPU memory in its attention over 2,002 steps; |FFT| and MiniRocket there ran out of RAM computing the SD.
+**Decision (user):** rerun the checks with each dataset standardised per channel by its own training statistics (P7 per
+dataset; `standardise: per_dataset`) — a departure from the official codes, which use the files as distributed. TS-TCC on
+Speech Commands recorded as not fitting (as FreRA, D264). With no pretraining-only windows, the pretraining inputs are the
+training windows themselves rather than a copy (same values; no method writes into its inputs).
+**Alternatives:** TF-C's jitter of the official SleepEEG config (2 instead of 0.1) first; a smaller TS-TCC batch.
+**Consequences:** `harness/transfer.py`, `tfc_ours.py`, `tfjepa_transfer.py`, the transfer configs (FD configs:
+`standardise: none`), `scripts/pretrain.py`, `scripts/queue_subset.ps1`, TS-TCC and Speech Commands cards.

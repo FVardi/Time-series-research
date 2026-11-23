@@ -1,7 +1,7 @@
 # TF-JEPA, SleepEEG -> Epilepsy (D279): pretraining with the harness adapter and the benchmark settings (copied
 # below from configs/methods/tfjepa.yaml on 2026-11-21; shared parts cannot be named from a study folder), then
 # the official fine-tuning and test (src/train.py: finetune_tf_jepa, test_tf_jepa) with main.py's settings.
-# Data as distributed (D272); the official code does not standardise either.
+# Data: see 'standardise' (D282); the official code uses the files as distributed.
 #   uv run python studies/transfer_check/tfjepa_transfer.py studies/transfer_check/configs/tfjepa_sleepeeg_epilepsy.yaml
 name: tfjepa_sleepeeg_epilepsy
 method: tfjepa
@@ -10,6 +10,8 @@ source_run: sleepeeg  # pretraining data (its 'train' split, 371,055 windows)
 target_run: epilepsy  # fine-tuning (train, 60) and test (test, 11,420); val unused, as main.py
 channels: [x]
 data_root: data/canonical
+standardise: per_dataset  # D282: each dataset with its own training statistics (SleepEEG SD 18.9, Epilepsy min-max
+                          # scaled to [0, 1], SD 0.08 as distributed); 'none' = as distributed, as the official code
 seeds: [0]  # one seed (user, D280); the TF-C paper reports 5 runs
 device: cuda
 

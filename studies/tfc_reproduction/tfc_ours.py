@@ -33,7 +33,7 @@ def main(config_path):
     windows = transfer.window_table(cfg, sets)
     runs.check_no_overlap(windows)  # D33
     windows.to_csv(os.path.join(folder, "windows.csv"), index=False)
-    data = {name: (X, y) for name, (X, y, _) in sets.items()}
+    data = {name: (X, y) for name, (X, y, _) in transfer.standardise(sets, cfg["standardise"]).items()}  # D282
 
     results = []
     for seed in cfg["seeds"]:

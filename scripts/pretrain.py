@@ -99,7 +99,9 @@ def windowed_inputs(cfg, meta, folder):
         windows.check_windows_separate(table)
     else:
         windows.check_separate(table)
-    X_pre = np.concatenate([X_train, X_only])
+    # no copy when there are no pretraining-only windows: X_pre is X_train itself (D282: Speech Commands ran out of
+    # memory); the same values, and no method or baseline writes into its inputs
+    X_pre = np.concatenate([X_train, X_only]) if len(X_only) else X_train
     if cfg["windows"]["standardise"] == "per_window":  # each window by its own mean and SD (D232; DSCN Eq. 14)
         X_pre, X_train, X_test = (windows.standardise_per_window(X) for X in (X_pre, X_train, X_test))
     elif cfg["windows"]["standardise"]:
@@ -109,9 +111,14 @@ def windowed_inputs(cfg, meta, folder):
         names = windows.FEATURE_SETS[features].names(cfg["channels"]) if features else cfg["channels"]
         runs.save_json(os.path.join(folder, "standardisation.json"),
                        {"channels": names, "mean": stats["mean"].tolist(), "std": stats["std"].tolist()})
-        # in place for float64 windows (no second copy, D281); stored features of another type as before
-        X_pre, X_train, X_test = (windows.standardise_in_place(X, stats) if X.dtype == np.float64
-                                  else windows.standardise(X, stats) for X in (X_pre, X_train, X_test))
+        # in place for float64 windows (no second copy, D281); stored features of another type as before.
+        # Each array once: X_pre can be X_train itself (D282).
+        done = {}
+        for X in (X_pre, X_train, X_test):
+            if id(X) not in done:
+                done[id(X)] = (windows.standardise_in_place(X, stats) if X.dtype == np.float64
+                               else windows.standardise(X, stats))
+        X_pre, X_train, X_test = done[id(X_pre)], done[id(X_train)], done[id(X_test)]
     print(f"windows: {len(X_train)} training, {len(X_test)} test, {len(X_only)} pretraining only "
           f"({len(X_pre)} for pretraining)", flush=True)
     return X_pre, X_train, t_train.label.to_numpy(), X_test, t_test.label.to_numpy(), table

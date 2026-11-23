@@ -1,6 +1,6 @@
 # TF-C, our implementation (D41) with the paper's loss, SleepEEG -> Epilepsy (D279). Settings as
 # studies/tfc_reproduction/configs/tfc_fd.yaml (= the benchmark's configs/methods/tfc.yaml, D124) except the loss
-# variant: the benchmark's 'positives' (D122) has no published number, 'paper' does. Data as distributed (D39, D272).
+# variant: the benchmark's 'positives' (D122) has no published number, 'paper' does. Data: see 'standardise' (D282).
 # Run with studies/tfc_reproduction/tfc_ours.py (pretraining on the source, fine-tuning on the target training set,
 # the epoch with the best target-validation macro-F1, the test set scored once):
 #   uv run python studies/tfc_reproduction/tfc_ours.py studies/transfer_check/configs/tfc_sleepeeg_epilepsy.yaml
@@ -10,6 +10,8 @@ source_run: sleepeeg  # pretraining data (its 'train' split, 371,055 windows)
 target_run: epilepsy  # fine-tuning (train, 60), epoch selection (val, 20), test (test, 11,420)
 channels: [x]
 data_root: data/canonical
+standardise: per_dataset  # D282: each dataset with its own training statistics (SleepEEG SD 18.9, Epilepsy min-max
+                          # scaled to [0, 1], SD 0.08 as distributed); 'none' = as distributed, as the official code
 seeds: [0]  # one seed (user, D280); the TF-C paper reports 5 runs
 device: cuda
 

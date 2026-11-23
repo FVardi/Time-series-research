@@ -27,7 +27,11 @@ main.py's self-supervised steps and calls the official `Load_Dataset`, `base_Mod
   (same draws) (D104 note).
 - FordA reproduction: 0.931 vs 0.930 published (SVM protocol).
 
+## Where it does not run
+- Speech Commands (16,000 samples): the official model runs out of GPU memory in its temporal-contrasting attention
+  over the 2,002 encoder steps (2026-11-23); recorded as not fitting, as FreRA (D264) (D282).
+
 ## Dropped
 - CA-TCC (D208).
 
-History: D104–D108, D156, D173, D208, D256, D277.
+History: D104–D108, D156, D173, D208, D256, D277, D282.

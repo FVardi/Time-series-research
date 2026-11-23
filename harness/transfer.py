@@ -30,6 +30,27 @@ def load_sets(cfg):
     return {name: load_set(cfg, meta, cfg[run_key], split) for name, run_key, split in SETS}
 
 
+def standardise(sets, how):
+    """The four sets, standardised as the config says (D282).
+
+    'none': as distributed (as the official TF-C and TF-JEPA code). 'per_dataset': each dataset per channel with the
+    mean and SD of its own training set (the harness rule P7, applied to source and target separately): the source
+    set with the source's statistics, the three target sets with those of the target training set. Returns new sets.
+    """
+    if how == "none":
+        return sets
+    if how != "per_dataset":
+        raise ValueError(f"standardise must be 'none' or 'per_dataset', not {how!r}")
+    source, target = sets["source_train"][0], sets["target_train"][0]
+    stats = {"source_train": (source.mean(axis=(0, 1)), source.std(axis=(0, 1))),
+             "target": (target.mean(axis=(0, 1)), target.std(axis=(0, 1)))}
+    out = {}
+    for name, (X, y, ids) in sets.items():
+        mean, std = stats["source_train" if name == "source_train" else "target"]
+        out[name] = ((X - mean) / std, y, ids)
+    return out
+
+
 def window_table(cfg, sets):
     """D33 window table. Pretraining and fine-tuning inputs both count as 'train'."""
     parts = []

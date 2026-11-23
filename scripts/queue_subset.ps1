@@ -22,7 +22,8 @@ $datasets = @("uea_basicmotions", "tfc_epilepsy", "ucr_acsf1", "uea_uwavegesture
               "tfc_sleepeeg", "speech_commands_v2")
 $ssl = @("ts2vec", "tstcc", "tfc", "tfjepa")
 $skip = @("tfjepa_speech_commands_v2", "tfjepa_paderborn",  # none / run last
-           "minirocket_tfc_sleepeeg")  # D281: its probe would take days and hold about 30 GB of RAM; not run for now
+           "minirocket_tfc_sleepeeg",
+           "tstcc_speech_commands_v2")  # D282: the official model does not fit on the GPU at 16,000 samples  # D281: its probe would take days and hold about 30 GB of RAM; not run for now
 $queues = @{
     gpu = @(foreach ($d in $datasets) { foreach ($m in $ssl) { if ("${m}_$d" -notin $skip) { "${m}_$d" } } }) + @("tfjepa_paderborn")
     cpu = @(foreach ($d in $datasets) { foreach ($m in @("fft", "minirocket")) { if ("${m}_$d" -notin $skip) { "${m}_$d" } } })

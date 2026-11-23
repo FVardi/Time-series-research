@@ -64,6 +64,7 @@ def main(config_path):
     windows = transfer.window_table(cfg, sets)
     runs.check_no_overlap(windows)  # D33
     windows.to_csv(os.path.join(folder, "windows.csv"), index=False)
+    sets = transfer.standardise(sets, cfg["standardise"])  # D282
     X_src = sets["source_train"][0]
     (X_ft, y_ft, _), (X_te, y_te, _) = sets["target_train"], sets["target_test"]
     official = official_config(d)
@@ -98,8 +99,9 @@ def main(config_path):
     print(summary)
 
     acc = results.accuracy
-    mean, sd, pub = acc.mean(), acc.std(), cfg["evaluation"]["published_accuracy"]
-    ok = abs(pub - mean) <= max(2 * (sd if len(acc) > 1 else 0), 0.01)
+    mean, pub = acc.mean(), cfg["evaluation"]["published_accuracy"]
+    sd = acc.std() if len(acc) > 1 else 0.0  # one seed: no spread, only the 0.01 margin (D280)
+    ok = abs(pub - mean) <= max(2 * sd, 0.01)
     print(f"Published TF-JEPA: ours {mean:.4f} ± {sd:.4f} (n={len(acc)}), published {pub}: {'WITHIN' if ok else 'OUTSIDE'}"
           f"; F1 ours {results.f1.mean():.4f}, published {cfg['evaluation']['published_f1']}")
 
