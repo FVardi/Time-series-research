@@ -1,0 +1,5 @@
+# HandMovementDirection (UEA archive, EEG), 4 classes, official split (160 / 74); added by D299.
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (10 channels), representation 160 values (d_model 16 per channel, mean over time).
+#   uv run python scripts/pretrain.py configs/tsmtm_uea_handmovementdirection.yaml --seeds 0
+defaults: [datasets/uea_handmovementdirection.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_uea_handmovementdirection

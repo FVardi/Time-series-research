@@ -137,6 +137,12 @@ def speech_commands_v2(captures):
     return labels, groups
 
 
+def cinc2017(captures):
+    """PhysioNet/CinC 2017 (D298): class = the recording's label in REFERENCE-v3.csv (N, A, O, ~); group = the
+    recording, so its windows stay on one side of the split and of the probe's folds."""
+    return list(captures.label), list(captures.record)
+
+
 def official_label(captures):
     """The class label as distributed, for archives whose label column is the task (UCR/UEA, D275); no group
     (the archives give no unit such as subject or recording)."""
@@ -146,4 +152,4 @@ def official_label(captures):
 LABELS = {"cwru": cwru, "cwru_zhao": cwru_zhao, "paderborn_lessmeier": paderborn_lessmeier, "herning": herning, "hust": hust, "synthetic": synthetic,
           "synthetic_kappa": synthetic_kappa, "synthetic_shared": synthetic_shared,
           "xjtu_sy_rul": xjtu_sy_rul, "xjtu_sy_health_stage": xjtu_sy_health_stage, "uci_har": uci_har,
-          "speech_commands_v2": speech_commands_v2, "official_label": official_label}
+          "speech_commands_v2": speech_commands_v2, "official_label": official_label, "cinc2017": cinc2017}

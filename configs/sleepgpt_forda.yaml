@@ -1,0 +1,9 @@
+# FordA (UCR), engine noise, 2 classes, official split, as distributed (D26, D27).
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 32 samples, window cut to 15 x 32 = 480; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_forda.yaml --seeds 0
+defaults: [datasets/forda.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_forda
+
+evaluation:  # D26, D40
+  probes: [logreg]  # D297: logistic regression only (no published SVM number for this method)
+  published_accuracy: null  # none: the paper reports sleep staging, spindles and apnea with fine-tuning

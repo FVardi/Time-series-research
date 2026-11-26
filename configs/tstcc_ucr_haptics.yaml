@@ -1,0 +1,11 @@
+# Haptics (UCR archive, MOTION), 5 classes, official split (155 / 308); added by D299.
+# TS-TCC (permutation fixed, D156); only the values the input shape forces are changed (D105, D256); batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tstcc_ucr_haptics.yaml --seeds 0
+defaults: [datasets/ucr_haptics.yaml, methods/tstcc.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tstcc_ucr_haptics
+
+tstcc:  # D105: the TS2Vec paper's setup (Appendix C.3) = official HAR config, 320 output channels, batch 128
+  changed:  # HAR values changed for the input shape (D105, D156); the HAR value in the comment
+    input_channels: 1  # HAR 9; the only channel
+    features_len: 139  # HAR 18; encoder output length for 1,092 samples; only sizes the unused classifier layer
+    num_classes: 5  # HAR 6; only sizes the unused classifier layer

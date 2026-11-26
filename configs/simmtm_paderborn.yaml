@@ -7,6 +7,6 @@ name: simmtm_paderborn
 
 simmtm:
   changed:  # SleepEEG values changed for the input shape (D159); the SleepEEG value in the comment
-    TSlength_aligned: 5120  # 178; window length (D222; the decoder outputs input_channels x this many values, D159)
-    CNNoutput_channel: 215  # 10; encoder output length for 5,120 samples (checked by the adapter)
+    TSlength_aligned: 2560  # 178; window length (D222, D300; the decoder outputs input_channels x this many values, D159)
+    CNNoutput_channel: 109  # 10; encoder output length for 2,560 samples (as simmtm_xjtu_sy.yaml) (checked by the adapter)
     input_channels: 1  # 1; vibration only (D222)

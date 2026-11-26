@@ -1,0 +1,5 @@
+# NonInvasiveFetalECGThorax1 (UCR archive, ECG), 42 classes, official split (1,800 / 1,965); added by D299.
+# CRT (D293): main.py settings on every dataset; one channel, native; window cut to 736 samples (multiple of 16) -> [time | |FFT| | phase] = 1472; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_ucr_noninvasivefetalecgthorax1.yaml --seeds 0
+defaults: [datasets/ucr_noninvasivefetalecgthorax1.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_ucr_noninvasivefetalecgthorax1

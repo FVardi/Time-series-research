@@ -1,0 +1,5 @@
+# CinCECGTorso (UCR archive, ECG), 4 classes, official split (40 / 1,380); added by D299.
+# Series2Vec (D293): code settings on every dataset; one channel, native; representation 640 (time + frequency encoder).
+#   uv run python scripts/pretrain.py configs/series2vec_ucr_cincecgtorso.yaml --seeds 0
+defaults: [datasets/ucr_cincecgtorso.yaml, methods/series2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: series2vec_ucr_cincecgtorso

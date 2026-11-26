@@ -1,0 +1,5 @@
+# FreezerRegularTrain (UCR archive, DEVICE), 2 classes, official split (150 / 2,850); added by D299.
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 20 samples, window cut to 15 x 20 = 300; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_ucr_freezerregulartrain.yaml --seeds 0
+defaults: [datasets/ucr_freezerregulartrain.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_ucr_freezerregulartrain

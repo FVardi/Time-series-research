@@ -2,8 +2,8 @@
 
 The official code lives unmodified in external/tfc (git submodule, commit 9667582,
 the January 2023 version in code/TFC; D36). It is used for transfer: pretrain on
-the source data (FD-A), then fine-tune encoder + classifier on the target training
-set (FD-B) and test on the target test set.
+the source data (e.g. FD-A, SleepEEG), then fine-tune encoder + classifier on the target
+training set (FD-B, Epilepsy) and test on the target test set.
 
 The official main.py and Trainer() are scripts that read files from fixed paths, so
 they are not called. Instead, the steps of main.py and of Trainer() are written out
@@ -40,16 +40,16 @@ CODE = "tfc/code/TFC"  # the official 2023 code inside the submodule
 NAMES = ("model", "trainer", "dataloader", "augmentations", "loss", "utils")
 trainer = import_official(CODE, "trainer", local_names=NAMES)  # also brings model.py and loss.py
 dataloader = import_official(CODE, "dataloader", local_names=NAMES)  # also brings augmentations.py
-Config = import_official("tfc/code", "config_files.FD_A_Configs", local_names=("config_files",)).Config
 
 
 def official_config(s):
-    """The official FD-A config (main.py picks the config of the pretraining dataset).
+    """The official config of the pretraining dataset, as main.py picks it: s['config_file'] names the file in
+    external/tfc/code/config_files/ (e.g. FD_A_Configs, SleepEEG_Configs; D284).
 
     Every setting we rely on is written in our YAML (s['official_config']) and must
     equal the official file; a difference stops the run, so nothing is silently changed.
     """
-    configs = Config()
+    configs = import_official("tfc/code", f"config_files.{s['config_file']}", local_names=("config_files",)).Config()
     for name, value in s["official_config"].items():
         obj = configs
         for part in name.split(".")[:-1]:  # e.g. 'Context_Cont.temperature'

@@ -9,7 +9,8 @@ the first slice of the harness (D26, D70).
 - Used as distributed: official train/test split (3,601 / 1,320), the archive's per-series
   z-normalisation kept, nothing added (D27, D30). No windows section; FordA is the exception to
   the global standardisation (D255).
-- Probes: `svm_ts2vec` (reproduction where a published number exists) and `logreg`; FordA keeps its
+- Probes: `logreg` (benchmark); `svm_ts2vec` only for TS2Vec and TS-TCC and `ridge_minirocket` only for
+  MiniRocket, to check their published numbers (D297); FordA keeps its
   probes without `floor` (user, 2026-11-10); label budgets 1/10/100 % (D26, D29, D40, D133).
 - Published references: TS2Vec 0.936, T-Loss 0.928, TS-TCC 0.930, MiniRocket 0.950 (own ridge
   probe), TS-JEPA 0.915 (protocol differs) (D26, D32, D65, D81, D108).

@@ -1,0 +1,5 @@
+# UWaveGestureLibrary (UEA), 8 gestures, official split (D275, D276).
+# Series2Vec (D293): code settings on every dataset; 3 channels, native; representation 640 (time + frequency encoder).
+#   uv run python scripts/pretrain.py configs/series2vec_uea_uwavegesturelibrary.yaml --seeds 0
+defaults: [datasets/uea_uwavegesturelibrary.yaml, methods/series2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: series2vec_uea_uwavegesturelibrary

@@ -1,0 +1,52 @@
+# Shared settings of every sleepgpt config (D260): the method's settings that do not depend on the dataset.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this method: docs/methods/sleepgpt.md.
+# Sources: paper = SleepGPT, Nature Communications 17:1198 (2026), Methods; code = github.com/LordXX505/SleepGPT at commit
+# fcbb2c7 (main/config.py: config, pretrain_shhs_stage1 (multi-pretext), pretrain_time_fft_mtm (masked autoencoder);
+# Pt_unify.sh: the masked-autoencoder run behind the released checkpoint). Recipe of the paper (user, D294): large
+# model, stage 1 = 20 epochs of mtm + itc + itm, stage 2 = 100 epochs of mtm. Per-stage optimiser values are the code's
+# (the paper's Supplementary Tables 17-18 are not yet checked against them).
+method: sleepgpt
+device: cuda
+sleepgpt:
+  model_arch: backbone_large_patch200  # paper (~134 M parameters) = released checkpoint = Pt_unify.sh: width 768, 12 layers,
+                                       # 16 heads, last 2 layers time-frequency (multiway_transformer.py) (D294)
+  activation_checkpointing: false  # D295: true on the multichannel datasets (memory); same results, about a third slower
+  mask_ratio: 0.75  # code (pretrain_shhs_stage1, pretrain_time_fft_mtm, Pt_unify.sh); time and frequency patches
+  drop_path_rate: 0.1  # code (both stage configs)
+  loss_function: l1  # code (Pt_unify.sh); paper: |reconstruction - signal|
+  optimizer: adamw  # code (both stage configs; get_optm.set_schedule: betas (0.9, 0.999), eps 1e-8, no decay on norms,
+                    # biases, tokens and embeddings)
+  lr_policy: cosine  # code (both): timm CosineLRScheduler stepped per optimiser step, linear warm-up first
+  mixed_precision: true  # code (config: precision '16-mixed'); on CUDA only
+  encode_batch_size: 256  # series per forward pass when encoding; does not change results
+  stage1:  # multi-pretext stage (paper); code config pretrain_shhs_stage1
+    epochs: 20  # paper (Methods); the code config says 200 (D294)
+    losses: [mtm, itc, itm]  # paper and code: masked reconstruction, time-frequency contrast, matching with hard negatives
+    batch_size: 48  # code (per GPU); at most the number of training series (D277); drop_last false (code)
+    accum_iter: 2  # code: gradient accumulation over 2 batches
+    lr: 5.625e-6  # code: no lr given, so get_optm.set_schedule uses blr * batch * accum_iter * GPUs / 256
+                  # = 1.5e-5 * 48 * 2 * 1 / 256 on one GPU (D294)
+    min_lr: 1.0e-6  # code (config default; the stage config does not set it)
+    warmup_lr: 2.5e-7  # code (config default)
+    warmup_steps: 5  # code (stage config): optimiser steps
+    weight_decay: 0.05  # code
+    mask_strategies: patches  # code (None): 75 % of each sample's time patches at random
+    augmentations: [0, 1, 2, 3, 4]  # code transform_keys: amplitude scale, time shift, DC shift, Gaussian noise, band-stop
+                                    # (each with p 0.5; the time shift changes nothing without labels, as in the code)
+  stage2:  # masked-autoencoder stage (paper); code config pretrain_time_fft_mtm with the values of Pt_unify.sh
+    epochs: 100  # paper (Methods); Pt_unify.sh: 80 (D294)
+    losses: [mtm]  # paper and code
+    batch_size: 160  # code (Pt_unify.sh, per GPU); at most the number of training series (D277)
+    accum_iter: 2  # code (config default)
+    lr: 2.5e-4  # code (Pt_unify.sh)
+    min_lr: 5.0e-8  # code (Pt_unify.sh)
+    warmup_lr: 5.0e-8  # code (Pt_unify.sh)
+    warmup_steps: 0.1  # code (Pt_unify.sh): a tenth of the optimiser steps
+    weight_decay: 0.05  # code (pretrain_time_fft_mtm)
+    mask_strategies: all  # code: per sample one of random patches / whole channels / the last patches
+    augmentations: [1, 4, 6, 7]  # code transform_keys: time shift, band-stop, patch permutation, time inversion
+                                 # (shift and inversion change nothing without labels, as in the code)
+  # Fixed in the code, not settings: 15 patches per channel and window (D294: patch = 2 * (L // 30)); spectrogram per
+  # patch (Hann, hop half a patch, n_fft 256, first 100 bins); band-stop notch 0.3-35 at sampling rate 100 (i.e. in
+  # units of the data's sampling rate x 100); learnable temperatures start at 1/0.07; mask decoders are linear.

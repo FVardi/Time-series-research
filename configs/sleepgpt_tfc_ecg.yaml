@@ -1,0 +1,5 @@
+# TF-C ECG, 4 classes, the files' split, no transfer (D276).
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 100 samples, window cut to 15 x 100 = 1500; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_tfc_ecg.yaml --seeds 0
+defaults: [datasets/tfc_ecg.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_tfc_ecg

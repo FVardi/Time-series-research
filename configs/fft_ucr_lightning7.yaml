@@ -1,0 +1,5 @@
+# Lightning7 (UCR archive, SENSOR), 7 classes, official split (70 / 73); added by D299.
+# Baseline (D75 c, D76 item 2): one-sided linear |FFT| magnitude spectrum per channel, probed directly; standardised as every input (D253, D255).
+#   uv run python scripts/pretrain.py configs/fft_ucr_lightning7.yaml --seeds 0
+defaults: [datasets/ucr_lightning7.yaml, methods/fft.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fft_ucr_lightning7

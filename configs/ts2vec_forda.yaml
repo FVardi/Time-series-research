@@ -3,6 +3,6 @@ defaults: [datasets/forda.yaml, methods/ts2vec.yaml]  # shared settings (D260), 
 name: ts2vec_forda
 
 evaluation:  # D26
-  probes: [svm_ts2vec, logreg]
+  probes: [svm_ts2vec, logreg]  # D297: SVM only to check the published number; logreg = benchmark
   reproduction_probe: svm_ts2vec  # the probe compared with the published accuracy (was fixed in scripts/evaluate.py)
   published_accuracy: 0.936  # TS2Vec paper, FordA, batch size 8

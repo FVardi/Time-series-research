@@ -10,6 +10,6 @@ tstcc:  # D105: the TS2Vec paper's setup (Appendix C.3) = official HAR config, 3
     num_classes: 2  # HAR 6; only sizes the unused classifier layer
 
 evaluation:  # D26, D108
-  probes: [svm_ts2vec, logreg]
+  probes: [svm_ts2vec, logreg]  # D297: SVM only to check the published number (TS2Vec paper); logreg = benchmark
   reproduction_probe: svm_ts2vec  # the protocol the TS2Vec paper used for its baselines
   published_accuracy: 0.930  # TS2Vec paper (arXiv 2106.10466), Table 9, TS-TCC on FordA

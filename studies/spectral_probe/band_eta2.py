@@ -29,7 +29,7 @@ import pandas as pd
 from harness import runs
 
 sys.path.insert(0, os.path.dirname(__file__))
-from probe_spectral import OUT, encoder_inputs, run_config, spectral_targets, window_set_key  # noqa: E402
+from probe_spectral import OUT, define_bands, encoder_inputs, run_config, spectral_targets, window_set_key  # noqa: E402
 
 
 def eta_squared(F, y):
@@ -53,7 +53,8 @@ def main(config_path):
         print(folder, flush=True)
         X, _, cfg = encoder_inputs(folder)
         rate = cfg.get("windows", {}).get("sample_rate_hz")
-        F, info = spectral_targets(X["train"], study["n_bands"], ["relative"], cfg["channels"], rate)  # training windows only
+        bands = define_bands(study, X["train"], rate)  # D244 or D302
+        F, info = spectral_targets(X["train"], bands, ["relative"], cfg["channels"], rate)  # training windows only
         del X
         y = np.load(os.path.join(folder, f"seed_{study['seed']}", "y_train.npy"))  # the run's class labels (scripts/pretrain.py)
         eta2 = eta_squared(F, y)

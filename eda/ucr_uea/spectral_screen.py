@@ -1,7 +1,7 @@
 """Screen the UCR (128) and UEA (30) archives for periodic structure and spectral class information.
 
 Our own screening, not a benchmark: every measure and threshold below is our choice (2026-11-19).
-For each dataset, from the .ts files as distributed (data/raw/ucr_archive, data/raw/uea_archive):
+For each dataset, from the .ts files as distributed (C:/Users/au808956/Documents/Data/raw/ucr_archive, C:/Users/au808956/Documents/Data/raw/uea_archive):
 
 Per series (per channel for multivariate data), on the training file:
   acf_peak  highest autocorrelation after the first zero crossing, at lags up to half the length
@@ -20,7 +20,7 @@ training statistics) gives spec_acc; the same classifier on the raw values gives
 data only); majority = share of the most frequent training class in the test set.
 
 Usage (resumable; datasets already in the CSV are skipped):
-    uv run python eda/ucr_uea/spectral_screen.py data/raw eda/ucr_uea/spectral_screen.csv [dataset ...]
+    uv run python eda/ucr_uea/spectral_screen.py C:/Users/au808956/Documents/Data/raw eda/ucr_uea/spectral_screen.csv [dataset ...]
 """
 
 import csv

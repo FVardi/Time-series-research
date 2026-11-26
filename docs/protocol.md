@@ -13,7 +13,8 @@ decisions are not listed. Dataset- and method-specific rules and departures are 
   Quantized sources are stored as integer codes with scale and offset when every value lies
   exactly on the grid, otherwise as float64, decided per file (D6, D20, D248). Labels,
   resampling, filtering and normalisation happen in the pipeline.
-- **P3 Raw data.** Kept unpacked in `data/raw/<dataset>/` in the archive's layout (D213),
+- **P3 Raw data.** Kept unpacked outside the repo in `C:/Users/au808956/Documents/Data/raw/<dataset>/` (shared by several repos;
+  scripts are given the path, D285) in the archive's layout (D213),
   identified by name, size and modification time (D24); never committed (D8). Exception:
   Paderborn RTF keeps no raw vibration files (D235).
 - **P4 Conversion.** Follow the dataset's documentation and literature; where they say nothing,
@@ -61,8 +62,10 @@ decisions are not listed. Dataset- and method-specific rules and departures are 
 
 - **P15 Frozen encoders, linear probes.** The standard probe is `logreg`: features standardised
   with training statistics, L2 logistic regression, C by 5-fold CV over 10⁻⁴…10⁴ scored by
-  accuracy, `max_iter` 10,000 (D26, D29, D133). Reproduction probes only where a published number
-  uses them: `svm_ts2vec` (FordA), `ridge_minirocket` (MiniRocket on FordA) (D26, D81, D133).
+  accuracy, `max_iter` 10,000 (D26, D29, D133). It is the only probe of the benchmark (D297). Another
+  probe only as a reproduction check where the paper's own number uses it, and only after asking
+  the user: now `svm_ts2vec` for TS2Vec and TS-TCC on FordA, `ridge_minirocket` for MiniRocket on
+  FordA (D26, D81, D133, D297).
 - **P16 Regression probe** `ridge`: standardised, α by 5-fold CV over 10⁻⁴…10⁴ scored by R²
   (D58, D59, D170); `ridge_grouped` (XJTU-SY) over 10⁻⁶…10⁸ (D247). Floors: `floor` (most
   frequent class, D83), `floor_mean` (training mean, D170).
@@ -88,8 +91,8 @@ decisions are not listed. Dataset- and method-specific rules and departures are 
 
 - **P23 Standard runs.** One per method and dataset: `configs/<method>_<dataset>.yaml`, the
   dataset's one split, seed 0; only these enter benchmark tables (D239). Trained now (D276): TS2Vec,
-  TS-TCC, TF-C (positives), TF-JEPA, FEI (to add), and the baselines, on FordA, CWRU, HUST, Paderborn,
-  UCI HAR, Speech Commands, the UCR/UEA subset and the TF-C sets SleepEEG, Epilepsy, ECG; Herning and
+  TS-TCC, TF-C (positives), TF-JEPA, FEI (D288, D289), W-JEPA (D291), TS-MTM (D292), CRT, Series2Vec, FA-NT-Xent (D293), SleepGPT (D294), and the baselines, on FordA, CWRU, HUST, Paderborn,
+  UCI HAR, Speech Commands, the UCR/UEA subset, the TF-C sets SleepEEG and Epilepsy, CinC 2017 ECG (D298); Herning and
   XJTU-SY out for now; existing runs of the other methods are kept. `--seeds` overrides the
   config's seeds while exploring (D201); more seeds for conclusions later. Baselines use the same
   seeds so differences are paired (D78).

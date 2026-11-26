@@ -1,0 +1,5 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# W-JEPA (D291): settings as on every dataset; all 9 channels (10 tokens each), representation 90 tokens x 384 flattened.
+#   uv run python scripts/pretrain.py configs/wjepa_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/wjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: wjepa_uci_har

@@ -8,7 +8,7 @@ method: tfc
 device: cuda
 
 tfc:
-  encoder:  # both branches; sized from the data; on 5,120 samples each encoder ends longer than on CWRU (no setting changes, as D151)
+  encoder:  # both branches; sized from the data; on 2,560 samples (D300) each encoder ends longer than on CWRU (no setting changes, as D151)
     channels: [32, 64, 128]  # paper (as the ablation, D124)
     kernel_size: 8  # paper (as the ablation, D124); official FD_A config 32
     strides: [8, 1, 1]  # paper (as the ablation, D124)

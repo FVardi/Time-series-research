@@ -13,7 +13,7 @@ import scipy.io
 from harness.data import canonical, ottawa_vafdc
 from scripts.convert_ottawa_vafdc import convert
 
-SOURCE = ("data/raw/ottawa_vafdc/University of Ottawa Ball-bearing Vibration and Acoustic Fault Data "
+SOURCE = ("C:/Users/au808956/Documents/Data/raw/ottawa_vafdc/University of Ottawa Ball-bearing Vibration and Acoustic Fault Data "
           "under Constant Load and Speed Conditions (UODS-VAFDC)")
 
 

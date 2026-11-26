@@ -1,0 +1,5 @@
+# Phoneme (UCR), segmented speech audio, 39 phonemes, official split (D275).
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 68 samples, window cut to 15 x 68 = 1020; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_ucr_phoneme.yaml --seeds 0
+defaults: [datasets/ucr_phoneme.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_ucr_phoneme

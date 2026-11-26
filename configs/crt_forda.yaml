@@ -1,0 +1,9 @@
+# FordA (UCR), engine noise, 2 classes, official split, as distributed (D26, D27).
+# CRT (D293): main.py settings on every dataset; one channel; window cut to 496 samples (multiple of 16) -> [time | |FFT| | phase] = 992; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_forda.yaml --seeds 0
+defaults: [datasets/forda.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_forda
+
+evaluation:  # D26, D40
+  probes: [logreg]  # D297: logistic regression only (no published SVM number for this method)
+  published_accuracy: null  # none: the paper reports PTB-XL, HAR and Sleep-EDF with fine-tuning

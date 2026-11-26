@@ -1,0 +1,9 @@
+# FordA (UCR), engine noise, 2 classes, official split, as distributed (D26, D27).
+# FEI (D288): settings as on every dataset; one channel, as the official model; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/fei_forda.yaml --seeds 0
+defaults: [datasets/forda.yaml, methods/fei.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fei_forda
+
+evaluation:  # D26, D40
+  probes: [logreg]  # D297: logistic regression only (no published SVM number for this method)
+  published_accuracy: null  # none comparable: the paper's UCR results pretrain on SleepEEG and train a linear layer (Appendix)

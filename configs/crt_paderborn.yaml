@@ -1,0 +1,8 @@
+# Paderborn: Lessmeier et al. (2016) Section 7.3 (D220), inputs D222, pretraining on the training windows (D225).
+# Written for 5,120 samples; since D300 the windows are 2,560 (whether CRT now fits is not re-checked).
+# CRT (D293): main.py settings on every dataset; one channel; window cut to 5120 samples (multiple of 16) -> [time | |FFT| | phase] = 10240; representation 128.
+# Not run (D293): attention over 1,283 tokens at batch 128 (about 7 GB per score tensor, 6 layers): does not fit in 24 GB.
+# All 10 combinations, seed 0 (D239):
+#   uv run python scripts/run_combinations.py configs/crt_paderborn.yaml --seeds 0
+defaults: [datasets/paderborn.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_paderborn

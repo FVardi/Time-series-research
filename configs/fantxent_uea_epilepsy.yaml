@@ -1,0 +1,5 @@
+# Epilepsy (UEA), wrist accelerometer (3 axes, 16 Hz), 4 activities incl. mimicked seizures, official split (D275).
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); 3 channels, native; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_uea_epilepsy.yaml --seeds 0
+defaults: [datasets/uea_epilepsy.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_uea_epilepsy

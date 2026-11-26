@@ -1,0 +1,6 @@
+# Speech Commands v0.02, 35 words, official split (D274).
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); one channel; representation 128.
+# Not run (D293): 4-head attention over 4,000 steps at batch 64 (about 16 GB per score tensor): does not fit.
+#   uv run python scripts/pretrain.py configs/fantxent_speech_commands_v2.yaml --seeds 0
+defaults: [datasets/speech_commands_v2.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_speech_commands_v2

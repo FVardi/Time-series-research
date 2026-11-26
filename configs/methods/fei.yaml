@@ -1,0 +1,26 @@
+# Shared settings of every fei config (D260): the method's settings that do not depend on the dataset.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this method: docs/methods/fei.md.
+# Sources: paper = Fu & Hu, AAAI 2025 (arXiv 2412.20790v2, with Appendix.pdf); code = github.com/USTBInnovationPark/
+# Frequency-masked-Embedding-Inference at commit 0b6d369 (config/configs.py: PretrainConfig, FEIConfig; util/trainer.py:
+# pre_train; models/pretrain_models.py: FEIModel). Paper and code agree unless a comment says otherwise.
+method: fei
+device: cuda
+fei:
+  epochs: 100  # D288 (user): fixed, the official maximum (code pretrain_epoch, paper "100 (maximum)"); the code's early
+               #   stopping on SleepEEG's validation loss (patience 5) is not used
+  batch_size: 512  # paper and code (pretrain_batch_size); at most the number of training series (D277)
+  drop_last: false  # code: DataLoader default in TrainableModule.prepare_data; paper silent
+  encoder_size: big  # paper ("1D ResNet", embedding 1024) and code: 'big' = stages of 128, 256, 512, 1024 channels
+  stride: 2  # code (PretrainConfig.stride); paper silent
+  feature_fusion: mean  # code: e = encoder output averaged over time; also the classifier's input (encode())
+  ema_momentum: 0.995  # paper α and code start value; D288 (user): the code's linear rise to 1 over all steps is used
+  mask_ratio: [0.0, 0.7]  # share of rFFT bins removed, U(β1, β2): paper (β1 0, β2 0.7) and code (reduce_mask_ratio);
+                          #   discrete masks (paper: DFM; code mask_type 'discrete'), drawn fresh per batch (D288)
+  lr_gamma: 0.9  # ExponentialLR per epoch: paper ("exponential decay coefficient 0.9") and code (pretrain_lr_gamma)
+  optimizer:  # AdamW (paper and code)
+    lr: 2.0e-4  # paper and code (pretrain_lr)
+    betas: [0.9, 0.999]  # paper; code: PyTorch default (the same)
+    eps: 1.0e-8  # PyTorch AdamW default (code does not set it)
+    weight_decay: 0.01  # PyTorch AdamW default (code does not set it; paper silent)
+  encode_batch_size: 256  # series per forward pass when encoding; does not change results

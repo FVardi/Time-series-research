@@ -1,0 +1,5 @@
+# ERing (UEA archive, HAR), 6 classes, official split (30 / 270); added by D299.
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); 4 channels, native; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_uea_ering.yaml --seeds 0
+defaults: [datasets/uea_ering.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_uea_ering

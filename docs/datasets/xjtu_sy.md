@@ -36,7 +36,7 @@ conditions (our choice); pretraining on every non-test bearing.
 - Input-length test (2026-11-12, diagnostics, FFT baseline, seed 0): first 2,560 points per minute vs whole
   minute. Stage logreg 1/10/100 %: 0.931/0.806/0.711 vs 0.893/0.818/0.824 (floor 0.450). RUL ridge RMSE (min)
   26.6/40.5/21.5 vs 24.7/21.7/20.0, R² at 100 % −0.76 vs −0.74 (floor RMSE 96–105). Runs
-  `runs/20261112_11*_fft_xjtu_sy*_first2560`, whole-minute runs in `runs/archive/`. Led to D266.
+  `runs/20261112_11*_fft_xjtu_sy*_first2560`, whole-minute runs archived, deleted 2026-11-25 (D296). Led to D266.
 - Runs to redo under D266 (`scripts/queue_xjtu.ps1`). Methods: TS2Vec, T-Loss, TS-TCC, TS-JEPA (173
   epochs), PatchTST, SimMTM and the TF-C variants on both tasks; FreRA (D264) and TF-JEPA (D256) not run.
 - Option, not built (D263): both tasks pretrain on the same 12 bearings, so one pretrained model per

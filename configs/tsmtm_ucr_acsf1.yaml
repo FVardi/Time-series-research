@@ -1,0 +1,5 @@
+# ACSF1 (UCR), appliance power consumption, 10 appliance types, official split (D275).
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (1 channel), representation 16 values (d_model 16 per channel, mean over time).
+#   uv run python scripts/pretrain.py configs/tsmtm_ucr_acsf1.yaml --seeds 0
+defaults: [datasets/ucr_acsf1.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_ucr_acsf1

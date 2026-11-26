@@ -21,7 +21,8 @@ def import_official(repo, module, local_names, stub_packages=(), preload=()):
 
     local_names:   top-level module names the repository uses for its own files.
     stub_packages: packages whose __init__.py must be skipped (see harness/methods/tloss.py);
-                   an empty package object pointing at the folder is used instead.
+                   an empty package object pointing at the folder is used instead. Subpackages are
+                   given with dots ('main.datasets', see harness/methods/sleepgpt.py).
     preload:       submodules to import explicitly (needed when __init__.py is skipped).
     """
     repo_dir = os.path.join(EXTERNAL, repo)
@@ -34,7 +35,7 @@ def import_official(repo, module, local_names, stub_packages=(), preload=()):
     try:
         for pkg in stub_packages:
             stub = types.ModuleType(pkg)
-            stub.__path__ = [os.path.join(repo_dir, pkg)]
+            stub.__path__ = [os.path.join(repo_dir, *pkg.split("."))]  # 'a.b' -> folder a/b
             sys.modules[pkg] = stub
         for name in preload:
             importlib.import_module(name)

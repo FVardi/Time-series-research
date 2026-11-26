@@ -2,7 +2,7 @@
 # (decides whether one channel = one bearing holds; D121 and the CWRU split).
 # Choices below are Claude's, for this check only.
 name: crosstalk_cwru
-source: data/raw/cwru
+source: C:/Users/au808956/Documents/Data/raw/cwru
 fs_hz: 12000          # fault files
 normal_fs_hz: 48000   # normal files 97-100 (eda/cwru/check_normal_fs.py)
 normal_files: {0: 97, 1: 98, 2: 99, 3: 100}   # load (hp): file

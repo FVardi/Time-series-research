@@ -1,0 +1,8 @@
+# UWaveGestureLibrary (UEA), 8 gestures, official split (D275, D276).
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); 3 channels, one slot each; patch 20 samples, window cut to 15 x 20 = 300; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_uea_uwavegesturelibrary.yaml --seeds 0
+defaults: [datasets/uea_uwavegesturelibrary.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_uea_uwavegesturelibrary
+
+sleepgpt:
+  activation_checkpointing: true  # D295: 3 channels; the stored activations do not fit in 24 GB otherwise (same results)

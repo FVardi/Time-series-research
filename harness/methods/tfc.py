@@ -244,6 +244,24 @@ def tfc_loss(out, out_aug, l):
     return lam * (loss_t + loss_f) + (1 - lam) * consistency
 
 
+def finetune_ssl_loss(out, out_aug, s):
+    """Self-supervised part of the fine-tuning loss, added to the classification loss; s["finetune"]["loss"] says which:
+      "paper":    the pretraining loss, tfc_loss (D41 item 6)
+      "official": S_TF + 0.1 (L_T + L_F), the weighting of the official 2023 fine-tuning (trainer.model_finetune:
+                  loss_p + l_TF + lam * (loss_t + loss_f), lam = 0.1; D286). With our NT-Xent; the official code adds a
+                  poly term to its NT-Xent.
+    """
+    kind = s["finetune"]["loss"]
+    if kind == "paper":
+        return tfc_loss(out, out_aug, s["loss"])
+    if kind == "official":
+        h_t, z_t, h_f, z_f = out
+        h_ta, _, h_fa, _ = out_aug
+        tau = s["loss"]["temperature"]
+        return nt_xent(z_t, z_f, tau) + 0.1 * (nt_xent(h_t, h_ta, tau) + nt_xent(h_f, h_fa, tau))
+    raise ValueError(f"tfc.finetune.loss must be 'paper' or 'official', not {kind!r}")
+
+
 # ----------------------------------------------------------------------------- training
 
 def to_device(X, device):
@@ -354,7 +372,7 @@ def finetune(model, data, s, device):
             idx = idx.to(device)
             out, out_aug = augmented_step(model, x_tr[idx], s)
             _, z_t, _, z_f = out
-            loss = F.cross_entropy(classifier(torch.cat([z_t, z_f], dim=1)), y_tr[idx]) + tfc_loss(out, out_aug, s["loss"])
+            loss = F.cross_entropy(classifier(torch.cat([z_t, z_f], dim=1)), y_tr[idx]) + finetune_ssl_loss(out, out_aug, s)
             opt_model.zero_grad()
             opt_clf.zero_grad()
             loss.backward()

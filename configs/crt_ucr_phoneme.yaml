@@ -1,0 +1,5 @@
+# Phoneme (UCR), segmented speech audio, 39 phonemes, official split (D275).
+# CRT (D293): main.py settings on every dataset; one channel; window cut to 1024 samples (multiple of 16) -> [time | |FFT| | phase] = 2048; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_ucr_phoneme.yaml --seeds 0
+defaults: [datasets/ucr_phoneme.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_ucr_phoneme

@@ -1,0 +1,5 @@
+# CWRU literature protocol (Zhao et al. 2020; D167, D177-D179): 10 classes, drive end, 0 hp, 1,024-sample windows.
+# CRT (D293): main.py settings on every dataset; one channel; window cut to 1024 samples (multiple of 16) -> [time | |FFT| | phase] = 2048; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_cwru.yaml --seeds 0
+defaults: [datasets/cwru.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_cwru

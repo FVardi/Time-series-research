@@ -1,0 +1,5 @@
+# HUST bearings, the dataset authors' 7-class classification protocol (Thuan & Hong, arXiv 2302.12533; D226).
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 136 samples, window cut to 15 x 136 = 2040; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_hust.yaml --seeds 0
+defaults: [datasets/hust.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_hust

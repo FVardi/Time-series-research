@@ -1,0 +1,5 @@
+# LargeKitchenAppliances (UCR archive, DEVICE), 3 classes, official split (375 / 375); added by D299.
+# CRT (D293): main.py settings on every dataset; one channel, native; window cut to 720 samples (multiple of 16) -> [time | |FFT| | phase] = 1440; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_ucr_largekitchenappliances.yaml --seeds 0
+defaults: [datasets/ucr_largekitchenappliances.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_ucr_largekitchenappliances

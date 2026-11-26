@@ -1,0 +1,5 @@
+# BasicMotions (UEA), smart watch accelerometer and gyroscope (6 channels, 10 Hz), 4 activities, official split (D275).
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (6 channels), representation 96 values (d_model 16 per channel, mean over time).
+#   uv run python scripts/pretrain.py configs/tsmtm_uea_basicmotions.yaml --seeds 0
+defaults: [datasets/uea_basicmotions.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_uea_basicmotions

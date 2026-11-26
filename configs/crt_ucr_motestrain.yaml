@@ -1,0 +1,5 @@
+# MoteStrain (UCR archive, SENSOR), 2 classes, official split (20 / 1,252); added by D299.
+# CRT (D293): main.py settings on every dataset; one channel, native; window cut to 80 samples (multiple of 16) -> [time | |FFT| | phase] = 160; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_ucr_motestrain.yaml --seeds 0
+defaults: [datasets/ucr_motestrain.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_ucr_motestrain

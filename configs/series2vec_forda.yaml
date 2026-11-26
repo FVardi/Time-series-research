@@ -1,0 +1,9 @@
+# FordA (UCR), engine noise, 2 classes, official split, as distributed (D26, D27).
+# Series2Vec (D293): code settings on every dataset; one channel; representation 640 (time + frequency encoder).
+#   uv run python scripts/pretrain.py configs/series2vec_forda.yaml --seeds 0
+defaults: [datasets/forda.yaml, methods/series2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: series2vec_forda
+
+evaluation:  # D26, D40
+  probes: [logreg]  # D297: logistic regression only (no published SVM number for this method)
+  published_accuracy: null  # none per dataset: the paper reports UCR only as aggregate win/draw/loss counts

@@ -1,0 +1,5 @@
+# NonInvasiveFetalECGThorax1 (UCR archive, ECG), 42 classes, official split (1,800 / 1,965); added by D299.
+# TS2Vec; settings as on every dataset, no shape-dependent setting (D153, D256).
+#   uv run python scripts/pretrain.py configs/ts2vec_ucr_noninvasivefetalecgthorax1.yaml --seeds 0
+defaults: [datasets/ucr_noninvasivefetalecgthorax1.yaml, methods/ts2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: ts2vec_ucr_noninvasivefetalecgthorax1

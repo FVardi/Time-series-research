@@ -11,6 +11,7 @@ device: cuda  # the official frequency augmentation only runs on a GPU
 
 tfc_official:
   subset: false  # D37; the official main.py hard-codes True (debugging subset)
+  config_file: FD_A_Configs  # external/tfc/code/config_files/ (D284: named here; it was fixed in the adapter)
   weight_decay: 0.0003  # hard-coded in the official main.py for both Adam optimizers
   official_config:  # checked against external/tfc/code/config_files/FD_A_Configs.py; a difference stops the run
     num_epoch: 40  # used for both pretraining and fine-tuning

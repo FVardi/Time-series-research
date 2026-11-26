@@ -1,0 +1,6 @@
+# Speech Commands v0.02, 35 words, official split (D274).
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (1 channel), representation 16 values (d_model 16 per channel, mean over time).
+# Not run (D292): the reconstruction decoder alone would have 4.1 B parameters at 16,000 samples (5.1 B in all, ~80 GB with Adam).
+#   uv run python scripts/pretrain.py configs/tsmtm_speech_commands_v2.yaml --seeds 0
+defaults: [datasets/speech_commands_v2.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_speech_commands_v2

@@ -1,0 +1,5 @@
+# SelfRegulationSCP2 (UEA archive, EEG), 2 classes, official split (200 / 180); added by D299.
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (7 channels), representation 112 values (d_model 16 per channel, mean over time).
+#   uv run python scripts/pretrain.py configs/tsmtm_uea_selfregulationscp2.yaml --seeds 0
+defaults: [datasets/uea_selfregulationscp2.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_uea_selfregulationscp2

@@ -1,0 +1,5 @@
+# SelfRegulationSCP2 (UEA archive, EEG), 2 classes, official split (200 / 180); added by D299.
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); 7 channels, native; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_uea_selfregulationscp2.yaml --seeds 0
+defaults: [datasets/uea_selfregulationscp2.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_uea_selfregulationscp2

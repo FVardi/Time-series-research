@@ -242,7 +242,7 @@ def read_tables(paths, experiment, members):
             "dynamic_load_amplitude_n_range": dyn, "dynamic_load_excitation": excitation,
             "bearing": BEARING, "sensors": SENSORS, "stop_criterion": STOP_CRITERION,
             "units_note": f"volts as recorded; g/V conversion factor and gain in {experiment}/{experiment}_log.pdf "
-                          "(kept in data/raw/paderborn_rtf/, D235)",
+                          "(kept in C:/Users/au808956/Documents/Data/raw/paderborn_rtf/, D235)",
             "measTime": "not stored: checked equal to sample index / sample rate within 1e-9 s in every file",
             "conversion_notes": notes,
         }),

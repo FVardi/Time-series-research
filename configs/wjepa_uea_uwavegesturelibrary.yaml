@@ -1,0 +1,5 @@
+# UWaveGestureLibrary (UEA), 8 gestures, official split (D275, D276).
+# W-JEPA (D291): settings as on every dataset; all 3 channels (10 tokens each), representation 30 tokens x 384 flattened.
+#   uv run python scripts/pretrain.py configs/wjepa_uea_uwavegesturelibrary.yaml --seeds 0
+defaults: [datasets/uea_uwavegesturelibrary.yaml, methods/wjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: wjepa_uea_uwavegesturelibrary

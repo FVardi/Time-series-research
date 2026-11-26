@@ -1,0 +1,58 @@
+# TS-MTM, ETTh1 forecasting (D279, D292): pretraining with the harness adapter and the benchmark settings (copied
+# below from configs/methods/tsmtm.yaml on 2026-11-24; shared parts cannot be named from a study folder), then the
+# official fine-tuning and test (exp/exp_tsmtm.py: train, test) with scripts/finetune/ETTh1.sh's values, commit 264d9f2.
+#   uv run python studies/transfer_check/tsmtm_etth1.py studies/transfer_check/configs/tsmtm_etth1.yaml
+name: tsmtm_etth1
+method: tsmtm
+seeds: [0]  # one seed (user, D280); run.py uses seed 2024
+device: cuda
+
+data:  # ETTh1.csv of the ETDataset repository (github.com/zhouhaoyi/ETDataset, ETT-small; md5 8381763947c85f4be6ac456c508460d6)
+  root_path: C:/Users/au808956/Documents/Data/raw/ett/  # D285
+  data_path: ETTh1.csv
+  seq_len: 336  # ETTh1 scripts
+  pretrain_pred_len: 96  # run.py default; sets how many training windows the official Dataset_ETT_hour gives (8,209)
+
+tsmtm:  # pretraining: the benchmark settings (configs/methods/tsmtm.yaml) = scripts/pretrain/ETTh1.sh
+  epochs: 50
+  batch_size: 16
+  model:
+    d_model: 16
+    e_layers: 3
+    num_kernels: 5
+    topk: 3
+    tau: 0.2
+    dropout: 0.1
+    head_dropout: 0.1
+    mask_rate: 0.5
+    embed: timeF
+    freq: h
+  optimizer:
+    lr: 1.0e-3
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+    weight_decay: 0.0
+  encode_batch_size: 256
+
+finetune:
+  args:  # run.py arguments changed by scripts/finetune/ETTh1.sh; every other one keeps run.py's default
+    d_model: 16
+    d_ff: 64  # unused by the model
+    n_heads: 8  # unused by the model
+    e_layers: 3
+    kernel_size: 200  # only names the run
+    seg_len: 25  # only names the run
+    p_tmask: 0.2  # only names the run
+    tau: 0.2
+    topk: 3
+    learning_rate: 1.0e-4
+    dropout: 0.2
+    batch_size: 16
+    num_workers: 0  # run.py: 5; data-loading processes only, no effect on results (Windows)
+
+evaluation:  # published ETTh1 MSE / MAE, seq_len 336 (results table in the code repository, 'supervised methods full
+             # resylt.png'; the table labels 192 and 336 as 196 and 366); average 0.405 / 0.424
+  96: {mse: 0.369, mae: 0.396}
+  192: {mse: 0.405, mae: 0.418}
+  336: {mse: 0.424, mae: 0.430}
+  720: {mse: 0.422, mae: 0.451}

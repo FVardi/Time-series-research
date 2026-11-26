@@ -1,7 +1,7 @@
 """Convert the Paderborn run-to-failure data to the canonical format (D236): one run per experiment.
 
 Usage:
-    uv run python scripts/convert_paderborn_rtf.py <folder with the ZIPs, e.g. data/raw/paderborn_rtf> <output root, e.g. data/canonical> [B01 ...]
+    uv run python scripts/convert_paderborn_rtf.py <folder with the ZIPs, e.g. C:/Users/au808956/Documents/Data/raw/paderborn_rtf> <output root, e.g. data/canonical> [B01 ...]
 
 Reads the Zenodo ZIP archives directly (nothing is unpacked). Without experiment names, every
 experiment whose ZIPs are in the folder is converted. Runs that already exist are skipped.

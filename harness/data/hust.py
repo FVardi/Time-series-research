@@ -2,7 +2,7 @@
 
 Decisions: D189, D190 (adopted), D194 (download), D223 (conversion).
 Expects the 99 .mat files in one folder (as downloaded, e.g.
-data/raw/hust/HUST bearing a practical dataset for ball bearing fault diagnosis/HUST bearing dataset/).
+C:/Users/au808956/Documents/Data/raw/hust/HUST bearing a practical dataset for ball bearing fault diagnosis/HUST bearing dataset/).
 
 File names: <fault><bearing digit>0<load digit>.mat, e.g. I402.mat = inner fault, bearing 6204, 200 W
 (the data note explains the bearing and load digits; the middle 0 is in every file name).

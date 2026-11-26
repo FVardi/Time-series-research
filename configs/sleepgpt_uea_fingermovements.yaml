@@ -1,0 +1,8 @@
+# FingerMovements (UEA archive, EEG), 2 classes, official split (316 / 100); added by D299.
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); 28 channels, one slot each; patch 2 samples, window cut to 15 x 2 = 30; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_uea_fingermovements.yaml --seeds 0
+defaults: [datasets/uea_fingermovements.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_uea_fingermovements
+
+sleepgpt:
+  activation_checkpointing: true  # D295: 28 channels; the stored activations do not fit in 24 GB otherwise (same results)

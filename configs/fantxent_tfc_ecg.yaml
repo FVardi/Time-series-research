@@ -1,0 +1,5 @@
+# TF-C ECG, 4 classes, the files' split, no transfer (D276).
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); one channel; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_tfc_ecg.yaml --seeds 0
+defaults: [datasets/tfc_ecg.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_tfc_ecg

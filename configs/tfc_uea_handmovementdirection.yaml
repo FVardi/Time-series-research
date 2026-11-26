@@ -1,0 +1,5 @@
+# HandMovementDirection (UEA archive, EEG), 4 classes, official split (160 / 74); added by D299.
+# TF-C (positives, D123); sized from the data; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfc_uea_handmovementdirection.yaml --seeds 0
+defaults: [datasets/uea_handmovementdirection.yaml, methods/tfc.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfc_uea_handmovementdirection

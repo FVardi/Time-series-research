@@ -1,0 +1,5 @@
+# NonInvasiveFetalECGThorax1 (UCR archive, ECG), 42 classes, official split (1,800 / 1,965); added by D299.
+# TF-JEPA (single pass, channel-independent; D113, D155); official one-token model, width = window length (750); FordA settings otherwise unchanged (D276); batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfjepa_ucr_noninvasivefetalecgthorax1.yaml --seeds 0
+defaults: [datasets/ucr_noninvasivefetalecgthorax1.yaml, methods/tfjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfjepa_ucr_noninvasivefetalecgthorax1

@@ -1,0 +1,5 @@
+# Libras (UEA archive, HAR), 15 classes, official split (180 / 180); added by D299.
+# W-JEPA (D291): settings as on every dataset; 2 channels (10 tokens each), representation 20 tokens x 384 flattened.
+#   uv run python scripts/pretrain.py configs/wjepa_uea_libras.yaml --seeds 0
+defaults: [datasets/uea_libras.yaml, methods/wjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: wjepa_uea_libras

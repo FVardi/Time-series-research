@@ -1,0 +1,6 @@
+# Paderborn: Lessmeier et al. (2016) Section 7.3 (D220), inputs D222, pretraining on the training windows (D225).
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 340 samples; n_fft 340, window cut to 15 x 340 = 5100; representation 1536.
+# All 10 combinations, seed 0 (D239):
+#   uv run python scripts/run_combinations.py configs/sleepgpt_paderborn.yaml --seeds 0
+defaults: [datasets/paderborn.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_paderborn

@@ -1,0 +1,5 @@
+# Epilepsy (UEA), wrist accelerometer (3 axes, 16 Hz), 4 activities incl. mimicked seizures, official split (D275).
+# CRT (D293): main.py settings on every dataset; 3 channels, native; window cut to 192 samples (multiple of 16) -> [time | |FFT| | phase] = 384; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_uea_epilepsy.yaml --seeds 0
+defaults: [datasets/uea_epilepsy.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_uea_epilepsy

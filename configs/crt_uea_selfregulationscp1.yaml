@@ -1,0 +1,5 @@
+# SelfRegulationSCP1 (UEA archive, EEG), 2 classes, official split (268 / 293); added by D299.
+# CRT (D293): main.py settings on every dataset; 6 channels, native; window cut to 896 samples (multiple of 16) -> [time | |FFT| | phase] = 1792; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_uea_selfregulationscp1.yaml --seeds 0
+defaults: [datasets/uea_selfregulationscp1.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_uea_selfregulationscp1

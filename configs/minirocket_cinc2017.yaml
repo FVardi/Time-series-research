@@ -1,0 +1,5 @@
+# PhysioNet/CinC 2017 ECG, 4 classes (N, A, O, ~), 5-s windows, recordings split 80 / 20 at random (D298).
+# Baseline (D75 e): MiniRocket, official defaults; standardised as every input (D253, D255).
+#   uv run python scripts/pretrain.py configs/minirocket_cinc2017.yaml --seeds 0
+defaults: [datasets/cinc2017.yaml, methods/minirocket.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: minirocket_cinc2017

@@ -1,0 +1,5 @@
+# RefrigerationDevices (UCR), household electricity use over 24 h (2-min readings), 3 device types, official split (D275).
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); one channel; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_ucr_refrigerationdevices.yaml --seeds 0
+defaults: [datasets/ucr_refrigerationdevices.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_ucr_refrigerationdevices

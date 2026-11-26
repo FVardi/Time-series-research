@@ -1,0 +1,5 @@
+# Haptics (UCR archive, MOTION), 5 classes, official split (155 / 308); added by D299.
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 72 samples, window cut to 15 x 72 = 1080; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_ucr_haptics.yaml --seeds 0
+defaults: [datasets/ucr_haptics.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_ucr_haptics

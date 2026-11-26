@@ -39,6 +39,27 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D280 | 2026-11-23 | Transfer checks (D279) with seed 0 only | Accepted |
 | D281 | 2026-11-23 | Failed subset runs: memory fixes without change of results (in-place standardisation, large arrays saved in parts, one process per Paderborn combination) and rerun; TF-JEPA on all 10 Paderborn combinations; MiniRocket on SleepEEG not run for now | Accepted |
 | D282 | 2026-11-23 | Transfer checks with each dataset standardised by its own training statistics; TS-TCC on Speech Commands recorded as not fitting; no copy of the training windows for pretraining when there are no pretraining-only windows | Accepted |
+| D283 | 2026-11-23 | Disk full: the TF-JEPA Paderborn model files (10 × 3.4 GB) and Friday's superseded combination 0 deleted; the \|FFT\| baseline computed in chunks (same values) | Accepted |
+| D284 | 2026-11-23 | TF-C check: run the official code on SleepEEG → Epilepsy first (its own config, data and protocol), our version tuned afterwards | Accepted |
+| D285 | 2026-11-24 | Raw data moved out of the repo to `Documents/Data/raw/` (shared by several repos; rig recordings in `Documents/Data/`); scripts, tests and cards use that path directly; canonical and derived data stay in the repo | Accepted |
+| D286 | 2026-11-24 | Tuning our TF-C on SleepEEG → Epilepsy, one change at a time: fine-tuning loss 'paper' or 'official' (official 2023 weighting), fine-tuning from a saved pretrained encoder; the official weighting did not help | Accepted |
+| D287 | 2026-11-24 | TF-C's published transfer result not pursued further: not recreated by the official code or ours; TF-C stays unverified | Accepted |
+| D288 | 2026-11-24 | FEI settings where paper, code and harness differ: 100 epochs fixed (no early stopping), the code's EMA rise 0.995 → 1, masks drawn fresh per batch instead of a pre-drawn pool, several channels through a first convolution with C inputs and one mask | Accepted |
+| D289 | 2026-11-24 | FEI pretrained on each benchmark dataset's training windows, not once on SleepEEG as the paper | Accepted |
+| D290 | 2026-11-24 | Spectral probe bands placed by hand per dataset (class spectra and η² per FFT bin, training windows only), fixed before any probe R² is seen, each with its reason in a file per dataset; replaces the 16 equal-width bands as the targets (amends D244, D270) | Accepted |
+| D291 | 2026-11-24 | W-JEPA added to the benchmark subset (pretrained per dataset; checked on UCI-HAR in the paper's protocol, pretraining on its five other wearable datasets); TS-MTM and TSPulse considered and left out | Accepted (TS-MTM part superseded by D292) |
+| D292 | 2026-11-24 | TS-MTM added after all: the ETTh1 script's settings on every dataset (seq_len = window length), last epoch, representation = forecast-path encoder output averaged over time (16 per channel), positions continued beyond 5,000; checked on ETTh1 forecasting; not run on Speech Commands (5.1 B parameters) | Accepted |
+| D293 | 2026-11-24 | CRT, Series2Vec and FA-NT-Xent added (code settings; CRT patch 8 with windows cut to a multiple of 16 and its encoder's type-embedding bug fixed per token; Series2Vec's soft-DTW over channels kept; FA-NT-Xent at fs 128 and 2 epochs); checks on UCI-HAR (CRT, Series2Vec) and CHB-MIT (FA-NT-Xent); SleepGPT (hypnogram model) dropped | Accepted |
+| D294 | 2026-11-25 | SleepGPT (Nature Communications 2026) added: pretrained per dataset (not the released weights), paper recipe (large model, 20 epochs mtm+itc+itm, then 100 epochs mtm) with the code's per-stage optimiser values, every window treated as one 30-s epoch of 15 patches (patch 2·(L//30), window cut), representation = time + frequency [CLS] | Accepted |
+| D295 | 2026-11-25 | SleepGPT on the multichannel datasets (BasicMotions, UWave, UEA Epilepsy, UCI-HAR) with activation checkpointing per Transformer block: same results, less memory, more compute | Accepted |
+| D296 | 2026-11-25 | Disk full again: `runs/archive/` emptied except the two FordA runs the TF-C ablation plots load (R3 TS2Vec, R4 T-Loss); 14 runs broken by the full disk deleted | Accepted |
+| D297 | 2026-11-26 | Logistic regression is the only benchmark probe; other probes only as reproduction checks where the paper's number uses them, after asking (SVM kept for TS2Vec and TS-TCC on FordA, ridge for MiniRocket); W-JEPA's FordA SVM never converged | Accepted |
+| D298 | 2026-11-26 | TF-C ECG dropped (its training labels do not belong to its signals); the PhysioNet/CinC 2017 training set converted instead: 5-s windows, recordings split 80 / 20 at random, stratified by class | Accepted |
+| D299 | 2026-11-26 | 42 more UCR/UEA datasets: physical sensor recordings (type, raw signal, equal lengths, at least 5 training series per class, no missing values), one per set of recordings, very short and very large ones left out; odd lengths lose their last sample (as D278) | Accepted |
+| D300 | 2026-11-26 | Paderborn at 32 kHz: low-pass and decimate by 2 (scipy `resample_poly`), windows 2,560 samples (80 ms as before); departs from the 64 kHz / 5,120 samples of D222; all Paderborn runs to be redone | Accepted |
+| D301 | 2026-11-26 | TS-TCC not run on UEA RacketSports (30 samples: too few encoder steps for its temporal contrast) | Accepted |
+| D302 | 2026-11-26 | Spectral probe: data-driven bands from the pooled training spectrum, no labels (99 % occupied bandwidth; peaks of the 120 Hz-smoothed spectrum, prominence 6 dB, width 120 Hz / 10 bins at 0.75 of the prominence; bands centred on the peaks, no overlap; fewer than 3 peaks: 3 equal-width bands); `data_bands.py`, `find_bands.py`; the probe still uses D244's bands | Accepted |
+| D303 | 2026-11-26 | Spectral probe on the D302 bands (`bands: data_driven`, from each run's training windows; Paderborn per combination); relative target = band energy / power of all bins (the bands leave gaps); probe and η² rerun on FordA, CWRU, HUST, Paderborn; premise tests not rerun | Accepted |
 
 ## Entries
 
@@ -207,3 +228,291 @@ training windows themselves rather than a copy (same values; no method writes in
 **Alternatives:** TF-C's jitter of the official SleepEEG config (2 instead of 0.1) first; a smaller TS-TCC batch.
 **Consequences:** `harness/transfer.py`, `tfc_ours.py`, `tfjepa_transfer.py`, the transfer configs (FD configs:
 `standardise: none`), `scripts/pretrain.py`, `scripts/queue_subset.ps1`, TS-TCC and Speech Commands cards.
+
+## D283 — Disk space and the |FFT| baseline in chunks (2026-11-23)
+**Status:** Accepted
+**Context:** The work PC's disk was full (3.7 GB free of 953 GB); MiniRocket on Speech Commands failed writing its
+features. |FFT| on Speech Commands ran out of RAM holding the complex spectrum of all 84,843 clips at once.
+**Decision (user):** delete the `model.pt` of the 10 TF-JEPA Paderborn runs of 2026-11-23 (3.4 GB each; representations,
+results and losses kept; only re-encoding needs them) and the whole superseded combination-0 run of 2026-11-20; 39 GB
+free afterwards. |FFT| computes its spectrum in chunks of 1,024 series (identical values, checked).
+**Alternatives:** clearing `runs/archive/` (36 GB) or old downloads (Downloads folder 145 GB).
+**Consequences:** those runs cannot be re-encoded without retraining; `harness/baselines/fft.py`.
+
+## D284 — Official TF-C code on SleepEEG → Epilepsy (2026-11-23)
+**Status:** Accepted
+**Context:** Our TF-C (paper loss) predicts one class on SleepEEG → Epilepsy with and without standardisation (D282): the
+classifier's outputs stay at 0.49–0.51. The official code differs in its fine-tuning loss (classification + consistency +
+0.1 × the two contrastive terms) and reports the best test accuracy over the epochs (D37).
+**Decision (user):** first run the official code end to end on the pair, as distributed, with the official SleepEEG config
+(batch 128, jitter 2) and one seed, to see whether 0.9495 can be recreated; our version is tuned afterwards. The adapter
+takes the official config file from the YAML instead of fixing FD-A's (FD configs name it explicitly; same behaviour).
+**Alternatives:** changing our fine-tuning first; recording TF-C as not verified.
+**Consequences:** `harness/methods/tfc_official.py`, `tfc_official.py` (one-seed check), new config in
+`studies/transfer_check/configs/`.
+
+## D285 — Raw data outside the repo (2026-11-24)
+**Status:** Accepted
+**Context:** Raw data is a property of its source, not of this harness, and other repos should be able to use it.
+**Decision (user):** raw downloads moved to `C:/Users/au808956/Documents/Data/raw/<dataset>/` (layout unchanged, P3/D213);
+the Herning rig sessions and Jim-Tec recordings to `Documents/Data/`. Scripts, tests, EDA configs and cards now name
+`C:/Users/au808956/Documents/Data/raw` directly (the converters already took the raw folder as an argument). `data/canonical/` and
+`data/derived/` stay in the repo (their format is defined by this harness).
+**Alternatives:** raw data inside the repo (not shareable); a directory junction `data/raw` (no edits, but a hidden
+link to set up on every machine); an environment variable for the raw root.
+**Consequences:** the September Herning raw file (`scope_20260901_112732.h5`) was deleted as obsolete, not moved;
+its canonical copy and derived features remain in the repo. Herning references (test, EDA configs, card) still name
+the deleted file. On another machine the path in those files must be changed.
+
+## D286 — Tuning our TF-C on SleepEEG → Epilepsy (2026-11-24)
+**Status:** Accepted
+**Context:** The official TF-C code does not recreate 0.9495 on these files, with or without its debugging subset (its
+fine-tuning reloads epoch 1's model every epoch; `studies/transfer_check/README.md`). Our TF-C predicts one class.
+**Decision (user):** tune our version one change at a time, fine-tuning only, from the encoder pretrained in
+`runs/20261123_142446_tfc_sleepeeg_epilepsy` (`pretrained_from`). Step 1: the official fine-tuning weighting,
+S_TF + 0.1 (L_T + L_F) with the classification loss (`tfc.finetune.loss: official`; 'paper' = the pretraining loss, as
+D41). Result: no better (accuracy 0.803 against 0.815 for the control; validation F1 one-class until about epoch 38).
+**Alternatives:** more fine-tuning steps; selecting the epoch by validation loss; recording TF-C as not verified.
+**Consequences:** `harness/methods/tfc.py` (`finetune_ssl_loss`), `tfc_ours.py` (`pretrained_from`), the three configs
+that fine-tune (`loss: paper`, `pretrained_from: null`: unchanged behaviour), `tfc_sleepeeg_epilepsy_ft_official.yaml`.
+
+## D287 — TF-C reproduction not pursued further (2026-11-24)
+**Status:** Accepted
+**Context:** On SleepEEG → Epilepsy the official TF-C code gives 0.198 (full data) and 0.802 (as shipped, debugging
+subset), our TF-C 0.802–0.815, against 0.9495 published; the official fine-tuning weighting did not help (D286). On FD-A →
+FD-B neither reproduced either (D44, D45).
+**Decision (user):** stop: others also report that TF-C's results cannot be replicated. TF-C stays in the benchmark subset
+(D276) as TF-C (positives), recorded as not verified against its paper. The scripts and configs stay for the record.
+**Alternatives:** more fine-tuning steps (smaller batch, more epochs), epoch selection by validation loss (D286).
+**Consequences:** `studies/transfer_check/README.md`, the TF-C card.
+
+## D288 — FEI settings where paper, code and harness differ (2026-11-24)
+**Status:** Accepted
+**Context:** FEI (D276) is added. Paper and code: at most 100 epochs with early stopping on SleepEEG's validation loss;
+paper EMA 0.995, code a linear rise 0.995 → 1; code draws 512,000 masks before training (16 GB on Speech Commands);
+the official model takes one channel.
+**Decision (user):** 100 epochs, fixed, everywhere incl. the transfer check; the code's EMA rise; masks drawn fresh per
+batch with the official distribution; several channels through a first convolution with C inputs, one mask for all.
+**Alternatives:** early stopping where a validation split exists, or on a held-out 20 % (new split; noisy on small
+sets); fixed 0.995; the official pool; channel-independent as TF-JEPA (D155; 1,024 × C dimensions).
+**Consequences:** `harness/methods/fei.py`, `configs/methods/fei.yaml`, the FEI card.
+
+## D289 — FEI pretrained per dataset (2026-11-24)
+**Status:** Accepted
+**Context:** The FEI paper pretrains once on SleepEEG and transfers to every downstream dataset.
+**Decision:** In the benchmark, FEI is pretrained on each dataset's training windows like every other method (P6,
+P23; transfer is parked, D276). The paper's own setting is checked separately, SleepEEG → Epilepsy (D279).
+**Alternatives:** SleepEEG pretraining for every dataset (transfer as a benchmark task, parked by the user).
+**Consequences:** `configs/fei_<dataset>.yaml`; the FEI card.
+
+## D290 — Spectral probe: bands placed by hand per dataset (2026-11-24)
+**Status:** Accepted
+**Context:** 16 equal-width bands from 0 to Nyquist do not follow the datasets' spectra (FordA: class
+information only in the lowest bands; CWRU: nearly every band separates the classes; HUST, Paderborn: bands
+of 1.6–2 kHz much wider than the spectral structure), so no subset of them gives meaningful targets.
+**Decision:** The user places the band edges per dataset by inspection in `band_spectra.ipynb` (class spectra
+and η² of the log power per FFT bin, training windows only): bands where the classes differ and flat bands
+as controls. Bands are fixed before any probe R² on the representations is looked at, and recorded with a
+reason per band in a file per dataset. Targets, probe and FFT reference otherwise as D244/D246.
+**Alternatives:** a subset of the 16 bands by η² rank (the grid itself is the problem); a finer fixed grid
+(same problem at another scale).
+**Consequences:** per-bin η² added to `band_spectra.ipynb`; band files and `probe_spectral.py` reading them
+follow once bands are placed; the 16-band results stay as they are.
+
+## D291 — W-JEPA added; TS-MTM and TSPulse left out (2026-11-24)
+**Status:** Accepted (TS-MTM part superseded by D292)
+**Context:** Three more methods proposed for the subset (D276): W-JEPA (wavelet-token JEPA for wearable data, arXiv
+2610.19411), TS-MTM (masked temporal-spectral modelling, KDD 2026, forecasting only, settings tuned per dataset) and
+TSPulse (IBM pre-trained model; weights only, no pretraining code).
+**Decision (user):** W-JEPA joins the subset, pretrained on each dataset's training windows like the others (the paper
+pretrains on five other wearable datasets). It is checked on UCI-HAR in the paper's protocol: pretraining with the
+adapter on PAMAP2, DSADS, MHealth, RealWorld and USC-HAD, then the official fine-tuning. TS-MTM and TSPulse are left out.
+**Alternatives:** W-JEPA check with the released checkpoint (tests the fine-tuning only) or pretraining on UCI-HAR
+alone; TSPulse with frozen released weights or the official classification fine-tuning; TS-MTM with the ETTh1 settings
+and an ETTh1 forecasting check.
+**Consequences:** `harness/methods/wjepa.py`, `configs/methods/wjepa.yaml`, `configs/wjepa_<dataset>.yaml`, the W-JEPA
+card, the queue; P23.
+
+## D292 — TS-MTM added after all (2026-11-24)
+**Status:** Accepted
+**Context:** D291 left TS-MTM out: a forecasting method whose scripts tune d_model, batch, epochs and periods per dataset,
+with no classification representation and only forecasting results to check against.
+**Decision (user):** TS-MTM joins the subset with the settings of `scripts/pretrain/ETTh1.sh` on every dataset
+(seq_len = the window length); representation = the encoder output of the official forecast() path averaged over time
+(d_model 16 per channel, periods per series as the official test); checked by ETTh1 forecasting with the official
+fine-tuning. Following from these and earlier rules: the last epoch is kept (the code keeps the lowest validation
+loss; no validation split, as FEI D288); positional embeddings continued beyond the official 5,000 samples (Paderborn);
+not run on Speech Commands (5.1 B parameters, about 80 GB with Adam). The kernel and segment lengths need no scaling:
+they only name the run in the code.
+**Alternatives:** another script's settings; flattening time × d_model as the forecasting head (too large on long
+windows); left out (D291).
+**Consequences:** `harness/methods/tsmtm.py`, `configs/methods/tsmtm.yaml`, `configs/tsmtm_<dataset>.yaml`, the
+TS-MTM card, `studies/transfer_check/tsmtm_etth1.py`, the queue; P23.
+
+## D293 — CRT, Series2Vec and FA-NT-Xent added (2026-11-24)
+**Status:** Accepted
+**Context:** Four methods proposed for the subset: CRT (TNNLS 2023), Series2Vec (DMKD 2024), FA-NT-Xent (IJCNN 2025)
+and SleepGPT. Paper and code differ for CRT (epochs, width) and Series2Vec (soft-DTW over time vs over channels;
+optimiser; sizes); CRT's code needs lengths divisible by 16 at patch 8 and its encoder adds the type embeddings along
+the batch axis; FA-NT-Xent's hard negatives use EEG bands at a fixed 128 Hz and its script trains 2 epochs.
+**Decision (user):** all three join with their code's settings. CRT: patch 8, windows cut to a multiple of 16, the
+type embeddings added per token in encode(); not run on Paderborn and Speech Commands (attention memory). Series2Vec:
+the code as is. FA-NT-Xent: fs 128 on every dataset, 2 epochs; not run on Speech Commands. Checks: CRT on UCI-HAR with
+the paper's protocol (random 80/10/10, official fine-tuning), Series2Vec on UCI-HAR with its linear probe, FA-NT-Xent
+on CHB-MIT leave-one-patient-out. SleepGPT as first identified (medRxiv; sleep-stage sequences) dropped; the
+Nature Communications SleepGPT (raw PSG, 2026) is a different model, decided separately.
+**Alternatives:** CRT: patch length scaled to the window, patch 20, the paper's 300 epochs / width 256, the official
+encoder at batch size 1; Series2Vec: soft-DTW over time (length ≤ 1,024 on CUDA, O(length²) per pair); FA-NT-Xent: real
+sampling rates, EEG datasets only, 100 epochs, no check.
+**Consequences:** adapters `crt.py`, `series2vec.py`, `fantxent.py`, their configs, cards and tests; checks in
+`studies/transfer_check/`; queue and skip list; P23.
+
+## D294 — SleepGPT added (2026-11-25)
+**Status:** Accepted
+**Context:** SleepGPT (Nature Communications 17:1198, 2026; code LordXX505/SleepGPT, open weights) is a time-frequency
+Transformer built for 30-s PSG epochs at 100 Hz (15 patches of 200 samples, fixed EEG/EOG/EMG channel slots). Its paper
+and code differ on the recipe (paper: ~134 M parameters, 20 + 100 epochs; shipped script: base model, 50 epochs,
+resumed); it has no frozen-encoder protocol. Our windows are 100-16,000 samples with 1-9 channels.
+**Decision (user):** pretrained per dataset on the training windows like every method (P6), not the released weights.
+Each window is one "epoch" of 15 patches: patch = 2·(L // 30) (even: the code's half-patch hop must give 30 frames),
+window cut to 15 patches (≤ 16 % of samples, TF-C 178-sample sets), n_fft raised to the patch above 256. Paper recipe:
+large model, stage 1 20 epochs (mtm + itc + itm), stage 2 100 epochs (mtm); per-stage optimiser values from the code
+(stage 1 config, stage-2 script), pending the paper's Supplementary Tables 17-18. Representation: time and frequency
+[CLS] after the final norm, concatenated (1,536).
+**Alternatives:** released weights frozen (windows resampled to 3,000, one PSG slot), or both; fixed small patch with
+cutting, or resampling to 3,000; the code script's base model for 50 epochs; mean over all tokens.
+**Consequences:** adapter `sleepgpt.py` (plus dotted stub packages in `external.py`), configs, card, tests, queue; P23;
+new dependencies lightning, pytorch-lightning, timm. D293's "SleepGPT dropped" concerns the medRxiv model only.
+
+## D295 — SleepGPT: activation checkpointing on the multichannel datasets (2026-11-25)
+**Status:** Accepted
+**Context:** The first SleepGPT run (BasicMotions, 6 channels) ran out of GPU memory in stage 1. Measured: about 0.9 GB
+of stored activations per series in 32-bit (182 tokens through about six forward passes per step: reconstruction,
+two contrast passes, matching with two hard negatives), so batch 40 needs about 20 GB even in 16-bit mixed precision,
+plus 2.5 GB for weights and optimiser; UCI-HAR (9 channels) and stage 2 at batch 160 need more. Single-channel datasets
+(32 tokens) fit. The official code has no checkpointing.
+**Decision (user):** activation checkpointing (torch.utils.checkpoint, non-reentrant, random state restored for the
+recomputation) per Transformer block on the four multichannel datasets; settings unchanged.
+**Alternatives:** smaller batches there (changes results: fewer contrastive negatives, more steps); not running them.
+**Consequences:** `activation_checkpointing` setting (false in `configs/methods/sleepgpt.yaml`, true in the four
+dataset configs); test that a run with it gives the weights of a run without it; about a third more compute there.
+
+## D296 — Disk space: archive emptied (2026-11-25)
+**Status:** Accepted
+**Context:** The work PC's disk was full again (34 MB free of 953 GB). From about 12:15 the GPU queue's runs failed
+writing models and results (14 runs: SleepGPT UWave; all four new methods on UEA Epilepsy and Phoneme; CRT, Series2Vec
+and SleepGPT on RefrigerationDevices; Series2Vec CWRU; CRT FordB), and the queue log lost lines.
+**Decision (user):** delete those 14 broken run folders, and the 65 folders of `runs/archive/` except
+`20261008_084722_ts2vec_forda` and `20261008_092321_tloss_forda` (loaded by `studies/tfc_ablation/configs/plots_forda*.yaml`);
+36 GB free afterwards. The queue reruns the 14 by itself.
+**Alternatives:** keep the archive and delete only its files over 1 GB; the whole archive (the FordA plots lose two rows);
+the Downloads folder (145 GB at D283, outside the repo).
+**Consequences:** the superseded CWRU (D218, D240), XJTU whole-minute (D247) and other archived runs are gone; cards
+updated. `scripts/queue_subset.ps1` no longer re-evaluates the previous run after a failed one.
+
+## D297 — Logistic regression is the only benchmark probe (2026-11-26)
+**Status:** Accepted
+**Context:** Every FordA config also ran TS2Vec's SVM protocol. On W-JEPA's nearly collapsed FordA representations its
+1 % fit (36 series, C = ∞, no iteration limit in the official code) never finishes: the GPU queue hung there twice
+(2026-11-24 18:05, 2026-11-25 14:38).
+**Decision (user):** `logreg` is the only probe of the benchmark. Another probe only to check a paper's own number that
+uses it, and only after asking: `svm_ts2vec` kept for TS2Vec (0.936) and TS-TCC (0.930) on FordA, `ridge_minirocket`
+for MiniRocket (0.950). The other FordA configs list `logreg` only; existing results keep their SVM rows.
+**Alternatives:** an iteration cap on the SVM fit (marked not converged); a time limit; dropping the SVM for W-JEPA only.
+**Consequences:** 11 FordA method configs, P15, FordA card.
+
+## D298 — CinC 2017 ECG replaces TF-C ECG (2026-11-26)
+**Status:** Accepted
+**Context:** Every method and both baselines scored 0.505 on TF-C ECG, the majority class. Checked 2026-11-25: in
+TF-C's `train.pt` the labels do not belong to the signals (the classes look alike and cannot be told apart, even
+by gradient boosting; labels are permuted between recordings), while `test.pt` is labelled correctly; 1,456 of its
+1,904 test windows are also in `train.pt` (details: `docs/datasets/tfc_sets.md`). TF-C reports no classification
+on ECG, so no published comparison is lost.
+**Decision (user):** drop TF-C ECG from the benchmark; convert the challenge's 8,528 training recordings
+(`REFERENCE-v3.csv` labels) as distributed. Windows: TF-C's non-overlapping 5-s segments (1,500 samples). No
+official split exists (the test set is hidden): recordings split 80 / 20 at random, stratified by class, seed 0
+(new `stratify` option of the random split; the unstratified D169 split is unchanged); `logreg` folds grouped by
+recording.
+**Alternatives:** evaluate TF-C ECG on its test file alone by CV (76 % of it is in the pretraining data); keep it.
+**Consequences:** `harness/data/cinc2017.py`, `scripts/convert_cinc2017.py`, `harness/labels.py`, `harness/windows.py`,
+`configs/datasets/cinc2017.yaml` and 13 method configs, card, test; queue: `tfc_ecg` replaced by `cinc2017`; the
+TF-C ECG runs stay but are not part of the benchmark.
+
+## D299 — More UCR/UEA datasets: physical sensor recordings (2026-11-26)
+**Status:** Accepted
+**Context:** The UCR/UEA subset (D275) held only the nine series the screening found periodic. The user asked for more.
+**Decision (user):** rule (`eda/ucr_uea/physical_select.py`): a physical sensor type in the archive's dataset table
+(ECG, EEG, EOG, EMG, MEG, EPG, HAR, motion, audio, speech, power use, sensor, hemodynamics), the series a signal over
+time (not outlines, spectrograms or cepstra), equal lengths, at least 5 training series per class (the probe's
+5-fold CV), no missing values (the reader stops on them); 60 of the 157 screened datasets qualify. Kept one per set of
+recordings (not UWaveGestureLibraryAll/X/Y/Z, CricketX/Y/Z, GunPointMaleVersusFemale, GunPointOldVersusYoung,
+FreezerSmallTrain, NonInvasiveFetalECGThorax2, WormsTwoClass, EOGVerticalSignal, DodgerLoopGame) and left out the very
+short (PenDigits 8, ItalyPowerDemand 24 samples) and very large (FaceDetection, MotorImagery, EigenWorms): 42
+datasets (list: `docs/datasets/ucr_uea.md`). As D275: official split, one window per series, standardised (P7),
+label budgets where every class keeps 5 labels. Odd lengths lose their last sample, as UWaveGestureLibrary (D278),
+for every method. Not run: CRT where the window is shorter than 64 samples (the official model fails),
+FA-NT-Xent with 20 or fewer training series (its k_hard 20 negatives).
+**Alternatives:** all 60; the duplicates kept; zero-padding odd lengths.
+**Consequences:** `physical_select.py` and its CSV, 42 dataset configs and 546 method configs, `convert_ucr_uea.py`
+(converts them by default), queue (after the current datasets) and skip list, card.
+
+## D300 — Paderborn at 32 kHz (2026-11-26)
+**Status:** Accepted
+**Context:** Above about 14 kHz two healthy training bearings (K001, K003) hold about ten times the power of every
+other bearing; K004/K005 (test) look like the damaged ones: a bearing/mounting effect, not a fault signature. The user
+does not need content above 14 kHz and wants shorter series.
+**Decision (user):** low-pass filter and decimate by 2, 64 → 32 kHz (the harness's resampling, scipy `resample_poly`
+with its FIR anti-alias filter, cut-off at the new Nyquist 16 kHz); windows 2,560 samples, the same 80 ms (and number
+of windows) as D222. Departs from D222 (and Lessmeier et al.'s 64 kHz); comparability with 64 kHz results is lost.
+Note: the band was chosen after seeing it separate training from test bearings; the 14–16 kHz band stays, and the
+bearing differences are broadband (also below 14 kHz), so the effect is reduced, not removed.
+**Alternatives:** keep 64 kHz (D222); 5,120 samples at 32 kHz (160 ms, half the windows); a hard cut at 14 kHz.
+**Consequences:** `configs/datasets/paderborn.yaml`; length values in the SimMTM and TS-TCC configs (as XJTU-SY,
+2,560 samples); comments in CRT, TF-JEPA and TF-C configs; card. All Paderborn runs (every method, D263) to be redone;
+whether TF-JEPA and CRT now fit is not checked.
+
+## D301 — TS-TCC not run on RacketSports (2026-11-26)
+**Status:** Accepted
+**Context:** The first queue run failed (2026-11-26): 30 samples give 6 encoder output steps, and the official temporal
+contrasting module (`external/tstcc/models/TC.py`) draws a start step below steps − timesteps = 0 (HAR config: 6
+timesteps). Every other D299 dataset gives at least 8 steps.
+**Decision:** recorded as not run (skip list, config note), as other shapes the official code cannot take (D292, D293, D299).
+**Alternatives:** fewer timesteps (a change of the official settings for one dataset); padding the series.
+**Consequences:** `scripts/queue_subset.ps1`, `configs/tstcc_uea_racketsports.yaml`.
+
+## D302 — Spectral probe: data-driven bands (2026-11-26)
+**Status:** Accepted
+**Context:** The probe's 16 equal-width bands (D244) do not follow the spectra; picking bands by class contrast
+(η², D270) would build the class structure into the targets. The user wants bands from the signal alone.
+**Decision (user):** per dataset and channel, from the mean power spectrum of all training windows (no labels):
+the 99 % occupied bandwidth (ITU-R SM.328); peaks with `scipy.signal.find_peaks` on the whole spectrum, smoothed by
+a 120 Hz moving average of the power (10 bins without a sample rate; own value, = the minimum width), prominence
+≥ 6 dB, width ≥ 120 Hz (10 bins), the width measured at 0.75 × prominence below the top; peaks whose top lies in
+the occupied range are kept; bands centred on each peak, half the peak width, cut at the midpoint to the
+neighbouring peak and at the range edges; fewer than 3 peaks: 3 equal-width bands over the occupied range
+(option (a): accepted as the honest outcome where spectra have no distinct peaks). Band energies from the raw
+spectrum. Rule in `studies/spectral_probe/data_bands.py`; all datasets with `find_bands.py`
+(`results/data_bands.csv`, plots in `results/data_bands/`); `band_spectra.ipynb` for any dataset config.
+**Alternatives:** peaks per class (labels; union picks class-specific peaks); prominence alone (keeps comb lines);
+no smoothing (a hump counts only if its top is broad); widths scaled to the series length or a lower prominence
+for short or smooth spectra.
+**Consequences:** first run (2026-11-26): peak bands only on CWRU (4), Paderborn (6, at 32 kHz, D300) and XJTU-SY's
+vertical channel (4); the other 56 datasets fall back to 3 equal-width bands. What the probe claims changes:
+"is the energy in the dominant spectral components encoded", per band against the |FFT| reference. Not yet
+used by `probe_spectral.py` (still D244's bands); switching it over is open.
+
+## D303 — Spectral probe on the data-driven bands (2026-11-26)
+**Status:** Accepted
+**Context:** D302 defined data-driven bands; the probe still used D244's 16 equal-width bands. The D302 bands leave
+gaps between peaks, so "the sum of the bands" and "the whole spectrum" are no longer the same.
+**Decision (user):** the probe configs use `bands: data_driven`: the D302 bands of each channel, from the pooled
+spectrum of each run's own training windows (no labels; Paderborn: per combination, its training bearings); a bin
+is in a band if start <= f < end. Relative target = log(E_b / E) with E = power of all bins except DC (as
+`power_share` in data_bands.csv; `total` = log E unchanged). `n_bands: k` still gives D244's bands (same targets
+as before, to rounding). Probe and η² (D270) rerun on FordA, CWRU, HUST and Paderborn; the premise tests
+(`classify_spectral.py`, not shown since D271) are not rerun.
+**Alternatives:** E = sum over the selected bands (shares split among the peaks, gaps ignored); bands from the
+CSV of `find_bands.py` (Paderborn's combination 0 only).
+**Consequences:** `probe_spectral.py` (`define_bands`), `band_eta2.py`, `classify_spectral.py`, the five study
+configs; `results/<name>.csv` and `<name>_eta2.csv` replaced (the D244 results stay in git). Paderborn is probed
+on its 64 kHz runs until they are redone (D300).

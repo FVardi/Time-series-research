@@ -1,11 +1,11 @@
 # UCR / UEA archives: screening for periodic structure and spectral class information
 
 Our own screening (2026-11-19), not a benchmark; measures and thresholds are our choices.
-`spectral_screen.py` reads the .ts files in `data/raw/ucr_archive/` and `data/raw/uea_archive/` and writes
+`spectral_screen.py` reads the .ts files in `C:/Users/au808956/Documents/Data/raw/ucr_archive/` and `C:/Users/au808956/Documents/Data/raw/uea_archive/` and writes
 `spectral_screen.csv` (one row per dataset). `tsc_dataset_table.json`: the dataset table of
 timeseriesclassification.com (`JSON/datasetTable.json`, downloaded 2026-11-19), source of the `Type` column.
 
-    uv run python eda/ucr_uea/spectral_screen.py data/raw eda/ucr_uea/spectral_screen.csv
+    uv run python eda/ucr_uea/spectral_screen.py C:/Users/au808956/Documents/Data/raw eda/ucr_uea/spectral_screen.csv
 
 Measures (see the script's docstring): `acf_peak` (highest autocorrelation after the first zero crossing, lags
 up to half the length), `periodic_frac` (share of training series with `acf_peak` ≥ 0.5), `cycles`,

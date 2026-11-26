@@ -3,7 +3,7 @@
 task page: dcase.community/challenge2022/task-unsupervised-anomalous-sound-detection-for-machine-condition-monitoring).
 
 Decisions: D189 (adopted), D194 (download), D251 (conversion and split).
-Expects the development data as downloaded (data/raw/dcase2022_bearing/dev_bearing/bearing/ with
+Expects the development data as downloaded (C:/Users/au808956/Documents/Data/raw/dcase2022_bearing/dev_bearing/bearing/ with
 train/, test/ and attributes_00.csv ... attributes_02.csv). File name
 section_<NN>_<source|target>_<train|test>_<normal|anomaly>_<NNNN>_<attributes>.wav, e.g.
 section_01_source_train_normal_0003_vel_12_loc_A.wav (task page).

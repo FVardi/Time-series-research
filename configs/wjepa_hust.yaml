@@ -1,0 +1,5 @@
+# HUST bearings, the dataset authors' 7-class classification protocol (Thuan & Hong, arXiv 2302.12533; D226).
+# W-JEPA (D291): settings as on every dataset; one channel (10 tokens), representation 10 tokens x 384 flattened.
+#   uv run python scripts/pretrain.py configs/wjepa_hust.yaml --seeds 0
+defaults: [datasets/hust.yaml, methods/wjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: wjepa_hust

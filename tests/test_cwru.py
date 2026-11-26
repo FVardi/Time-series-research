@@ -13,7 +13,7 @@ import scipy.io
 from harness.data import canonical, cwru
 from scripts.convert_cwru import convert
 
-SOURCE = "data/raw/cwru"
+SOURCE = "C:/Users/au808956/Documents/Data/raw/cwru"
 # normal (no RPM in 98; 99 also holds 98's data), DE and FE faults, stray variable (277), 28 mil (other variable number),
 # 48 kHz files with quirks: 174 (holds X173_*), 175 (copies of 217's channels), 217 (also holds 215's data)
 FILES = [98, 99, 105, 174, 175, 217, 246, 270, 277, 3001]

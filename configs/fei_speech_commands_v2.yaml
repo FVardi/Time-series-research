@@ -1,0 +1,5 @@
+# Speech Commands v0.02, 35 words, official split (D274).
+# FEI (D288): settings as on every dataset; one channel, as the official model; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/fei_speech_commands_v2.yaml --seeds 0
+defaults: [datasets/speech_commands_v2.yaml, methods/fei.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fei_speech_commands_v2

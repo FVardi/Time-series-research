@@ -40,7 +40,7 @@ SETS = {
 def read(folder, run_id):
     """Return (tables, signals) for the canonical writer.
 
-    folder: the folder with train.pt, val.pt and test.pt (e.g. data/raw/tfc_epilepsy).
+    folder: the folder with train.pt, val.pt and test.pt (e.g. C:/Users/au808956/Documents/Data/raw/tfc_epilepsy).
     run_id: one of SETS (one run per TF-C dataset).
     """
     channel_names = SETS[run_id]["channels"]

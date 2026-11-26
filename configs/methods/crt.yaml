@@ -1,0 +1,26 @@
+# Shared settings of every crt config (D260): the method's settings that do not depend on the dataset.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this method: docs/methods/crt.md.
+# Sources: paper = Zhang, Yang, Geng, Hong, IEEE TNNLS 2023 (arXiv 2205.09928); code = github.com/BobZwr/Cross-Reconstruction-
+# Transformer at commit 9656810 (main.py: the HAR run of the README, self_supervised_learning; CRT.py: Model, TFR_Encoder, CRT).
+# Where paper and code differ, the code is used (user, D293): paper HAR row 300 epochs, representation width 256.
+method: crt
+device: cuda
+crt:
+  epochs: 100  # code (main.py: self_supervised_learning(model, X, 100, ...)); paper HAR 300 (D293)
+  batch_size: 128  # code (main.py); at most the number of training series (D277); drop_last false (DataLoader default)
+  patch_len: 8  # code README (HAR) and paper HAR; windows cut to a multiple of 16 (D293)
+  dim: 128  # code (main.py --dim default); paper: representation 256 (D293)
+  num_class: 2  # sizes the official classifier, which pretraining and encode() do not use
+  min_ratio: 0.3  # code (self_supervised_learning default) and paper HAR: drop-ratio curriculum start
+  max_ratio: 0.8  # code (default) and paper HAR: curriculum end; r = max(min, min(max, epoch / epochs))
+  optimizer:  # code (self_supervised_learning): Adam; ReduceLROnPlateau stepped with the epoch number (as the code)
+    lr: 1.0e-3  # code
+    betas: [0.9, 0.999]  # PyTorch Adam default (code does not set them)
+    eps: 1.0e-8  # PyTorch Adam default
+    weight_decay: 0.0  # PyTorch Adam default
+    plateau_factor: 0.9  # code
+    plateau_patience: 20  # code
+  encode_batch_size: 256  # series per forward pass when encoding; does not change results
+  # Fixed in the code, not settings: encoder 6 layers, 8 heads, MLP width = dim, dropout 0.2 / 0.1; decoder 2 layers;
+  # IDC weight beta 1e-4 (CRT.forward default); ResNet-18 per patch type with dim / 8 = 16 input planes.

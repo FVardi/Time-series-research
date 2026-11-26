@@ -1,0 +1,5 @@
+# NATOPS (UEA archive, HAR), 6 classes, official split (180 / 180); added by D299.
+# FEI (D288): settings as on every dataset; the first convolution takes the 24 channels, one mask for all (D288); batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/fei_uea_natops.yaml --seeds 0
+defaults: [datasets/uea_natops.yaml, methods/fei.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fei_uea_natops

@@ -25,7 +25,7 @@ from harness import runs
 
 # Row order of the progress table: SSL methods, then baselines (D75, D77). Methods not listed
 # here are added at the end in alphabetical order.
-METHOD_ORDER = ["ts2vec", "tloss", "tstcc", "tsjepa", "patchtst", "tfc", "tfjepa", "simmtm", "frera",
+METHOD_ORDER = ["ts2vec", "tloss", "tstcc", "tsjepa", "patchtst", "tfc", "tfjepa", "fei", "wjepa", "tsmtm", "crt", "series2vec", "fantxent", "sleepgpt", "simmtm", "frera",
                 "raw", "fft", "envelope", "catch22", "minirocket", "mssp", "pooled"]
 RUN_NAME = re.compile(r"^(\d{8})_(\d{6})_(.+?)(_c(\d+))?$")  # timestamp, config name, Paderborn combination
 

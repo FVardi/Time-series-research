@@ -1,8 +1,8 @@
 """Convert FD-A or FD-B (TF-C's version) to the canonical format (D39).
 
 Usage (one call per folder):
-    uv run python scripts/convert_fd.py data/raw/fd_a fd_a data/canonical
-    uv run python scripts/convert_fd.py data/raw/fd_b fd_b data/canonical
+    uv run python scripts/convert_fd.py C:/Users/au808956/Documents/Data/raw/fd_a fd_a data/canonical
+    uv run python scripts/convert_fd.py C:/Users/au808956/Documents/Data/raw/fd_b fd_b data/canonical
 """
 
 import sys

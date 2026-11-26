@@ -1,0 +1,5 @@
+# Speech Commands v0.02, 35 words, official split (D274).
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 1066 samples; n_fft 1066, window cut to 15 x 1066 = 15990; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_speech_commands_v2.yaml --seeds 0
+defaults: [datasets/speech_commands_v2.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_speech_commands_v2

@@ -1,7 +1,7 @@
 """Convert the XJTU-SY bearing data to the canonical format (D224): one run per bearing.
 
 Usage:
-    uv run python scripts/convert_xjtu_sy.py <dataset folder, e.g. data/raw/xjtu_sy/XJTU-SY_Bearing_Datasets> <output root, e.g. data/canonical> [bearing ...]
+    uv run python scripts/convert_xjtu_sy.py <dataset folder, e.g. C:/Users/au808956/Documents/Data/raw/xjtu_sy/XJTU-SY_Bearing_Datasets> <output root, e.g. data/canonical> [bearing ...]
 
 Without bearing names (e.g. Bearing1_1), all 15 bearings are converted. Runs that already exist
 are skipped, so an interrupted conversion can be restarted. Quirks found are printed.

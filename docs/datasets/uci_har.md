@@ -1,7 +1,7 @@
 # UCI HAR (Human Activity Recognition Using Smartphones)
 
 **Source:** Reyes-Ortiz, Anguita, Ghio, Oneto & Parra (2013), UCI repository id 240 (doi 10.24432/C54S4K);
-raw files in `data/raw/uci_har/UCI HAR Dataset/` (downloaded 2026-11-18). 30 volunteers, smartphone on the
+raw files in `C:/Users/au808956/Documents/Data/raw/uci_har/UCI HAR Dataset/` (downloaded 2026-11-18). 30 volunteers, smartphone on the
 waist, 6 activities; nine inertial signals at 50 Hz: total acceleration (g), body acceleration (total minus a
 0.3 Hz low-pass gravity estimate, g) and gyroscope (rad/s), each axis x, y, z. Distributed as windows of 128
 samples (2.56 s) with 50 % overlap. Converted as distributed: dataset and run `uci_har`, one capture per window,

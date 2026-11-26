@@ -1,10 +1,10 @@
 """Convert the six TF-C datasets (SleepEEG, Epilepsy, HAR, Gesture, ECG, EMG) to the canonical format (D272).
 
 Usage (from the repo root):
-    uv run python scripts/convert_tfc_sets.py data/raw data/canonical            # all six
-    uv run python scripts/convert_tfc_sets.py data/raw data/canonical epilepsy   # only the named ones
+    uv run python scripts/convert_tfc_sets.py C:/Users/au808956/Documents/Data/raw data/canonical            # all six
+    uv run python scripts/convert_tfc_sets.py C:/Users/au808956/Documents/Data/raw data/canonical epilepsy   # only the named ones
 
-Each set is read from data/raw/tfc_<name>/ and written as run <name> of dataset 'tfc_sets'.
+Each set is read from C:/Users/au808956/Documents/Data/raw/tfc_<name>/ and written as run <name> of dataset 'tfc_sets'.
 SleepEEG (569,100 windows) takes the longest.
 """
 

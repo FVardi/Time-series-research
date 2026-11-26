@@ -1,7 +1,7 @@
 """Convert UCI HAR (the nine inertial signals, official subject split) to the canonical format (D273).
 
 Usage (from the repo root):
-    uv run python scripts/convert_uci_har.py "data/raw/uci_har/UCI HAR Dataset" data/canonical
+    uv run python scripts/convert_uci_har.py "C:/Users/au808956/Documents/Data/raw/uci_har/UCI HAR Dataset" data/canonical
 """
 
 import sys

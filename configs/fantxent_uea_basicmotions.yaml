@@ -1,0 +1,5 @@
+# BasicMotions (UEA), smart watch accelerometer and gyroscope (6 channels, 10 Hz), 4 activities, official split (D275).
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); 6 channels, native; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_uea_basicmotions.yaml --seeds 0
+defaults: [datasets/uea_basicmotions.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_uea_basicmotions

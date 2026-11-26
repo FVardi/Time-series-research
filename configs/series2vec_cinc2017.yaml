@@ -1,0 +1,5 @@
+# PhysioNet/CinC 2017 ECG, 4 classes (N, A, O, ~), 5-s windows, recordings split 80 / 20 at random (D298).
+# Series2Vec (D293): code settings on every dataset; one channel; representation 640 (time + frequency encoder).
+#   uv run python scripts/pretrain.py configs/series2vec_cinc2017.yaml --seeds 0
+defaults: [datasets/cinc2017.yaml, methods/series2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: series2vec_cinc2017

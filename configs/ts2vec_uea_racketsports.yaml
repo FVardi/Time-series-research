@@ -1,0 +1,5 @@
+# RacketSports (UEA archive, HAR), 4 classes, official split (151 / 152); added by D299.
+# TS2Vec; settings as on every dataset, no shape-dependent setting (D153, D256).
+#   uv run python scripts/pretrain.py configs/ts2vec_uea_racketsports.yaml --seeds 0
+defaults: [datasets/uea_racketsports.yaml, methods/ts2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: ts2vec_uea_racketsports

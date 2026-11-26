@@ -1,0 +1,5 @@
+# GunPoint (UCR archive, HAR), 2 classes, official split (50 / 150); added by D299.
+# Baseline (D75 e): MiniRocket, official defaults; standardised as every input (D253, D255).
+#   uv run python scripts/pretrain.py configs/minirocket_ucr_gunpoint.yaml --seeds 0
+defaults: [datasets/ucr_gunpoint.yaml, methods/minirocket.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: minirocket_ucr_gunpoint

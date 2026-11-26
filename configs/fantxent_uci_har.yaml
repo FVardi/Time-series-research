@@ -1,0 +1,5 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); 9 channels, native; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_uci_har

@@ -1,0 +1,5 @@
+# LargeKitchenAppliances (UCR archive, DEVICE), 3 classes, official split (375 / 375); added by D299.
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); one channel, native; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_ucr_largekitchenappliances.yaml --seeds 0
+defaults: [datasets/ucr_largekitchenappliances.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_ucr_largekitchenappliances

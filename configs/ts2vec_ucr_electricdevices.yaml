@@ -1,0 +1,5 @@
+# ElectricDevices (UCR archive, DEVICE), 7 classes, official split (8,926 / 7,711); added by D299.
+# TS2Vec; settings as on every dataset, no shape-dependent setting (D153, D256).
+#   uv run python scripts/pretrain.py configs/ts2vec_ucr_electricdevices.yaml --seeds 0
+defaults: [datasets/ucr_electricdevices.yaml, methods/ts2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: ts2vec_ucr_electricdevices

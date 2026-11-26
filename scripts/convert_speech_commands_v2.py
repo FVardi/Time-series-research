@@ -1,8 +1,8 @@
 """Convert Speech Commands v0.02 to the canonical format (D274): one run per folder (35 words, background noise).
 
 Usage (from the repo root):
-    uv run python scripts/convert_speech_commands_v2.py data/raw/speech_commands_v2 data/canonical
-    uv run python scripts/convert_speech_commands_v2.py data/raw/speech_commands_v2 data/canonical yes no   # only these
+    uv run python scripts/convert_speech_commands_v2.py C:/Users/au808956/Documents/Data/raw/speech_commands_v2 data/canonical
+    uv run python scripts/convert_speech_commands_v2.py C:/Users/au808956/Documents/Data/raw/speech_commands_v2 data/canonical yes no   # only these
 
 Folders already converted are skipped, so an interrupted conversion can be restarted.
 Stops if a clip is in both lists, or if a listed clip is missing.

@@ -166,12 +166,18 @@ def check_windows_separate(table):
         raise ValueError(f"{len(shared)} windows are in both pretraining and test, e.g. {sorted(shared)[:5]}")
 
 
-def random_parts(caps, test_fraction, seed):
+def random_parts(caps, test_fraction, seed, stratify=False):
     """A random split of the captures into 'train' and 'test' (D169): one draw with the given
-    seed; round(test_fraction * n) captures go to test. No 'pretrain_only' captures."""
-    order = np.random.default_rng(seed).permutation(len(caps))
+    seed; round(test_fraction * n) captures go to test. No 'pretrain_only' captures.
+    With stratify, scikit-learn's train_test_split stratified by the captures' class instead (D298)."""
     test = np.zeros(len(caps), dtype=bool)
-    test[order[: int(round(test_fraction * len(caps)))]] = True
+    if stratify:
+        _, idx = train_test_split(np.arange(len(caps)), test_size=test_fraction, stratify=caps.label,
+                                  random_state=seed)
+        test[idx] = True
+    else:
+        order = np.random.default_rng(seed).permutation(len(caps))
+        test[order[: int(round(test_fraction * len(caps)))]] = True
     return {"train": caps[~test].reset_index(drop=True), "test": caps[test].reset_index(drop=True),
             "pretrain_only": caps.iloc[:0]}
 
@@ -234,7 +240,8 @@ def part_captures(cfg, meta):
         caps = select(meta, split.get("captures", {}))
         caps["label"], caps["group"] = LABELS[cfg["labels"]](caps)
         caps = caps[caps.label.notna()].reset_index(drop=True)  # captures without a label are left out (Herning: D55)
-        return random_parts(caps, split["random"]["test_fraction"], split["random"]["seed"])
+        r = split["random"]
+        return random_parts(caps, r["test_fraction"], r["seed"], r.get("stratify", False))
     parts = {}
     for part in PARTS:
         parts[part] = select(meta, split[part])

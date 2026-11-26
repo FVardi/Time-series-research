@@ -1,7 +1,7 @@
 # Diagnostic: are the CWRU normal-baseline files (97-100) sampled at 12 or 48 kHz?
 # Choices below are Claude's, for this check only.
 name: normal_fs_cwru
-source: data/raw/cwru
+source: C:/Users/au808956/Documents/Data/raw/cwru
 files:  # file number: approximate speed (rpm) from the data center's table, used if the file has no RPM value
   97: 1797
   98: 1772

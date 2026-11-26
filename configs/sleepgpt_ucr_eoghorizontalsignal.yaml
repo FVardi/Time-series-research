@@ -1,0 +1,5 @@
+# EOGHorizontalSignal (UCR archive, EOG), 12 classes, official split (362 / 362); added by D299.
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 82 samples, window cut to 15 x 82 = 1230; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_ucr_eoghorizontalsignal.yaml --seeds 0
+defaults: [datasets/ucr_eoghorizontalsignal.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_ucr_eoghorizontalsignal

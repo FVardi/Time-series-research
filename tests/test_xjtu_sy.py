@@ -14,7 +14,7 @@ import pytest
 from harness.data import canonical, xjtu_sy
 from scripts.convert_xjtu_sy import convert
 
-SOURCE = "data/raw/xjtu_sy/XJTU-SY_Bearing_Datasets"
+SOURCE = "C:/Users/au808956/Documents/Data/raw/xjtu_sy/XJTU-SY_Bearing_Datasets"
 BEARINGS = ["Bearing1_5", "Bearing2_4"]  # 52 and 42 files
 
 

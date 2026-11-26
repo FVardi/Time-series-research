@@ -1,0 +1,5 @@
+# PhysioNet/CinC 2017 ECG, 4 classes (N, A, O, ~), 5-s windows, recordings split 80 / 20 at random (D298).
+# TF-JEPA (single pass; D113, D155); official one-token model, width = window length (1,500); FordA settings otherwise unchanged; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfjepa_cinc2017.yaml --seeds 0
+defaults: [datasets/cinc2017.yaml, methods/tfjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfjepa_cinc2017

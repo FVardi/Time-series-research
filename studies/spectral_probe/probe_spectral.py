@@ -7,11 +7,17 @@ For every run listed in a config (one config per dataset, in studies/spectral_pr
      and checked row by row against the run's windows.csv. Nothing is retrained or re-encoded.
   2. Targets per window and channel (D244), from the power |rfft|^2 of each bin, DC bin left out:
        absolute : log E_b, E_b = power summed over the bins of band b
-       relative : log (E_b / E), E = sum of E_b over the bands
+       relative : log (E_b / E), E = power summed over all bins (D302; with D244's bands, which cover
+                  every bin, the same as the sum of E_b)
        total    : log E
        centroid : sum of f * power / sum of power, f in cycles per sample (not logged)
-     Bands: n_bands equal-width bands from 0 to Nyquist; a bin at frequency f is in band b if
-     edge_b < f <= edge_(b+1). The config's 'targets' says which of the four kinds are used.
+     Bands, by the config:
+       n_bands: k          k equal-width bands from 0 to Nyquist (D244); a bin at frequency f is in band b if
+                           edge_b < f <= edge_(b+1);
+       bands: data_driven  the data-driven bands of D302 (data_bands.py), per channel, from the pooled spectrum
+                           of the run's training windows (no labels); a bin is in a band if start <= f < end;
+                           bins between the bands are in none.
+     The config's 'targets' says which of the four kinds are used.
   3. Probes on the stored Z of seed_<seed>: ridge, one per target (standardised features, alpha per
      target by cross-validation over the config's alphas, as harness/evaluate.ridge), and floor_mean
      (the training mean). At each label fraction the labelled windows are an unstratified random
@@ -33,9 +39,11 @@ import hashlib
 import json
 import os
 import sys
+import warnings
 
 import numpy as np
 import pandas as pd
+from scipy.linalg import LinAlgWarning
 from sklearn.linear_model import Ridge
 from sklearn.metrics import r2_score
 from sklearn.model_selection import GroupKFold, KFold
@@ -45,6 +53,9 @@ from sklearn.preprocessing import StandardScaler
 from harness import evaluate, runs, windows
 from harness.data import canonical
 from harness.baselines import fft
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from data_bands import find_bands, pooled_power  # noqa: E402  (D302)
 
 OUT = os.path.join(os.path.dirname(__file__), "results")
 CHUNK = 256  # windows per FFT call (keeps memory low on long windows); does not change any value
@@ -127,34 +138,56 @@ def test_bearings(folder):
 
 # ---------------------------------------------------------------- targets
 
-def spectral_targets(X, n_bands, kinds, channels, rate_hz):
+def define_bands(study, X_train, rate_hz):
+    """The bands of every channel: a list per channel of (f_lo, f_hi, mask over the bins), f in cycles per
+    sample, by the config: n_bands (D244, equal width) or bands: data_driven (D302, from X_train, no labels)."""
+    f = np.fft.rfftfreq(X_train.shape[1])[1:]  # bin frequencies in cycles per sample, DC bin left out
+    if "n_bands" in study:  # D244
+        edges = np.linspace(0.0, 0.5, study["n_bands"] + 1)
+        same = [(edges[b], edges[b + 1], (f > edges[b]) & (f <= edges[b + 1])) for b in range(study["n_bands"])]
+        return [same] * X_train.shape[2]
+    if study.get("bands") != "data_driven":
+        raise ValueError("the config needs n_bands (D244) or bands: data_driven (D302)")
+    pooled = pooled_power(X_train, CHUNK)  # mean power per bin and channel over the training windows
+    out = []
+    for c in range(X_train.shape[2]):
+        bin_width = (rate_hz if rate_hz else 1.0) / X_train.shape[1]  # Hz, or cycles per sample
+        table = find_bands(pooled[:, c], bin_width, rate_hz is not None)["table"]
+        to_cycles = 1.0 / rate_hz if rate_hz else 1.0
+        out.append([(r.start * to_cycles, r.end * to_cycles,
+                     (f >= r.start * to_cycles) & (f < r.end * to_cycles)) for r in table.itertuples()])
+    return out
+
+
+def spectral_targets(X, bands, kinds, channels, rate_hz):
     """Targets of every window (D244): Y (n_windows, n_targets) and one description per column.
 
-    rate_hz: sample rate of the windows, only to state the band edges in Hz as well (None if unknown)."""
+    bands: define_bands() (per channel); rate_hz: sample rate of the windows, only to state the band edges in Hz
+    as well (None if unknown)."""
     f = np.fft.rfftfreq(X.shape[1])[1:]  # bin frequencies in cycles per sample, DC bin left out
-    edges = np.linspace(0.0, 0.5, n_bands + 1)  # equal-width bands from 0 to Nyquist
-    band = np.searchsorted(edges, f, side="left") - 1  # band b holds edges[b] < f <= edges[b + 1]
-    E = np.empty((len(X), n_bands, X.shape[2]))  # band energy per window, band, channel
+    E = [np.empty((len(X), len(b))) for b in bands]  # band energy per channel: (windows, bands)
+    total = np.empty((len(X), X.shape[2]))  # power of all bins (D302: the bands need not cover them all)
     centroid = np.empty((len(X), X.shape[2]))
     for i in range(0, len(X), CHUNK):
         P = np.abs(np.fft.rfft(X[i:i + CHUNK], axis=1))[:, 1:] ** 2  # power per bin (chunk, bins, channels)
-        for b in range(n_bands):
-            E[i:i + CHUNK, b] = P[:, band == b].sum(axis=1)
-        centroid[i:i + CHUNK] = (P * f[None, :, None]).sum(axis=1) / P.sum(axis=1)
-    if (E <= 0).any():  # the log would be undefined; no small constant is added silently
+        for c, channel_bands in enumerate(bands):
+            for b, (_, _, mask) in enumerate(channel_bands):
+                E[c][i:i + CHUNK, b] = P[:, mask, c].sum(axis=1)
+        total[i:i + CHUNK] = P.sum(axis=1)
+        centroid[i:i + CHUNK] = (P * f[None, :, None]).sum(axis=1) / total[i:i + CHUNK]
+    if any((e <= 0).any() for e in E):  # the log would be undefined; no small constant is added silently
         raise ValueError("a band has zero energy in some window")
-    total = E.sum(axis=1)  # (n_windows, channels)
 
     columns, info = [], []
     hz = lambda x: x * rate_hz if rate_hz else np.nan
     for c, channel in enumerate(channels):
         for kind in kinds:
             if kind in ("absolute", "relative"):
-                for b in range(n_bands):
-                    values = np.log(E[:, b, c]) if kind == "absolute" else np.log(E[:, b, c] / total[:, c])
+                for b, (lo, hi, _) in enumerate(bands[c]):
+                    values = np.log(E[c][:, b]) if kind == "absolute" else np.log(E[c][:, b] / total[:, c])
                     columns.append(values)
-                    info.append({"channel": channel, "target": kind, "band": b, "f_lo": edges[b],
-                                 "f_hi": edges[b + 1], "f_lo_hz": hz(edges[b]), "f_hi_hz": hz(edges[b + 1])})
+                    info.append({"channel": channel, "target": kind, "band": b, "f_lo": lo,
+                                 "f_hi": hi, "f_lo_hz": hz(lo), "f_hi_hz": hz(hi)})
             else:  # one value per window and channel
                 columns.append(np.log(total[:, c]) if kind == "total" else centroid[:, c])
                 info.append({"channel": channel, "target": kind, "band": None, "f_lo": np.nan, "f_hi": np.nan,
@@ -232,6 +265,11 @@ def probe_rows(Z_train, Z_test, Y_train, Y_test, info, groups, study, about, bea
 
 def main(config_path):
     study = runs.load_config(config_path)
+    # More features than windows (e.g. MiniRocket, FreRA): at the grid's smallest alphas ridge's dual system is
+    # nearly singular and sklearn falls back to least squares, with a warning per fit. Those alphas are never
+    # chosen by the cross-validation (FordA, 2026-11-26), so only these two warnings are silenced; no value changes.
+    warnings.filterwarnings("ignore", category=LinAlgWarning, module="sklearn.linear_model._ridge")
+    warnings.filterwarnings("ignore", message="Singular matrix in solving dual problem", category=UserWarning)
     if not set(study["targets"]) <= set(KINDS):
         raise ValueError(f"targets must be among {KINDS}")
     rows, bearing_rows, key = [], [], None
@@ -242,7 +280,8 @@ def main(config_path):
             key = window_set_key(folder)
             X, groups, cfg = encoder_inputs(folder)
             rate = cfg.get("windows", {}).get("sample_rate_hz")  # FordA: none given
-            (Y_train, info), (Y_test, _) = (spectral_targets(X[p], study["n_bands"], study["targets"],
+            bands = define_bands(study, X["train"], rate)  # D244 or D302 (from the training windows only)
+            (Y_train, info), (Y_test, _) = (spectral_targets(X[p], bands, study["targets"],
                                                              cfg["channels"], rate) for p in ("train", "test"))
             combination = None  # protocol runs (Paderborn, D220): the combination k of split.json
             split_path = os.path.join(folder, "split.json")

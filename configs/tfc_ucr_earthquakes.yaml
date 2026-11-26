@@ -1,0 +1,5 @@
+# Earthquakes (UCR archive, SENSOR), 2 classes, official split (322 / 139); added by D299.
+# TF-C (positives, D123); sized from the data; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfc_ucr_earthquakes.yaml --seeds 0
+defaults: [datasets/ucr_earthquakes.yaml, methods/tfc.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfc_ucr_earthquakes

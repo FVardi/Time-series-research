@@ -1,0 +1,5 @@
+# Libras (UEA archive, HAR), 15 classes, official split (180 / 180); added by D299.
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (2 channels), representation 32 values (d_model 16 per channel, mean over time).
+#   uv run python scripts/pretrain.py configs/tsmtm_uea_libras.yaml --seeds 0
+defaults: [datasets/uea_libras.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_uea_libras

@@ -1,0 +1,5 @@
+# PhysioNet/CinC 2017 ECG, 4 classes (N, A, O, ~), 5-s windows, recordings split 80 / 20 at random (D298).
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (1 channel), representation 16 values (d_model 16 per channel, mean over time).
+#   uv run python scripts/pretrain.py configs/tsmtm_cinc2017.yaml --seeds 0
+defaults: [datasets/cinc2017.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_cinc2017

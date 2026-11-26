@@ -1,7 +1,7 @@
 """Convert the CWRU bearing data to the canonical format (D139): one run per source .mat file.
 
 Usage:
-    uv run python scripts/convert_cwru.py <folder with the .mat files, e.g. data/raw/cwru> <output root, e.g. data/canonical>
+    uv run python scripts/convert_cwru.py <folder with the .mat files, e.g. C:/Users/au808956/Documents/Data/raw/cwru> <output root, e.g. data/canonical>
 
 Stops if a file of the table is missing, so a partial conversion cannot pass unnoticed.
 """

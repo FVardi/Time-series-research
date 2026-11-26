@@ -3,5 +3,5 @@ defaults: [datasets/forda.yaml, methods/fft.yaml]  # shared settings (D260), mer
 name: fft_forda
 
 evaluation:  # D26, D40
-  probes: [svm_ts2vec, logreg]
+  probes: [logreg]  # D297: logistic regression only (no published SVM number for this method)
   published_accuracy: null  # nothing published to reproduce

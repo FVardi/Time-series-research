@@ -2,7 +2,7 @@
 one run per section.
 
 Usage:
-    uv run python scripts/convert_dcase2022_bearing.py <folder with train/, test/ and the attribute CSVs, e.g. data/raw/dcase2022_bearing/dev_bearing/bearing> <output root, e.g. data/canonical> [section ...]
+    uv run python scripts/convert_dcase2022_bearing.py <folder with train/, test/ and the attribute CSVs, e.g. C:/Users/au808956/Documents/Data/raw/dcase2022_bearing/dev_bearing/bearing> <output root, e.g. data/canonical> [section ...]
 
 Without sections (00, 01, 02), all three are converted. Runs that already exist are skipped.
 """

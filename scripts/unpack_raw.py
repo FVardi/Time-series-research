@@ -1,4 +1,4 @@
-"""Unpack the dataset archives downloaded on 2026-11-18 into data/raw, then delete each archive.
+"""Unpack the dataset archives downloaded on 2026-11-18 into C:/Users/au808956/Documents/Data/raw, then delete each archive.
 
 Usage (from the repo root, on the Windows machine):
     uv run python scripts/unpack_raw.py
@@ -15,7 +15,7 @@ import tarfile
 import zipfile
 from pathlib import Path
 
-RAW = Path("data/raw")
+RAW = Path("C:/Users/au808956/Documents/Data/raw")
 DOWNLOADS = Path.home() / "Downloads"
 DCASE = RAW / "dcase2021_task2"
 DCASE_TYPES = ["fan", "gearbox", "pump", "slider", "ToyCar", "ToyTrain", "valve"]

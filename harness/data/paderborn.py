@@ -2,7 +2,7 @@
 
 Decisions: D47 (download), D48 (signals), D212 (conversion), D213 (unpacked archives).
 Expects the unpacked archives in one folder: <folder>/<bearing>/<condition>_<bearing>_<n>.mat
-(e.g. data/raw/paderborn/K001/N15_M07_F10_K001_1.mat) for 4 conditions and n = 1..20.
+(e.g. C:/Users/au808956/Documents/Data/raw/paderborn/K001/N15_M07_F10_K001_1.mat) for 4 conditions and n = 1..20.
 
 One run per bearing and operating condition, its 20 measurements as 20 captures, one stream
 (the 64 kHz channels). Values are stored as recorded (64-bit floats, scale 1, offset 0; D5, D6).

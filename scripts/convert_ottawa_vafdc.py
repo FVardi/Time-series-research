@@ -4,7 +4,7 @@ Usage:
     uv run python scripts/convert_ottawa_vafdc.py "<dataset folder>" <output root, e.g. data/canonical> [bearing ...]
 
 The dataset folder is the one holding 1_Healthy/ ... 5_Cage_Faults/, e.g.
-data/raw/ottawa_vafdc/University of Ottawa Ball-bearing Vibration and Acoustic Fault Data under Constant Load and Speed Conditions (UODS-VAFDC)
+C:/Users/au808956/Documents/Data/raw/ottawa_vafdc/University of Ottawa Ball-bearing Vibration and Acoustic Fault Data under Constant Load and Speed Conditions (UODS-VAFDC)
 Without bearing numbers (1-20), all 20 bearings are converted. Runs that already exist are skipped,
 so an interrupted conversion can be restarted. Quirks found are printed.
 """

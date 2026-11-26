@@ -1,0 +1,5 @@
+# ECG200 (UCR archive, ECG), 2 classes, official split (100 / 100); added by D299.
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 6 samples, window cut to 15 x 6 = 90; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_ucr_ecg200.yaml --seeds 0
+defaults: [datasets/ucr_ecg200.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_ucr_ecg200

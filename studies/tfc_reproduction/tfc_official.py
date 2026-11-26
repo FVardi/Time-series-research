@@ -1,4 +1,5 @@
-"""Reproduce TF-C on FD-A -> FD-B with the official code (D35 step 1, D36-D39).
+"""Reproduce TF-C on a transfer setting with the official code: FD-A -> FD-B (D35 step 1, D36-D39), SleepEEG ->
+Epilepsy (D284).
 
 Usage:
     uv run python studies/tfc_reproduction/tfc_official.py studies/tfc_reproduction/configs/tfc_official_fd.yaml
@@ -79,7 +80,8 @@ def main(config_path):
 
     # Reproduction check (D38, criterion as D26): official protocol vs the published accuracy.
     acc = ok_runs[ok_runs.protocol == "official"].accuracy
-    mean, sd, pub = acc.mean(), acc.std(), cfg["evaluation"]["published_accuracy"]
+    mean, pub = acc.mean(), cfg["evaluation"]["published_accuracy"]
+    sd = acc.std() if len(acc) > 1 else 0.0  # one seed: no spread, only the 0.01 margin (D280)
     ok = abs(pub - mean) <= max(2 * sd, 0.01)
     print(f"Reproduction: ours {mean:.4f} ± {sd:.4f} (n={len(acc)}), published {pub}: {'PASS' if ok else 'FAIL'}")
 

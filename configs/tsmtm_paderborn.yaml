@@ -1,0 +1,6 @@
+# Paderborn: Lessmeier et al. (2016) Section 7.3 (D220), inputs D222, pretraining on the training windows (D225).
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (1 channel), representation 16 values (d_model 16 per channel, mean over time).
+# All 10 combinations, seed 0 (D239):
+#   uv run python scripts/run_combinations.py configs/tsmtm_paderborn.yaml --seeds 0
+defaults: [datasets/paderborn.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_paderborn

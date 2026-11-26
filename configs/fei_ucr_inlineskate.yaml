@@ -1,0 +1,5 @@
+# InlineSkate (UCR archive, MOTION), 7 classes, official split (100 / 550); added by D299.
+# FEI (D288): settings as on every dataset; one channel, as the official model; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/fei_ucr_inlineskate.yaml --seeds 0
+defaults: [datasets/ucr_inlineskate.yaml, methods/fei.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fei_ucr_inlineskate

@@ -1,0 +1,64 @@
+# Tuning step 1 (D286): as tfc_sleepeeg_epilepsy.yaml, fine-tuning only, with the official fine-tuning loss weights.
+# TF-C, our implementation (D41) with the paper's loss, SleepEEG -> Epilepsy (D279). Settings as
+# studies/tfc_reproduction/configs/tfc_fd.yaml (= the benchmark's configs/methods/tfc.yaml, D124) except the loss
+# variant: the benchmark's 'positives' (D122) has no published number, 'paper' does. Data: see 'standardise' (D282).
+# Run with studies/tfc_reproduction/tfc_ours.py (pretraining on the source, fine-tuning on the target training set,
+# the epoch with the best target-validation macro-F1, the test set scored once):
+#   uv run python studies/tfc_reproduction/tfc_ours.py studies/transfer_check/configs/tfc_sleepeeg_epilepsy_ft_official.yaml
+name: tfc_sleepeeg_epilepsy_ft_official
+dataset: tfc_sets
+source_run: sleepeeg  # pretraining data (its 'train' split, 371,055 windows)
+target_run: epilepsy  # fine-tuning (train, 60), epoch selection (val, 20), test (test, 11,420)
+channels: [x]
+data_root: data/canonical
+standardise: per_dataset  # D282: each dataset with its own training statistics (SleepEEG SD 18.9, Epilepsy min-max
+                          # scaled to [0, 1], SD 0.08 as distributed); 'none' = as distributed, as the official code
+seeds: [0]  # one seed (user, D280); the TF-C paper reports 5 runs
+device: cuda
+pretrained_from: runs/20261123_142446_tfc_sleepeeg_epilepsy/seed_{seed}/pretrained.pt  # D286: the encoder pretrained
+                 # with exactly the settings below (standardise per_dataset, paper loss); fine-tuning only
+
+tfc:
+  encoder:  # D41 item 1: the paper's CNN, both branches
+    channels: [32, 64, 128]  # paper
+    kernel_size: 8  # paper
+    strides: [8, 1, 1]  # paper
+    padding: 4  # not in paper; 2022 code (kernel_size // 2)
+    pool_padding: 1  # not in paper; 2022 code
+    conv_bias: false  # not in paper; 2022 code
+    dropout_block1: 0.35  # not in paper; 2022 code (dropout after the first block only)
+    projector: [256, 128]  # paper
+  classifier:
+    hidden: 64  # paper; sigmoid between the two layers as in the code
+  loss:  # D41 item 4, paper
+    variant: paper  # D122: the paper's L_C (the published method)
+    temperature: 0.2
+    lambda: 0.5
+    delta: 1.0
+  freq_aug:  # D41 item 3, paper values
+    n_components: 1  # E
+    alpha: 0.5
+  time_aug:  # D42: one of three per window; as the benchmark (D124)
+    jitter_sigma: 0.1  # official FD_A config jitter_ratio, as the benchmark (the official SleepEEG config has 2)
+    scaling_mean: 1.0  # our choice, D42
+    scaling_sigma: 0.1  # our choice, D42
+    max_segments: 5  # official code (max_seg)
+  pretrain:  # D41 item 5
+    epochs: 40  # paper
+    batch_size: 64  # paper
+    drop_last: true  # code
+    lr: 0.0003  # paper
+    betas: [0.9, 0.99]  # code (paper silent)
+    weight_decay: 0.0005  # paper
+  finetune:  # D41 item 6: same settings as pretraining (paper)
+    loss: official  # D286: S_TF + 0.1 (L_T + L_F), as the official 2023 fine-tuning (the one change from tfc_sleepeeg_epilepsy.yaml)
+    epochs: 40
+    batch_size: 60  # all 60 Epilepsy training windows in one batch (official SleepEEG config: target_batch_size 60)
+    drop_last: false
+    lr: 0.0003
+    betas: [0.9, 0.99]
+    weight_decay: 0.0005
+  eval_chunk: 512  # windows per forward pass when scoring; does not change results
+
+evaluation:
+  published_accuracy: 0.9495  # TF-C paper (arXiv 2206.08496), Table 2, SleepEEG -> Epilepsy: 0.9495 ± 0.0249 (F1 0.9149 ± 0.0534), 5 runs

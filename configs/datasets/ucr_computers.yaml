@@ -1,0 +1,22 @@
+# Shared settings of every ucr_computers config (D260): dataset, split, windows and evaluation.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this dataset: docs/datasets/ucr_uea.md (D275, D299).
+dataset: ucr_computers
+data_root: data/canonical
+channels: [x]  # the only channel (archive file Computers_TRAIN.ts / _TEST.ts)
+labels: official_label  # the class as distributed, 2 classes; no group (harness/labels.py; D275)
+windows:  # D275
+  length: 720  # the series length (archive header), one window per series
+  sample_rate_hz: as_recorded  # the archive gives no sampling rate; no resampling (D275)
+  standardise: true  # per channel, statistics of the pretraining windows (P7, D137); on top of the archive's own normalisation, if any
+split:  # official split (250 / 250); pretraining = training series (P6, D164)
+  train: {official_split: train}
+  test: {official_split: test}
+  pretrain_only: {official_split: []}  # selects no captures
+seeds: [0]  # standard run: seed 0 (D239)
+rankme_epsilon: 1.0e-7  # D152 (as D94): RankMe of the final training representations, diagnostic only
+evaluation:  # D26, D40, D133
+  label_fractions: [0.1, 1.0]  # 250 training series, smallest class 125: 1 % dropped (fewer than 5 labels in a class for the 5-fold CV; as D178)
+  probes: [logreg, floor]
+  cv_groups: false  # plain stratified 5-fold: the archive gives no unit (subject, recording) to group by
+  published_accuracy: null  # no frozen-encoder result to compare with

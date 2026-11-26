@@ -1,0 +1,54 @@
+# FEI, SleepEEG -> Epilepsy (D279): pretraining with the harness adapter and the benchmark settings (copied below
+# from configs/methods/fei.yaml on 2026-11-24; shared parts cannot be named from a study folder), then the official
+# linear evaluation and fine-tuning (util/trainer.py: fine_tune_cls; experiment.py --task_type=l / f) at commit 0b6d369.
+# Data: see 'standardise' (D282); the official code standardises each dataset with its own training statistics too
+# (per time step, DefaultGenerator), so per_dataset is the closer of the two harness options.
+#   uv run python studies/transfer_check/fei_transfer.py studies/transfer_check/configs/fei_sleepeeg_epilepsy.yaml
+name: fei_sleepeeg_epilepsy
+method: fei
+dataset: tfc_sets
+source_run: sleepeeg  # pretraining data (its 'train' split, 371,055 windows of 178 samples; the code also cuts to 178)
+target_run: epilepsy  # train (60), val (20, early stopping, as the code), test (11,420)
+channels: [x]
+data_root: data/canonical
+standardise: per_dataset  # D282: each dataset with its own training statistics (one mean and SD per channel, P7)
+seeds: [0]  # one seed (user, D280); the code uses seed 2024
+device: cuda
+n_classes: 2  # code: DatasetEnum.get_cls_num('EPI')
+
+fei:  # pretraining: the benchmark settings (configs/methods/fei.yaml)
+  epochs: 100  # D288: fixed, the official maximum; no early stopping on SleepEEG's validation loss
+  batch_size: 512  # paper and code
+  drop_last: false  # code
+  encoder_size: big  # paper and code
+  stride: 2  # code
+  feature_fusion: mean  # code
+  ema_momentum: 0.995  # paper and code; the code's rise to 1 over all steps (D288)
+  mask_ratio: [0.0, 0.7]  # paper and code; masks drawn fresh per batch (D288)
+  lr_gamma: 0.9  # paper and code
+  optimizer:
+    lr: 2.0e-4  # paper and code
+    betas: [0.9, 0.999]  # paper
+    eps: 1.0e-8  # PyTorch AdamW default (code does not set it)
+    weight_decay: 0.01  # PyTorch AdamW default (code does not set it)
+  encode_batch_size: 256
+
+downstream:  # official fine_tune_cls with config/configs.py FineTuneConfig, changed by experiment.py for --task_type=f
+  linear:  # experiment.py --task_type=l --task=c
+    finetune_encoder: false
+    affine_bn: false  # FineTuneConfig
+    batch_size: 32  # FineTuneConfig.finetune_batch_size
+    epochs: 300  # FineTuneConfig.finetune_epoch (paper: "maximum training iterations 300")
+    lr: 1.0e-4  # FineTuneConfig.finetune_lr (paper: 1e-4)
+    early_stop: 15  # fine_tune_cls: patience on the validation loss
+  finetune:  # experiment.py --task_type=f --task=c
+    finetune_encoder: true
+    affine_bn: false  # FineTuneConfig: batch-norm scale and shift stay frozen while the rest trains
+    batch_size: 32
+    epochs: 100  # experiment.py (paper: 100)
+    lr: 1.0e-5  # experiment.py (paper: 1e-5)
+    early_stop: 15
+
+evaluation:  # FEI paper, SleepEEG -> Epilepsy (Tables 2, 3; Appendix Tables 12, 14), %
+  linear: {accuracy: 0.9684, f1: 0.9502}
+  finetune: {accuracy: 0.9724, f1: 0.9572}

@@ -1,0 +1,6 @@
+# AtrialFibrillation (UEA archive, ECG), 3 classes, official split (15 / 15); added by D299.
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); 2 channels, native; representation 128.
+# Not run (D299): 15 training series; the loss needs a batch of at least 21 (k_hard 20 negatives per anchor).
+#   uv run python scripts/pretrain.py configs/fantxent_uea_atrialfibrillation.yaml --seeds 0
+defaults: [datasets/uea_atrialfibrillation.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_uea_atrialfibrillation

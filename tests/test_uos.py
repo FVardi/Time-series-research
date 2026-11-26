@@ -14,7 +14,7 @@ import scipy.io
 from harness.data import canonical, uos
 
 STEP = 3.132768703465217e-06  # the real files' grid step (g), checked 2026-11-10
-REAL = ("data/raw/uos/Multi-domain vibration dataset with various bearing types under compound machine fault "
+REAL = ("C:/Users/au808956/Documents/Data/raw/uos/Multi-domain vibration dataset with various bearing types under compound machine fault "
         "scenarios subset 1 (deep groove ball bearing)/BearingType_DeepGrooveBall")
 
 
@@ -59,7 +59,7 @@ def test_real_files(tmp_path):
     for name in ("H_IR_8_6204_600", "H_IR_16_6204_600"):
         rate = uos.parse(name)[2]
         path = os.path.join(REAL, f"SamplingRate_{rate}", "RotatingSpeed_600", f"{name}.mat")
-        tables, signals, _ = uos.read("data/raw/uos", path, name)
+        tables, signals, _ = uos.read("C:/Users/au808956/Documents/Data/raw/uos", path, name)
         canonical.write_run(str(tmp_path), uos.DATASET, name, tables, signals)
         x = scipy.io.loadmat(path)["Data"].ravel()
         y = canonical.load_signal(str(tmp_path), uos.DATASET, name, "capture_0", uos.CHANNEL)

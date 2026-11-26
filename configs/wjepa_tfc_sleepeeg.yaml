@@ -1,0 +1,5 @@
+# TF-C SleepEEG, 5 sleep stages, the files' split, no transfer (D276).
+# W-JEPA (D291): settings as on every dataset; one channel (10 tokens), representation 10 tokens x 384 flattened.
+#   uv run python scripts/pretrain.py configs/wjepa_tfc_sleepeeg.yaml --seeds 0
+defaults: [datasets/tfc_sleepeeg.yaml, methods/wjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: wjepa_tfc_sleepeeg

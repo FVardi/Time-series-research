@@ -1,0 +1,5 @@
+# CWRU literature protocol (Zhao et al. 2020; D167, D177-D179): 10 classes, drive end, 0 hp, 1,024-sample windows.
+# FEI (D288): settings as on every dataset; one channel, as the official model; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/fei_cwru.yaml --seeds 0
+defaults: [datasets/cwru.yaml, methods/fei.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fei_cwru

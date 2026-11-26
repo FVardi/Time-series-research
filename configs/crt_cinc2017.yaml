@@ -1,0 +1,5 @@
+# PhysioNet/CinC 2017 ECG, 4 classes (N, A, O, ~), 5-s windows, recordings split 80 / 20 at random (D298).
+# CRT (D293): main.py settings on every dataset; one channel; window cut to 1488 samples (multiple of 16) -> [time | |FFT| | phase] = 2976; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_cinc2017.yaml --seeds 0
+defaults: [datasets/cinc2017.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_cinc2017

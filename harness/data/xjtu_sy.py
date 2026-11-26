@@ -2,7 +2,7 @@
 Changxing Sumyoung Technology; Wang et al., 2020; Lei et al., 2019).
 
 Decisions: D189 (adopted), D191 (tasks, derived labels), D193 (download), D213 (unpacked), D224 (conversion).
-Expects the unpacked dataset folder (data/raw/xjtu_sy/XJTU-SY_Bearing_Datasets/) with
+Expects the unpacked dataset folder (C:/Users/au808956/Documents/Data/raw/xjtu_sy/XJTU-SY_Bearing_Datasets/) with
 <condition>/<bearing>/<n>.csv, e.g. 35Hz12kN/Bearing1_1/1.csv, n = 1..N.
 
 One run per bearing (one run-to-failure test), each CSV (one 1.28 s sample, taken once a minute)

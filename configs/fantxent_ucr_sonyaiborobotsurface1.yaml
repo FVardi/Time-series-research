@@ -1,0 +1,6 @@
+# SonyAIBORobotSurface1 (UCR archive, SENSOR), 2 classes, official split (20 / 601); added by D299.
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); one channel, native; representation 128.
+# Not run (D299): 20 training series; the loss needs a batch of at least 21 (k_hard 20 negatives per anchor).
+#   uv run python scripts/pretrain.py configs/fantxent_ucr_sonyaiborobotsurface1.yaml --seeds 0
+defaults: [datasets/ucr_sonyaiborobotsurface1.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_ucr_sonyaiborobotsurface1

@@ -1,0 +1,30 @@
+# Shared settings of every tsmtm config (D260): the method's settings that do not depend on the dataset.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this method: docs/methods/tsmtm.md.
+# Sources: paper = Zhang et al., "TS-MTM: Temporal-Spectral Masked Time-Series Modeling for Forecasting", KDD 2026;
+# code = github.com/zpc2002zpc/TS-MTM at commit 264d9f2. The code tunes its settings per forecasting dataset; the
+# values of scripts/pretrain/ETTh1.sh (the README's example) are used on every dataset (user, D292). Values the script
+# does not set are run.py's defaults. seq_len = the dataset's window length (shape-forced, P12).
+method: tsmtm
+device: cuda
+tsmtm:
+  epochs: 50  # ETTh1 script (train_epochs)
+  batch_size: 16  # ETTh1 script; at most the number of training series (D277); drop_last as the code
+  model:
+    d_model: 16  # ETTh1 script
+    e_layers: 3  # ETTh1 script: Inception blocks
+    num_kernels: 5  # run.py default: 2D kernels 1, 3, 5, 7, 9 per block
+    topk: 3  # ETTh1 script: periods per batch
+    tau: 0.2  # ETTh1 script: contrastive temperature
+    dropout: 0.1  # run.py default (embedding dropout)
+    head_dropout: 0.1  # run.py default
+    mask_rate: 0.5  # run.py default; stored by the model, the masks themselves are fixed in the code (ratio 0.5)
+    embed: timeF  # run.py default; builds a time-feature embedding that is never used (no timestamps passed)
+    freq: h  # run.py default; idem
+  optimizer:  # Exp_TSMTM: Adam over all parameters, cosine annealing over the epochs, stepped per epoch
+    lr: 1.0e-3  # ETTh1 script (learning_rate)
+    betas: [0.9, 0.999]  # PyTorch Adam default (code does not set them)
+    eps: 1.0e-8  # PyTorch Adam default
+    weight_decay: 0.0  # PyTorch Adam default
+  encode_batch_size: 256  # series per forward pass when encoding; does not change results
+  # Not used by the model (only name the run in run.py): d_ff 64, n_heads 8, kernel_size 200, seg_len 25, p_tmask 0.2.

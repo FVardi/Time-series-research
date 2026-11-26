@@ -1,0 +1,5 @@
+# HandMovementDirection (UEA archive, EEG), 4 classes, official split (160 / 74); added by D299.
+# W-JEPA (D291): settings as on every dataset; 10 channels (10 tokens each), representation 100 tokens x 384 flattened.
+#   uv run python scripts/pretrain.py configs/wjepa_uea_handmovementdirection.yaml --seeds 0
+defaults: [datasets/uea_handmovementdirection.yaml, methods/wjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: wjepa_uea_handmovementdirection

@@ -14,6 +14,7 @@ standardise: per_dataset  # D282: each dataset with its own training statistics 
                           # scaled to [0, 1], SD 0.08 as distributed); 'none' = as distributed, as the official code
 seeds: [0]  # one seed (user, D280); the TF-C paper reports 5 runs
 device: cuda
+pretrained_from: null  # D286: null = pretrain here; or an earlier run's seed_{seed}/pretrained.pt
 
 tfc:
   encoder:  # D41 item 1: the paper's CNN, both branches
@@ -48,6 +49,7 @@ tfc:
     betas: [0.9, 0.99]  # code (paper silent)
     weight_decay: 0.0005  # paper
   finetune:  # D41 item 6: same settings as pretraining (paper)
+    loss: paper  # D286: the pretraining loss added to the classification loss (D41 item 6); 'official' = S_TF + 0.1 (L_T + L_F)
     epochs: 40
     batch_size: 60  # all 60 Epilepsy training windows in one batch (official SleepEEG config: target_batch_size 60)
     drop_last: false

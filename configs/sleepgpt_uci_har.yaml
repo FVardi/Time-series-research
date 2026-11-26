@@ -1,0 +1,8 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); 9 channels, one slot each; patch 8 samples, window cut to 15 x 8 = 120; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_uci_har
+
+sleepgpt:
+  activation_checkpointing: true  # D295: 9 channels; the stored activations do not fit in 24 GB otherwise (same results)

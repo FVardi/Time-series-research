@@ -1,7 +1,7 @@
 """Convert the UOS multi-domain vibration data to the canonical format (D248): one run per file.
 
 Usage:
-    uv run python scripts/convert_uos.py <folder holding the three subset folders, e.g. data/raw/uos> <output root, e.g. data/canonical> [file ...]
+    uv run python scripts/convert_uos.py <folder holding the three subset folders, e.g. C:/Users/au808956/Documents/Data/raw/uos> <output root, e.g. data/canonical> [file ...]
 
 Without file names (e.g. H_IR_8_6204_1000), all 1,152 files are converted. Runs that already exist
 are skipped, so an interrupted conversion can be restarted. Quirks found are printed.

@@ -1,7 +1,7 @@
 """Convert the Paderborn bearing data to the canonical format (D212): one run per bearing and condition.
 
 Usage:
-    uv run python scripts/convert_paderborn.py <folder with the unpacked bearing folders, e.g. data/raw/paderborn> <output root, e.g. data/canonical> [bearing ...]
+    uv run python scripts/convert_paderborn.py <folder with the unpacked bearing folders, e.g. C:/Users/au808956/Documents/Data/raw/paderborn> <output root, e.g. data/canonical> [bearing ...]
 
 Without bearing codes, all 32 bearings are converted. Runs that already exist are skipped,
 so an interrupted conversion can be restarted. Quirks found (D212 item 7) are printed.

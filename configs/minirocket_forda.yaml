@@ -3,6 +3,6 @@ defaults: [datasets/forda.yaml, methods/minirocket.yaml]  # shared settings (D26
 name: minirocket_forda
 
 evaluation:  # D26, D40, D81
-  probes: [ridge_minirocket, svm_ts2vec, logreg]
+  probes: [ridge_minirocket, logreg]  # D297: ridge = MiniRocket's own classifier, reproduction check only; logreg = benchmark
   reproduction_probe: ridge_minirocket  # MiniRocket's own probe
   published_accuracy: 0.950  # official results, accuracy_ucr109_resamples.csv, FordA, resample 0 (taken to be the original split, D81)

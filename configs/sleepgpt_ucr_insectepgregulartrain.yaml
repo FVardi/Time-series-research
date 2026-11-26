@@ -1,0 +1,5 @@
+# InsectEPGRegularTrain (UCR archive, EPG), 3 classes, official split (62 / 249); added by D299.
+# SleepGPT (D294): paper recipe (large model, 20 + 100 epochs); one channel; patch 40 samples, window cut to 15 x 40 = 600; representation 1536.
+#   uv run python scripts/pretrain.py configs/sleepgpt_ucr_insectepgregulartrain.yaml --seeds 0
+defaults: [datasets/ucr_insectepgregulartrain.yaml, methods/sleepgpt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: sleepgpt_ucr_insectepgregulartrain

@@ -1,0 +1,20 @@
+# Shared settings of every cinc2017 config (D260): dataset, split, windows and evaluation.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this dataset: docs/datasets/cinc2017.md (D298). Replaces TF-C ECG (labels unusable, D298).
+dataset: cinc2017
+data_root: data/canonical
+channels: [ecg]  # the only channel
+labels: cinc2017  # the recording's class in REFERENCE-v3.csv (N, A, O, ~); group = recording (harness/labels.py; D298)
+windows:  # D298
+  length: 1500  # 5 s at 300 Hz, TF-C's ECG segments (TF-C README: 1,500 samples)
+  sample_rate_hz: 300  # as recorded (challenge page)
+  standardise: true  # per channel, statistics of the pretraining windows (P7, D137)
+split:  # no official split (the challenge's test set is hidden): recordings split at random (user, D298)
+  random: {test_fraction: 0.2, seed: 0, stratify: true}  # 80 / 20 of the recordings, stratified by class; a recording's windows stay together
+seeds: [0]  # standard run: seed 0 (D239)
+rankme_epsilon: 1.0e-7  # D152 (as D94): RankMe of the final training representations, diagnostic only
+evaluation:  # D26, D40, D133
+  label_fractions: [0.01, 0.1, 1.0]  # about 40,000 training windows
+  probes: [logreg, floor]
+  cv_groups: true  # logreg folds grouped by recording, the unit of the split (P17)
+  published_accuracy: null  # challenge results are F1 on the hidden test set with end-to-end classifiers; not comparable

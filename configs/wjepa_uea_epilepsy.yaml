@@ -1,0 +1,5 @@
+# Epilepsy (UEA), wrist accelerometer (3 axes, 16 Hz), 4 activities incl. mimicked seizures, official split (D275).
+# W-JEPA (D291): settings as on every dataset; all 3 channels (10 tokens each), representation 30 tokens x 384 flattened.
+#   uv run python scripts/pretrain.py configs/wjepa_uea_epilepsy.yaml --seeds 0
+defaults: [datasets/uea_epilepsy.yaml, methods/wjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: wjepa_uea_epilepsy

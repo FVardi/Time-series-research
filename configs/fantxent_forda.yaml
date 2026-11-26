@@ -1,0 +1,9 @@
+# FordA (UCR), engine noise, 2 classes, official split, as distributed (D26, D27).
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); one channel; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_forda.yaml --seeds 0
+defaults: [datasets/forda.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_forda
+
+evaluation:  # D26, D40
+  probes: [logreg]  # D297: logistic regression only (no published SVM number for this method)
+  published_accuracy: null  # none: the paper reports CHB-MIT only

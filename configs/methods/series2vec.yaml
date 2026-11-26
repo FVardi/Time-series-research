@@ -1,0 +1,28 @@
+# Shared settings of every series2vec config (D260): the method's settings that do not depend on the dataset.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this method: docs/methods/series2vec.md.
+# Sources: paper = Foumani, Tan, Webb, Rezatofighi, Salehi, Data Mining and Knowledge Discovery 38 (2024), arXiv 2312.03998;
+# code = github.com/Navidfoumani/Series2Vec at commit 3d4869e (utils/args.py defaults; models/runner.py:pre_training;
+# models/Series2Vec/S2V_training.py). Where paper and code differ, the code is used (user, D293).
+method: series2vec
+device: cuda
+series2vec:
+  epochs: 100  # code (args --epochs) and paper
+  batch_size: 64  # code (args --batch_size) and paper; at most the number of training series (D277)
+  sdtw_gamma: 0.1  # code (SoftDTW(gamma=0.1)) and paper (alpha 0.1)
+  clip_norm: 4.0  # code (clip_grad_norm_ max_norm 4.0); paper silent
+  model:  # code (args); paper: d_m 64, two conv layers with 16 filters (D293: code)
+    emb_size: 16  # code
+    rep_size: 320  # code; representation = 2 x 320 = 640
+    num_heads: 8  # code and paper
+    dim_ff: 256  # code
+    dropout: 0.01  # code
+    num_class: 2  # sizes the official output layer, which pretraining and encode() do not use
+  optimizer:  # code (runner.py: RAdam from models/optimizers.py, weight_decay 0); paper: Adam (D293: code)
+    lr: 1.0e-3  # code (args --lr)
+    betas: [0.9, 0.999]  # code (RAdam default)
+    eps: 1.0e-8  # code (RAdam default)
+    weight_decay: 0.0  # code
+  encode_batch_size: 256  # series per forward pass when encoding; does not change results
+  # Fixed in the code, not settings: frequency filter Butterworth order 6, low-pass 40 / high-pass 0.5 at 128 Hz (one
+  # of the two at random per batch); kept model = epoch with the lowest training loss.

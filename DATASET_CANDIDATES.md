@@ -414,7 +414,7 @@ Criteria (the user's, 2026-11-18): publicly and easily available (no form, no da
 - https://openneuro.org/datasets/ds004902/versions/1.0.8 ; paper https://doi.org/10.1038/s41597-024-03268-2
 
 ### Downloaded 2026-11-18 (tier 1; downloaded only, not adopted, no decisions made)
-Raw files in `data/raw/` (unpacked by `scripts/unpack_raw.py`, which deletes each archive after checking every file size):
+Raw files in `C:/Users/au808956/Documents/Data/raw/` (unpacked by `scripts/unpack_raw.py`, which deletes each archive after checking every file size):
 - `ucr_archive/` (Univariate2018_ts), `uea_archive/` (Multivariate2018_ts), `tser/<dataset>/` (19 datasets): UEA-hosted aeon-toolkit mirror, timeseriesclassification.com/aeon-toolkit.
 - `tfc_sleepeeg/`, `tfc_epilepsy/` (figshare version 2, the re-split), `tfc_har/`, `tfc_gesture/`, `tfc_ecg/`, `tfc_emg/`: TF-C figshare items (`train.pt`/`val.pt`/`test.pt`). FD-A/FD-B were already in `fd_a/`, `fd_b/`.
 - `ptbxl/` (PhysioNet v1.0.3), `mitbih/` (PhysioNet v1.0.0), `uci_har/` (UCI repository id 240).
@@ -429,7 +429,7 @@ Raw files in `data/raw/` (unpacked by `scripts/unpack_raw.py`, which deletes eac
 
 The six tasks asked about are the downstream set of BYOL-A (Niizumi et al. 2021; v2 TASLP 2022), evaluated by linear probes on frozen encoders. BYOL-A v2's evaluation package EVAR (github.com/nttcslab/eval-audio-repr) is the reference implementation for the splits. Same criteria as 2026-11-18 (easy public access, official or common split). Disk on the repo drive: 15 GB free (2026-11-19).
 
-#### C57 — Speech Commands v2, 35 classes (SPCV2) — *already downloaded* (`data/raw/speech_commands_v2/`, C50) — *Adopted as D274*
+#### C57 — Speech Commands v2, 35 classes (SPCV2) — *already downloaded* (`C:/Users/au808956/Documents/Data/raw/speech_commands_v2/`, C50) — *Adopted as D274*
 - Official split via `validation_list.txt` (9,981) / `testing_list.txt` (11,005), the rest train (84,843): the counts BYOL-A v2 reports. 1 s, 16 kHz. Tier 1.
 
 #### C58 — SPCV2/12 (same data, 12 classes)

@@ -1,0 +1,5 @@
+# TF-C Epilepsy, seizure or not, the files' split, no transfer (D276).
+# CRT (D293): main.py settings on every dataset; one channel; window cut to 176 samples (multiple of 16) -> [time | |FFT| | phase] = 352; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_tfc_epilepsy.yaml --seeds 0
+defaults: [datasets/tfc_epilepsy.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_tfc_epilepsy

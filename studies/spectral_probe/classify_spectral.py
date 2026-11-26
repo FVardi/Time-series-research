@@ -25,7 +25,7 @@ import pandas as pd
 from harness import evaluate, runs
 
 sys.path.insert(0, os.path.dirname(__file__))
-from probe_spectral import OUT, encoder_inputs, run_config, spectral_targets, window_set_key  # noqa: E402
+from probe_spectral import OUT, define_bands, encoder_inputs, run_config, spectral_targets, window_set_key  # noqa: E402
 
 
 def class_probe(F_train, y_train, F_test, y_test, groups, ev, idx, seed):
@@ -55,7 +55,8 @@ def main(config_path):
         print(folder, flush=True)
         X, groups, cfg = encoder_inputs(folder)
         rate = cfg.get("windows", {}).get("sample_rate_hz")
-        (F_train, info), (F_test, _) = (spectral_targets(X[p], study["n_bands"], study["targets"], cfg["channels"], rate)
+        bands = define_bands(study, X["train"], rate)  # D244 or D302 (from the training windows only)
+        (F_train, info), (F_test, _) = (spectral_targets(X[p], bands, study["targets"], cfg["channels"], rate)
                                         for p in ("train", "test"))
         del X
         seed_dir = os.path.join(folder, f"seed_{seed}")  # the run's class labels, 0..K-1 (scripts/pretrain.py)

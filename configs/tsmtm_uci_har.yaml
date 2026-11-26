@@ -1,0 +1,5 @@
+# UCI HAR, 6 activities, official split by subject (D273).
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (9 channels), representation 144 values (d_model 16 per channel, mean over time).
+#   uv run python scripts/pretrain.py configs/tsmtm_uci_har.yaml --seeds 0
+defaults: [datasets/uci_har.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_uci_har

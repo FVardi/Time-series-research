@@ -1,0 +1,5 @@
+# TF-C Epilepsy, seizure or not, the files' split, no transfer (D276).
+# Series2Vec (D293): code settings on every dataset; one channel; representation 640 (time + frequency encoder).
+#   uv run python scripts/pretrain.py configs/series2vec_tfc_epilepsy.yaml --seeds 0
+defaults: [datasets/tfc_epilepsy.yaml, methods/series2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: series2vec_tfc_epilepsy

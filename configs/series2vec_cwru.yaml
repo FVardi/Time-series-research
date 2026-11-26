@@ -1,0 +1,5 @@
+# CWRU literature protocol (Zhao et al. 2020; D167, D177-D179): 10 classes, drive end, 0 hp, 1,024-sample windows.
+# Series2Vec (D293): code settings on every dataset; one channel; representation 640 (time + frequency encoder).
+#   uv run python scripts/pretrain.py configs/series2vec_cwru.yaml --seeds 0
+defaults: [datasets/cwru.yaml, methods/series2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: series2vec_cwru

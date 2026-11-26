@@ -27,11 +27,11 @@ user's checklist in `report/`; questions for the supervisor in `QUESTIONS.md`; i
 
 Methods: [TS2Vec](methods/ts2vec.md) · [T-Loss](methods/tloss.md) · [TS-TCC](methods/tstcc.md) ·
 [TS-JEPA](methods/tsjepa.md) · [PatchTST](methods/patchtst.md) · [TF-C](methods/tfc.md) ·
-[TF-JEPA](methods/tfjepa.md) · [SimMTM](methods/simmtm.md) · [FreRA](methods/frera.md) ·
+[TF-JEPA](methods/tfjepa.md) · [FEI](methods/fei.md) · [W-JEPA](methods/wjepa.md) · [TS-MTM](methods/tsmtm.md) · [CRT](methods/crt.md) · [Series2Vec](methods/series2vec.md) · [FA-NT-Xent](methods/fantxent.md) · [SleepGPT](methods/sleepgpt.md) · [SimMTM](methods/simmtm.md) · [FreRA](methods/frera.md) ·
 [baselines](methods/baselines.md) · [ts2vec_split (own, parked)](methods/ts2vec_split.md)
 
 Datasets: [FordA](datasets/forda.md) · [FD-A/FD-B](datasets/fd.md) · [CWRU](datasets/cwru.md) ·
 [Paderborn](datasets/paderborn.md) · [HUST](datasets/hust.md) · [XJTU-SY](datasets/xjtu_sy.md) ·
 [Paderborn RTF](datasets/paderborn_rtf.md) · [UOS](datasets/uos.md) · [Ottawa](datasets/ottawa_vafdc.md) ·
-[DCASE 2022 bearing](datasets/dcase2022_bearing.md) · [TF-C sets](datasets/tfc_sets.md) · [UCI HAR](datasets/uci_har.md) · [Speech Commands v2](datasets/speech_commands_v2.md) · [UCR/UEA subset](datasets/ucr_uea.md) · [Herning](datasets/herning.md) ·
+[DCASE 2022 bearing](datasets/dcase2022_bearing.md) · [TF-C sets](datasets/tfc_sets.md) · [CinC 2017 ECG](datasets/cinc2017.md) · [UCI HAR](datasets/uci_har.md) · [Speech Commands v2](datasets/speech_commands_v2.md) · [UCR/UEA subset](datasets/ucr_uea.md) · [Herning](datasets/herning.md) ·
 [synthetic](datasets/synthetic.md). Jim-Tec: no card yet (nothing decided; EDA notebook in `eda/jim-tec/`).

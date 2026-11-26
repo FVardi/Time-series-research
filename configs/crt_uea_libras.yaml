@@ -1,0 +1,6 @@
+# Libras (UEA archive, HAR), 15 classes, official split (180 / 180); added by D299.
+# CRT (D293): main.py settings on every dataset; 2 channels, native; window cut to 32 samples (multiple of 16) -> [time | |FFT| | phase] = 64; representation 128.
+# Not run (D299): the official model fails on windows shorter than 64 samples (tensor size mismatch; checked at 32 and 48).
+#   uv run python scripts/pretrain.py configs/crt_uea_libras.yaml --seeds 0
+defaults: [datasets/uea_libras.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_uea_libras

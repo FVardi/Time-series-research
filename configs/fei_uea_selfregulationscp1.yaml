@@ -1,0 +1,5 @@
+# SelfRegulationSCP1 (UEA archive, EEG), 2 classes, official split (268 / 293); added by D299.
+# FEI (D288): settings as on every dataset; the first convolution takes the 6 channels, one mask for all (D288); batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/fei_uea_selfregulationscp1.yaml --seeds 0
+defaults: [datasets/uea_selfregulationscp1.yaml, methods/fei.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fei_uea_selfregulationscp1

@@ -1,0 +1,5 @@
+# TF-C ECG, 4 classes, the files' split, no transfer (D276).
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (1 channel), representation 16 values (d_model 16 per channel, mean over time).
+#   uv run python scripts/pretrain.py configs/tsmtm_tfc_ecg.yaml --seeds 0
+defaults: [datasets/tfc_ecg.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_tfc_ecg

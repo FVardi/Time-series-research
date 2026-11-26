@@ -1,0 +1,5 @@
+# HUST bearings, the dataset authors' 7-class classification protocol (Thuan & Hong, arXiv 2302.12533; D226).
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); one channel; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_hust.yaml --seeds 0
+defaults: [datasets/hust.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_hust

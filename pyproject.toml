@@ -12,16 +12,20 @@ dependencies = [
     "pycatch22==1.0.2",  # catch24 baseline (D85, D90); exact version: v1.0 changed the feature values
     "pandas",
     "pyarrow",  # Parquet files for the metadata tables (D3)
+    "ptwt",  # wavelet tokenizer of the official W-JEPA (external/wjepa/models_jepa.py, D291)
     "pyyaml",  # config files (D16)
+    "lightning",  # official SleepGPT model is a LightningModule (external/sleepgpt/main/modules/backbone_pretrain.py, D294)
+    "pytorch-lightning",  # imported by the same official files (pytorch_lightning.utilities.rank_zero)
     "scikit-learn",  # probes (D15)
     "scipy",  # band filter in the MSSP statistics (harness/methods/mssp_features.py)
+    "timm",  # DropPath and the cosine schedule of the official SleepGPT (external/sleepgpt/main/modules, D294)
     "torch",  # D15
     "tqdm",  # imported by the official PatchTST Learner (external/patchtst)
 ]
 
 [dependency-groups]
 dev = ["pytest"]
-# Notebooks and plots for dataset examination in eda/ (D68): uv sync --group eda
+# Notebooks and plots (eda/ and the study notebooks, D68); installed by every plain `uv sync` (default-groups below)
 eda = ["jupyter", "matplotlib", "scipy"]
 
 # Makes 'harness' an installable library (D11); uv installs it in editable mode.
@@ -34,6 +38,10 @@ packages = ["harness"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]  # lets tests import from scripts/
+
+[tool.uv]
+# dev and eda installed by a plain `uv sync`, so it never removes the notebook packages (jupyter, matplotlib)
+default-groups = ["dev", "eda"]
 
 # PyTorch with GPU support: the work computer's NVIDIA driver supports CUDA 13.0,
 # so PyTorch is installed from its CUDA 13.0 package index (not from PyPI).

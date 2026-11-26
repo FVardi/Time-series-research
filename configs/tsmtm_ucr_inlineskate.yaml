@@ -1,0 +1,5 @@
+# InlineSkate (UCR archive, MOTION), 7 classes, official split (100 / 550); added by D299.
+# TS-MTM (D292): ETTh1 settings on every dataset, seq_len = window length; channel-independent (one channel), representation 16 values (d_model 16 per channel, mean over time).
+#   uv run python scripts/pretrain.py configs/tsmtm_ucr_inlineskate.yaml --seeds 0
+defaults: [datasets/ucr_inlineskate.yaml, methods/tsmtm.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tsmtm_ucr_inlineskate

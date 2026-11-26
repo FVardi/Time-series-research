@@ -35,8 +35,16 @@ and labels only), against the bands' probe R² in the notebook:
 Figures (run from the repo root; clear the outputs before committing):
 - `spectral_probe.ipynb`: how well the bands are read from the SSL representations and the FFT reference (R²),
   and against each band's η² (D270).
-- `band_spectra.ipynb`: the spectra of a dataset's windows per class, as the encoders received them, with the
-  probe bands overlaid, to judge the bands by eye (D271).
+- `band_spectra.ipynb`: the spectra of any dataset config's windows per class (built from `configs/datasets/`,
+  no runs needed), with the data-driven bands (D302) and η² per FFT bin under the class spectra (D271, D290).
+
+Data-driven bands (D302; rule and settings in `data_bands.py`, no labels used), for every dataset config:
+
+    uv run --no-sync python studies/spectral_probe/find_bands.py              # or: ... find_bands.py cwru hust
+
+written to `results/data_bands.csv` (one row per dataset, channel and band) and `results/data_bands/<dataset>.png`.
+The probe and η² use these bands since D303 (`bands: data_driven` in the study configs, computed from each
+run's own training windows); `n_bands: 16` gives D244's equal-width bands.
 
 `probe_spectral.py` writes `results/<config name>.csv`: one row per run (or `fft_reference`), label fraction, probe
 (`ridge`, `floor_mean`), channel and target, with the band edges (cycles per sample, and Hz where

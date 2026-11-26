@@ -1,0 +1,5 @@
+# CinCECGTorso (UCR archive, ECG), 4 classes, official split (40 / 1,380); added by D299.
+# TF-C (positives, D123); sized from the data; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfc_ucr_cincecgtorso.yaml --seeds 0
+defaults: [datasets/ucr_cincecgtorso.yaml, methods/tfc.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfc_ucr_cincecgtorso

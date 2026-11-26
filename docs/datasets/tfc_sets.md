@@ -2,12 +2,13 @@
 
 **Source:** TF-C authors' figshare articles (Zhang et al., 2022; github.com/mims-harvard/TFC-pretraining):
 SleepEEG 19930178, Epilepsy 19930199 (version 2, the January 2023 re-split), HAR 19930244, Gesture 19930247,
-ECG 19930253, EMG 19930250; raw files in `data/raw/tfc_<name>/` (downloaded 2026-11-18). Converted as
+ECG 19930253, EMG 19930250; raw files in `C:/Users/au808956/Documents/Data/raw/tfc_<name>/` (downloaded 2026-11-18). Converted as
 distributed, as FD-A/FD-B (D39): dataset `tfc_sets`, one run per set, one capture per window, class label
 and official split (`train`/`val`/`test`) as columns, values stored as they are (floats, scale 1, offset 0,
 units unknown). Status `final`. Reader `harness/data/tfc_sets.py`, script `scripts/convert_tfc_sets.py` (D272).
-**Role:** benchmark datasets where the compared SSL methods report results (D272); SleepEEG, Epilepsy and ECG
-used as plain classification, without transfer (D276). FD-A/FD-B stay dataset `fd` (D39, D70).
+**Role:** benchmark datasets where the compared SSL methods report results (D272); SleepEEG and Epilepsy used as
+plain classification, without transfer (D276). ECG dropped: its training labels do not belong to its signals (D298,
+below); replaced by the challenge's own recordings, `docs/datasets/cinc2017.md`. FD-A/FD-B stay dataset `fd` (D39, D70).
 **Config parts:** `configs/datasets/tfc_sleepeeg.yaml`, `tfc_epilepsy.yaml`, `tfc_ecg.yaml`.
 
 | run | windows train / val / test | channels × length | classes | rate in the README |
@@ -41,6 +42,13 @@ One-to-one transfer scenarios: SleepEEG → Epilepsy, HAR → Gesture, ECG → E
 pretrain on the first, fine-tune on the second's `train`, select on its `val`, test on its `test`.
 
 ## Quirks of the files (checked 2026-11-19; recorded, not fixed, P4)
+- **ECG (checked 2026-11-25, D298):** the training labels do not belong to the training signals. In `train.pt` the
+  four classes have the same amplitude and rhythm regularity (autocorrelation peak at heartbeat lags 0.39 / 0.41 /
+  0.40 / 0.38), and gradient boosting on all 43,673 windows reaches 0.605 against 0.599 for the majority class; in
+  `test.pt` AF (0.25) and noisy (0.20) are less regular than normal (0.39) and the classes are learnable (5-fold CV
+  0.62–0.68 against 0.505). Consecutive training windows of one recording share a label, so labels are permuted
+  between recordings. 1,456 of the 1,904 test windows are also in `train.pt`, with the same label only 518 times
+  (573 expected by chance). Every probe gave the majority class (0.505).
 - **Gesture:** `val.pt` and `test.pt` are identical (the same 120 windows and labels), and the three channels
   are identical copies of each other in every window, so the set is effectively univariate.
 - **HAR:** three channels (the README says the three body linear acceleration channels were used for the

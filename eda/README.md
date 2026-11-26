@@ -11,9 +11,8 @@ Rules
 - Notebooks are committed with outputs cleared (VS Code: "Clear All Outputs";
   Jupyter: Edit → Clear Outputs of All Cells).
 
-Environment: notebook tools are in the uv group `eda` (not installed by default):
-
-    uv sync --group eda
+Environment: notebook tools are in the uv group `eda`, which a plain `uv sync` installs too
+(`default-groups` in `pyproject.toml`).
 
 Per dataset folder (one for every converted dataset, plus `jim-tec/`):
 - `<dataset>_eda.ipynb` — EDA notebook; starts by loading the canonical tables and one signal.

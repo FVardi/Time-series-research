@@ -1,0 +1,45 @@
+# Series2Vec, UCI-HAR with the paper's linear probe (D279, D293): pretraining with the harness adapter and the benchmark
+# settings (copied below from configs/methods/series2vec.yaml on 2026-11-24; shared parts cannot be named from a study
+# folder), then the code's probe (S2V_training.py:fit_lr) at commit 3d4869e.
+#   uv run python studies/transfer_check/series2vec_uci_har.py studies/transfer_check/configs/series2vec_uci_har.yaml
+name: series2vec_uci_har
+method: series2vec
+seeds: [0]  # one seed (user, D280); the paper: 5 runs
+device: cuda
+
+# Data: the benchmark's UCI-HAR (configs/datasets/uci_har.yaml): official split by subject (D273)
+dataset: uci_har
+data_root: data/canonical
+channels: [body_acc_x, body_acc_y, body_acc_z, body_gyro_x, body_gyro_y, body_gyro_z, total_acc_x, total_acc_y, total_acc_z]
+labels: uci_har
+windows:
+  length: 128
+  sample_rate_hz: 50
+  standardise: false  # done in the script with the training windows' statistics (P7)
+split:
+  train: {official_split: train}
+  test: {official_split: test}
+  pretrain_only: {official_split: []}
+
+series2vec:  # pretraining: the benchmark settings (configs/methods/series2vec.yaml)
+  epochs: 100
+  batch_size: 64
+  sdtw_gamma: 0.1
+  clip_norm: 4.0
+  model:
+    emb_size: 16
+    rep_size: 320
+    num_heads: 8
+    dim_ff: 256
+    dropout: 0.01
+    num_class: 2
+  optimizer:
+    lr: 1.0e-3
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+    weight_decay: 0.0
+  encode_batch_size: 256
+
+evaluation:  # Series2Vec paper, Table 1 (linear probing, mean ± SD of 5 runs), as fractions
+  accuracy: 0.9477
+  accuracy_sd: 0.0013

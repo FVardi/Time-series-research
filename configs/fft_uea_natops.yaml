@@ -1,0 +1,5 @@
+# NATOPS (UEA archive, HAR), 6 classes, official split (180 / 180); added by D299.
+# Baseline (D75 c, D76 item 2): one-sided linear |FFT| magnitude spectrum per channel, probed directly; standardised as every input (D253, D255).
+#   uv run python scripts/pretrain.py configs/fft_uea_natops.yaml --seeds 0
+defaults: [datasets/uea_natops.yaml, methods/fft.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fft_uea_natops

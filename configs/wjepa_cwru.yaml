@@ -1,0 +1,5 @@
+# CWRU literature protocol (Zhao et al. 2020; D167, D177-D179): 10 classes, drive end, 0 hp, 1,024-sample windows.
+# W-JEPA (D291): settings as on every dataset; one channel (10 tokens), representation 10 tokens x 384 flattened.
+#   uv run python scripts/pretrain.py configs/wjepa_cwru.yaml --seeds 0
+defaults: [datasets/cwru.yaml, methods/wjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: wjepa_cwru

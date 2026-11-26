@@ -26,7 +26,7 @@ The Zhao et al. (2020) benchmark protocol (open code `CNN_Datasets/R_NA/datasets
   band power after resampling) (D168).
 - \|FFT\| reaches 1.00 on this protocol (D200 note).
 - Earlier splits — by bearing (D128) and random windows over five fault classes (D163) — are no
-  longer used; their runs are in `runs/archive/` (D218, D240).
+  longer used; their runs were archived (D218, D240) and deleted on 2026-11-25 (D296).
 
 ## Open
 - Random-init copies (D134) and the TS-JEPA epoch diagnostic (D200) on this protocol.

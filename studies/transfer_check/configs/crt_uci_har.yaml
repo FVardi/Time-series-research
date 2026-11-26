@@ -1,0 +1,52 @@
+# CRT, UCI-HAR with the paper's protocol (D279, D293): pretraining with the harness adapter and the benchmark settings
+# (copied below from configs/methods/crt.yaml on 2026-11-24; shared parts cannot be named from a study folder), then
+# the official fine-tuning and test (main.py: finetuning, test) at commit 9656810.
+#   uv run python studies/transfer_check/crt_uci_har.py studies/transfer_check/configs/crt_uci_har.yaml
+name: crt_uci_har
+method: crt
+seeds: [0]  # one seed (user, D280); the paper: 5 pretraining x 5 fine-tuning seeds
+device: cuda
+
+# Data: the harness's UCI-HAR (configs/datasets/uci_har.yaml), all 10,299 windows, split at random 80 / 10 / 10 here (paper)
+dataset: uci_har
+data_root: data/canonical
+channels: [body_acc_x, body_acc_y, body_acc_z, body_gyro_x, body_gyro_y, body_gyro_z, total_acc_x, total_acc_y, total_acc_z]  # D273; paper: 9 channels (text)
+labels: uci_har
+windows:
+  length: 128  # the distributed windows (D273)
+  sample_rate_hz: 50
+  standardise: false  # done in the script with the random training part's statistics (P7)
+split:  # both official parts as one pool; the paper's random 80 / 10 / 10 split is drawn in the script per seed
+  train: {official_split: [train, test]}
+  test: {official_split: []}
+  pretrain_only: {official_split: []}
+finetune_fraction: 0.2  # paper: fine-tuning on a random 20 % of the training part
+
+crt:  # pretraining: the benchmark settings (configs/methods/crt.yaml)
+  epochs: 100
+  batch_size: 128
+  patch_len: 8
+  dim: 128
+  num_class: 6  # the official classifier, trained in the fine-tuning (6 activities)
+  min_ratio: 0.3
+  max_ratio: 0.8
+  optimizer:
+    lr: 1.0e-3
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+    weight_decay: 0.0
+    plateau_factor: 0.9
+    plateau_patience: 20
+  encode_batch_size: 256
+
+finetune:  # main.py: finetuning(model, TrainSet, ValidSet, 100, 1e-3, 128, device, multi_label=False); test(model, TestSet, 100)
+  epochs: 100
+  lr: 1.0e-3
+  batch_size: 128
+  test_batch_size: 100
+
+evaluation:  # CRT paper, Table IV, HAR (mean ± SD over 25 runs), as fractions
+  accuracy: 0.9009
+  accuracy_sd: 0.0075
+  f1: 0.9051
+  auc: 0.9894

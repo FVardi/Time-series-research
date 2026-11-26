@@ -1,7 +1,7 @@
 # Spectral probe (D244) on HUST (D226 protocol): the TF-C variants and the other methods' standard runs (D256).
 name: hust
 targets: [absolute, relative, total, centroid]  # D244
-n_bands: 16  # equal-width bands from 0 to Nyquist (D244)
+bands: data_driven  # D302: from the pooled spectrum of each run's training windows (data_bands.py); was n_bands: 16 (D244)
 label_fractions: [1.0]  # all training windows: the targets need no labelling (D246, supersedes D244's 1/10/100 %)
 seed: 0  # seed_0 of every run; label subsets and folds drawn with it (D239, D244)
 alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # 10^-6..10^8 (D246; wider than D58's 10^-4..10^4)
@@ -24,5 +24,6 @@ runs:
   - runs/20261110_171649_patchtst_hust
   - runs/20261110_165941_simmtm_hust
   - runs/20261110_173118_frera_hust
+  - runs/20261120_125139_tfjepa_hust
   # MiniRocket as reference row (catch24 dropped, D268)
   - runs/20261113_052457_minirocket_hust

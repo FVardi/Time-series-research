@@ -1,0 +1,39 @@
+# Shared settings of every wjepa config (D260): the method's settings that do not depend on the dataset.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this method: docs/methods/wjepa.md.
+# Sources: paper = W-JEPA, arXiv 2610.19411 (NeurIPS 2026 workshop); code = github.com/Yogesh914/wjepa at commit 67576c9
+# (config.py: BASE_MODEL_CONFIG, WAVELET_CONFIG, PRETRAIN_CONFIG; main_pretrain.py arguments; engine_pretrain.py).
+# Paper and code agree unless a comment says otherwise.
+method: wjepa
+device: cuda
+wjepa:
+  epochs: 50  # paper and code (PRETRAIN_CONFIG)
+  batch_size: 256  # paper and code; at most the number of training series (D277)
+  budget: 34000  # code (main_pretrain --budget): windows per epoch; all windows if there are fewer (paper silent)
+  mask_ratio: 0.65  # paper and code: share of (band, channel) pairs that are targets
+  reg_coeff: 0.0625  # paper and code: weight of the variance hinge
+  ema:  # target encoder momentum: linear from start to end over scale_factor x the training steps
+    start: 0.998  # paper and code
+    end: 1.0  # paper and code
+    scale_factor: 1.25  # code (train_one_epoch ema_scale_factor), so the last step is at about 0.9996; paper silent
+  encoder:  # paper and code (BASE_MODEL_CONFIG)
+    embed_dim: 384
+    depth: 8
+    num_heads: 6
+    mlp_ratio: 4.0
+  predictor:  # paper and code (BASE_MODEL_CONFIG)
+    predictor_embed_dim: 192
+    predictor_depth: 4
+    predictor_num_heads: 6
+  wavelet:  # paper and code (WAVELET_CONFIG): db4, 4 levels -> 5 bands, 2 time bins per band
+    wavelet: db4
+    wavelet_level: 4
+    wavelet_tokens_per_level: 2
+  optimizer:  # AdamW (paper and code)
+    lr: 2.0e-4  # code (PRETRAIN_CONFIG); the paper does not give the peak learning rate
+    min_lr: 1.0e-6  # paper and code: warm-up start and cosine end
+    warmup_epochs: 8  # paper and code
+    betas: [0.9, 0.999]  # PyTorch AdamW default (code does not set them)
+    eps: 1.0e-8  # PyTorch AdamW default (code does not set it)
+    weight_decay: 0.05  # paper and code
+  encode_batch_size: 256  # series per forward pass when encoding; does not change results

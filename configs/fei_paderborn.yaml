@@ -1,0 +1,6 @@
+# Paderborn: Lessmeier et al. (2016) Section 7.3 (D220), inputs D222, pretraining on the training windows (D225).
+# FEI (D288): settings as on every dataset; one channel, as the official model; batch at most the number of series (D277).
+# All 10 combinations, seed 0 (D239):
+#   uv run python scripts/run_combinations.py configs/fei_paderborn.yaml --seeds 0
+defaults: [datasets/paderborn.yaml, methods/fei.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fei_paderborn

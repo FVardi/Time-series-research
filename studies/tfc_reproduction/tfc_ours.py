@@ -3,7 +3,8 @@
 Usage:
     uv run python studies/tfc_reproduction/tfc_ours.py studies/tfc_reproduction/configs/tfc_fd.yaml
 
-Per seed: pretrain on the source training set, fine-tune on the target training set,
+Per seed: pretrain on the source training set (or load an earlier run's pretrained weights, 'pretrained_from', D286),
+fine-tune on the target training set,
 keep the epoch with the best target-validation macro-F1, score the target test set
 once. Writes into runs/<date_time>_<name>/:
     windows.csv                   which windows were used (D33)
@@ -19,6 +20,7 @@ import os
 import sys
 
 import pandas as pd
+import torch
 
 from harness import runs, transfer
 from harness.methods import tfc
@@ -40,10 +42,17 @@ def main(config_path):
         out = os.path.join(folder, f"seed_{seed}")
         os.makedirs(out)
         runs.set_seed(seed)
-        print(f"seed {seed}: pretraining on {len(data['source_train'][0])} windows", flush=True)
-        model, losses = tfc.pretrain(data["source_train"][0], cfg["tfc"], cfg["device"])
-        losses.to_csv(os.path.join(out, "pretrain_loss.csv"), index=False)
-        tfc.save(model, os.path.join(out, "pretrained.pt"))
+        if cfg["pretrained_from"]:  # D286: fine-tuning only, from an earlier run's pretrained weights of this seed
+            path = cfg["pretrained_from"].format(seed=seed)
+            X_src = data["source_train"][0]
+            model = tfc.TFC(X_src.shape[1], X_src.shape[2], cfg["tfc"]["encoder"]).to(cfg["device"])
+            model.load_state_dict(torch.load(path, map_location=cfg["device"]))
+            print(f"seed {seed}: pretrained weights from {path}", flush=True)
+        else:
+            print(f"seed {seed}: pretraining on {len(data['source_train'][0])} windows", flush=True)
+            model, losses = tfc.pretrain(data["source_train"][0], cfg["tfc"], cfg["device"])
+            losses.to_csv(os.path.join(out, "pretrain_loss.csv"), index=False)
+            tfc.save(model, os.path.join(out, "pretrained.pt"))
 
         print(f"seed {seed}: fine-tuning on {len(data['target_train'][0])} windows", flush=True)
         epochs, test, best_epoch = tfc.finetune(model, data, cfg["tfc"], cfg["device"])

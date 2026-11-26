@@ -1,6 +1,7 @@
 # Herning test rig (AU; the MSSP rig data) — own data, validation run
 
-**Source:** `data/raw/herning/scope_20260901_112732.h5`: one rig run, one bearing, one lubricant,
+**Source:** `data/raw/herning/scope_20260901_112732.h5` (raw file deleted 2026-11-24 as obsolete, D285;
+the canonical copy `data/canonical/herning/herning_20260901_112732` remains): one rig run, one bearing, one lubricant,
 rpm swept at 13 temperature targets; AE and ultrasound (UL) at 2.5 MHz as 16-bit codes (D20,
 D22, D25). Status `validation` (rig unfinished; final data pending). Not bound by the one-split
 rule (D214).

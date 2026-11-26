@@ -1,7 +1,7 @@
 # Speech Commands v0.02
 
 **Source:** Warden (2018), arXiv 1804.03209, CC BY 4.0; download.tensorflow.org/data/speech_commands_v0.02.tar.gz,
-raw files in `data/raw/speech_commands_v2/` (downloaded 2026-11-18). 105,829 one-word clips, 35 words, crowdsourced
+raw files in `C:/Users/au808956/Documents/Data/raw/speech_commands_v2/` (downloaded 2026-11-18). 105,829 one-word clips, 35 words, crowdsourced
 speakers, 16-bit PCM mono at 16 kHz, at most 1 s; six background-noise recordings. Converted as distributed:
 dataset `speech_commands_v2`, one run per folder (35 words and `_background_noise_`), one capture per WAV file at
 its own length, int16 codes with scale 1/32768 (as DCASE, D251); word, speaker, utterance and official split as

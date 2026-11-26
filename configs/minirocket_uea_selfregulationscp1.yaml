@@ -1,0 +1,5 @@
+# SelfRegulationSCP1 (UEA archive, EEG), 2 classes, official split (268 / 293); added by D299.
+# Baseline (D75 e): MiniRocket, official defaults, multivariate code on multichannel data (D150); standardised as every input (D253, D255).
+#   uv run python scripts/pretrain.py configs/minirocket_uea_selfregulationscp1.yaml --seeds 0
+defaults: [datasets/uea_selfregulationscp1.yaml, methods/minirocket.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: minirocket_uea_selfregulationscp1

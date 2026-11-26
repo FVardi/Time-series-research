@@ -6,5 +6,5 @@ defaults: [datasets/forda.yaml, methods/tfc.yaml]  # shared settings (D260), mer
 name: tfc_forda
 
 evaluation:  # D26, D40
-  probes: [svm_ts2vec, logreg]
+  probes: [logreg]  # D297: logistic regression only (no published SVM number for this method)
   published_accuracy: null  # none: no published TF-C result on FordA

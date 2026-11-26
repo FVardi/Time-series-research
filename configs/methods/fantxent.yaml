@@ -1,0 +1,29 @@
+# Shared settings of every fantxent config (D260): the method's settings that do not depend on the dataset.
+# Configs name this file under 'defaults:'; their own keys override it (deep merge).
+# Current rules for this method: docs/methods/fantxent.md.
+# Sources: paper = "Frequency-Aware Contrastive Loss for Self-Supervised EEG Seizure Detection", IJCNN 2025 (not read:
+# not accessible); code = github.com/kristinaste/FA-NT-Xent at commit 779822c (src/ssl_chb_mit_full_exp.py: main;
+# src/loss.py; src/models/models.py; src/data_loaders.py).
+method: fantxent
+device: cuda
+fantxent:
+  epochs: 2  # code (main: num_epochs = 2) (user, D293)
+  batch_size: 64  # code; at most the number of training series (D277); drop_last true (code)
+  temperature: 0.7  # code
+  alpha: 3.0  # code (main; the loss class default is 2.0): weight of the hard negatives, fixed
+  k_hard: 20  # code (main; class default 5): hard negatives per anchor
+  fs: 128  # code: sampling rate for the band powers, the same on every dataset (user, D293)
+  model:  # code (EnhancedAttentionLSTM as main builds it)
+    hidden_size: 128  # code (main): projection width
+    lstm_hidden_size: 64  # code (class default): BiLSTM, so the representation has 128 values
+    lstm_layers: 2  # code (class default)
+    attention_heads: 4  # code (class default)
+    dropout: 0.25  # code (class default)
+  optimizer:  # code (main): Adam
+    lr: 1.0e-3  # code
+    betas: [0.9, 0.999]  # PyTorch Adam default
+    eps: 1.0e-8  # PyTorch Adam default
+    weight_decay: 0.0  # PyTorch Adam default
+  encode_batch_size: 256  # series per forward pass when encoding; does not change results
+  # Fixed in the code, not settings: bands delta 0.5-4, theta 4-8, alpha 8-13, beta 13-30, gamma 30-45 Hz; hard negatives
+  # from the 25th-75th percentile of band-power distances; augmentations of CHBMITContrastiveDataset_v2.

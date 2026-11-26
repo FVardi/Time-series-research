@@ -1,0 +1,5 @@
+# ECG200 (UCR archive, ECG), 2 classes, official split (100 / 100); added by D299.
+# Baseline (D75 e): MiniRocket, official defaults; standardised as every input (D253, D255).
+#   uv run python scripts/pretrain.py configs/minirocket_ucr_ecg200.yaml --seeds 0
+defaults: [datasets/ucr_ecg200.yaml, methods/minirocket.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: minirocket_ucr_ecg200

@@ -1,0 +1,5 @@
+# CWRU literature protocol (Zhao et al. 2020; D167, D177-D179): 10 classes, drive end, 0 hp, 1,024-sample windows.
+# FA-NT-Xent (D293): code settings on every dataset (fs 128, 2 epochs); one channel; representation 128.
+#   uv run python scripts/pretrain.py configs/fantxent_cwru.yaml --seeds 0
+defaults: [datasets/cwru.yaml, methods/fantxent.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fantxent_cwru

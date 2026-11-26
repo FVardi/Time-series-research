@@ -42,18 +42,18 @@ import torch
 from harness import diagnostics, protocols, random_init, runs, windows
 from harness.data import canonical
 from harness.baselines import catch22, envelope, fft, minirocket, mssp, pooled, raw
-from harness.methods import (frera, patchtst, simmtm, tfc_frozen, tfjepa, tloss, ts2vec, ts2vec_split, tsjepa,
-                             tstcc)
+from harness.methods import (crt, fantxent, fei, frera, patchtst, simmtm, sleepgpt, tfc_frozen, tfjepa, tloss, ts2vec, ts2vec_split, tsjepa,
+                             tstcc, tsmtm, series2vec, wjepa)
 
 METHODS = {"ts2vec": ts2vec, "tloss": tloss, "tsjepa": tsjepa, "patchtst": patchtst, "tstcc": tstcc,
-           "tfjepa": tfjepa, "simmtm": simmtm, "frera": frera, "tfc": tfc_frozen,  # tfc: our TF-C (D122, D123)
+           "tfjepa": tfjepa, "fei": fei, "wjepa": wjepa, "tsmtm": tsmtm, "crt": crt, "series2vec": series2vec, "fantxent": fantxent, "sleepgpt": sleepgpt, "simmtm": simmtm, "frera": frera, "tfc": tfc_frozen,  # tfc: our TF-C (D122, D123)
            "raw": raw, "fft": fft, "catch22": catch22, "minirocket": minirocket,  # baselines (D75, D85)
            "envelope": envelope,  # squared envelope spectrum baseline (D161)
            "mssp": mssp,  # rig baseline (D49, D85)
            "pooled": pooled,  # feature sequence averaged over time (D166)
            "ts2vec_split": ts2vec_split}  # split-representation pilot (D182, D183, D197, D198)
 # Methods with an encoder to leave untrained (D134); their pretrain() takes train=False.
-RANDOM_INIT_METHODS = ("ts2vec", "tloss", "tsjepa", "patchtst", "tstcc", "tfjepa", "simmtm", "frera", "tfc")
+RANDOM_INIT_METHODS = ("ts2vec", "tloss", "tsjepa", "patchtst", "tstcc", "tfjepa", "fei", "wjepa", "tsmtm", "crt", "series2vec", "fantxent", "sleepgpt", "simmtm", "frera", "tfc")
 
 
 def load_split(cfg, meta, split):

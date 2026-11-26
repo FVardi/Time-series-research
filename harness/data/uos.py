@@ -3,7 +3,7 @@ compound machine fault scenarios (UOS; Data in Brief 57 (2024) 110940, doi 10.10
 Mendeley Data 53vtnjy6c6, 7trwzz77xh, 2cygy6y4rk for subsets 1-3).
 
 Decisions: D189, D190 (adopted), D194 (download), D248 (conversion).
-Expects the three subset folders as downloaded under one folder (data/raw/uos/), each with
+Expects the three subset folders as downloaded under one folder (C:/Users/au808956/Documents/Data/raw/uos/), each with
 BearingType_<type>/SamplingRate_<Hz>/RotatingSpeed_<rpm>/<file>.mat. File name
 <machine>_<bearing>_<kHz>_<model>_<rpm>.mat, e.g. H_IR_8_6204_1000.mat (data paper):
 machine (rotating component) H, L, M1-M3, U1-U3; bearing H, B, IR, OR; model 6204, N204/NJ204, 30204.
@@ -132,7 +132,7 @@ def read(folder, path, name):
     rid = run_id(name)
     capture = {
         "run_id": rid, "capture_id": "capture_0", "stream": STREAM,
-        "source_name": os.path.relpath(path, folder).replace("\\", "/"),  # path below data/raw/uos/
+        "source_name": os.path.relpath(path, folder).replace("\\", "/"),  # path below C:/Users/au808956/Documents/Data/raw/uos/
         "start_s": np.nan, "n_samples": len(x), "timing_accuracy": "not applicable",
         # per-capture columns (D31), from the file name and the data paper
         "machine_condition": machine, "bearing_condition": bearing,
@@ -143,7 +143,7 @@ def read(folder, path, name):
         "dataset": DATASET, "run_id": rid,
         "status": "final",  # public benchmark (D7)
         "bearing": f"{model}_{bearing}", "lubricant": None,
-        "source_name": f"{name}.mat",  # D24 (path below data/raw/uos/ in the captures table)
+        "source_name": f"{name}.mat",  # D24 (path below C:/Users/au808956/Documents/Data/raw/uos/ in the captures table)
         "source_size_bytes": os.path.getsize(path),
         "source_mtime_utc": datetime.fromtimestamp(os.path.getmtime(path), timezone.utc).isoformat(),
         "extras": json.dumps({

@@ -3,7 +3,7 @@ load and speed (UODS-VAFDC; Sehri, Dumond & Bouchard, 2023, Data in Brief 49, 10
 doi 10.1016/j.dib.2023.109327; Mendeley Data y2px5tg92h; CC BY 4.0).
 
 Decisions: D189 (adopted), D194 (download), D249 (conversion), D250 (task and split).
-Expects the 60 .mat files in their class folders, as downloaded (data/raw/ottawa_vafdc/University of
+Expects the 60 .mat files in their class folders, as downloaded (C:/Users/au808956/Documents/Data/raw/ottawa_vafdc/University of
 Ottawa .../1_Healthy/H_1_0.mat ... 5_Cage_Faults/C_20_2.mat). File name <condition>_<bearing>_<stage>:
 condition H, I, O, B, C (healthy, inner race, outer race, ball, cage); bearing 1-20; stage 0 healthy,
 1 fault developing, 2 faulty (data note).

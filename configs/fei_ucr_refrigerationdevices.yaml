@@ -1,0 +1,5 @@
+# RefrigerationDevices (UCR), household electricity use over 24 h (2-min readings), 3 device types, official split (D275).
+# FEI (D288): settings as on every dataset; one channel, as the official model; batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/fei_ucr_refrigerationdevices.yaml --seeds 0
+defaults: [datasets/ucr_refrigerationdevices.yaml, methods/fei.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: fei_ucr_refrigerationdevices

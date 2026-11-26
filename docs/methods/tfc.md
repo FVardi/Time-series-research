@@ -20,6 +20,8 @@ Three things share the name; results are always reported under the specific one 
   symmetric so the spectrum stays that of a real signal (D41, D42).
 - Adam lr 3e-4, betas (0.9, 0.99), weight decay 5e-4, batch 64, 40 epochs (D41, D124, D145); batch at
   most the number of training series in pretraining (TS2Vec's official rule, D277).
+- Fine-tuning (transfer studies only): classification loss + the pretraining loss (`finetune.loss: paper`, D41) or
+  the official 2023 weighting S_TF + 0.1 (L_T + L_F) (`official`, D286).
 - Frozen-probe pipeline like every method; representation z = [z_T; z_F] (D123).
 - Sized from the data on every dataset; FFT per channel (D158, D173).
 - Every benchmark dataset gets a TF-C (positives) config (D123).
@@ -45,11 +47,12 @@ HUST, Herning, Paderborn; XJTU-SY to redo. Not run on the datasets added since (
 
 ## Study
 Ablation by building blocks and collapse examination: `studies/tfc_ablation/` (D95–D97, D101).
-Check against the paper on SleepEEG → Epilepsy: `studies/transfer_check/` (D279).
+Check against the paper on SleepEEG → Epilepsy: `studies/transfer_check/` (D279). Not verified: neither the official
+code nor ours recreates the published result there or on FD-A → FD-B; not pursued further (D286, D287).
 
 ## Open
 - FD-A → FD-B transfer with all four variants: pipeline, probes, seeds (D211).
 - Collapse examination of the official code; `collapse_fd.yaml` placeholders; more seeds for the
   ablation stages (D96).
 
-History: D35–D38, D41–D46, D95–D97, D101, D122–D124, D142, D145, D202, D211, D217, D227, D243, D276, D277, D279.
+History: D35–D38, D41–D46, D95–D97, D101, D122–D124, D142, D145, D202, D211, D217, D227, D243, D276, D277, D279, D286, D287.

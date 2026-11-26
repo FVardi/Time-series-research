@@ -1,0 +1,6 @@
+# Paderborn: Lessmeier et al. (2016) Section 7.3 (D220), inputs D222, pretraining on the training windows (D225).
+# Series2Vec (D293): code settings on every dataset; one channel; representation 640 (time + frequency encoder).
+# All 10 combinations, seed 0 (D239):
+#   uv run python scripts/run_combinations.py configs/series2vec_paderborn.yaml --seeds 0
+defaults: [datasets/paderborn.yaml, methods/series2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: series2vec_paderborn

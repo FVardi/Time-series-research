@@ -2,7 +2,7 @@
 # MiniRocket (reference row; catch24 dropped, D268), random-init encoders (D134).
 name: forda
 targets: [relative, centroid]  # FordA is z-normalised per series as distributed: total energy is constant (D244)
-n_bands: 16  # equal-width bands from 0 to Nyquist (D244)
+bands: data_driven  # D302: from the pooled spectrum of each run's training windows (data_bands.py); was n_bands: 16 (D244)
 label_fractions: [1.0]  # all training windows: the targets need no labelling (D246, supersedes D244's 1/10/100 %)
 seed: 0  # seed_0 of every run; label subsets and folds drawn with it (D239, D244)
 alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # 10^-6..10^8 (D246; wider than D58's 10^-4..10^4)
@@ -25,6 +25,14 @@ runs:
   - runs/20261104_133531_tfc_forda_left_out_x3
   - runs/20261105_153158_tfc_forda_left_out_lambda0
   - runs/20261105_153315_tfc_forda_positives_lambda0
+  # benchmark-subset methods finished since (D276, D291-D294)
+  - runs/20261124_175845_fei_forda
+  - runs/20261126_105232_wjepa_forda  # the evaluated W-JEPA run (20261124_180427_wjepa_forda has no results.csv)
+  - runs/20261126_105731_tsmtm_forda
+  - runs/20261126_110438_crt_forda
+  - runs/20261126_110813_series2vec_forda
+  - runs/20261126_111259_fantxent_forda
+  - runs/20261126_111403_sleepgpt_forda
   - runs/20261020_152809_minirocket_forda
   # random-init encoders (D134): as initialised, and with batch-norm statistics from the training series (_bn)
   - runs/20261027_155735_ts2vec_forda_random

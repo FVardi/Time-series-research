@@ -2,7 +2,7 @@
 format, as distributed (D275). FordA keeps its own reader (harness/data/forda.py, D27).
 
 Files: <name>/<name>_TRAIN.ts and <name>_TEST.ts (timeseriesclassification.com/aeon-toolkit archives,
-data/raw/ucr_archive/Univariate_ts, data/raw/uea_archive/Multivariate_ts). Lines starting with '#' describe the
+C:/Users/au808956/Documents/Data/raw/ucr_archive/Univariate_ts, C:/Users/au808956/Documents/Data/raw/uea_archive/Multivariate_ts). Lines starting with '#' describe the
 dataset, '@' lines are the header, then one case per line after '@data': the channels separated by ':', the
 values of a channel by ',', the class label last.
 

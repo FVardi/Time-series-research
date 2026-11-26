@@ -1,0 +1,5 @@
+# FordB (UCR), engine noise, symptom present or not (2 classes), official split (D275).
+# CRT (D293): main.py settings on every dataset; one channel; window cut to 496 samples (multiple of 16) -> [time | |FFT| | phase] = 992; representation 128.
+#   uv run python scripts/pretrain.py configs/crt_ucr_fordb.yaml --seeds 0
+defaults: [datasets/ucr_fordb.yaml, methods/crt.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: crt_ucr_fordb

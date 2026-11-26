@@ -8,13 +8,13 @@ doi 10.36001/phme.2024.v8i1.4101.
 
 Download only: every file of the record (48 ZIP parts, about 152 GB, plus the description PDF)
 goes unchanged into --out.
-    python scripts/download_paderborn_rtf.py --out data/raw/paderborn_rtf [--only B01.zip ...]
+    python scripts/download_paderborn_rtf.py --out C:/Users/au808956/Documents/Data/raw/paderborn_rtf [--only B01.zip ...]
 
 Download and convert (D235): one experiment at a time, its ZIP parts are downloaded, converted
 to <root>/paderborn_rtf/<experiment>/ (scripts/convert_paderborn_rtf.py, which checks the written
 file), its small files (log PDF, CSVs) are unpacked into --out/<experiment>/, and only then are
 its ZIP parts deleted. The description PDF is kept. Rerunning skips finished experiments.
-    uv run python scripts/download_paderborn_rtf.py --out data/raw/paderborn_rtf --convert-to data/canonical [--experiments B01 ...]
+    uv run python scripts/download_paderborn_rtf.py --out C:/Users/au808956/Documents/Data/raw/paderborn_rtf --convert-to data/canonical [--experiments B01 ...]
 
 - File names, sizes and MD5 checksums come from the Zenodo records API.
 - Interrupted downloads resume from the `.part` file; dropped connections are retried automatically.
@@ -176,7 +176,7 @@ def convert_all(out, root, files, experiments, verify):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--out", required=True, help="raw data folder, e.g. data/raw/paderborn_rtf")
+    parser.add_argument("--out", required=True, help="raw data folder, e.g. C:/Users/au808956/Documents/Data/raw/paderborn_rtf")
     parser.add_argument("--only", nargs="+", help="download only: these file names")
     parser.add_argument("--convert-to", help="canonical root, e.g. data/canonical: convert and delete archives (D235)")
     parser.add_argument("--experiments", nargs="+", help="with --convert-to: only these experiments, e.g. B01")

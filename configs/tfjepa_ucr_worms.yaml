@@ -1,0 +1,5 @@
+# Worms (UCR archive, MOTION), 5 classes, official split (181 / 77); added by D299.
+# TF-JEPA (single pass, channel-independent; D113, D155); official one-token model, width = window length (900); FordA settings otherwise unchanged (D276); batch at most the number of series (D277).
+#   uv run python scripts/pretrain.py configs/tfjepa_ucr_worms.yaml --seeds 0
+defaults: [datasets/ucr_worms.yaml, methods/tfjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: tfjepa_ucr_worms

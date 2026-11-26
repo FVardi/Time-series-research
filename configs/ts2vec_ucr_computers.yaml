@@ -1,0 +1,5 @@
+# Computers (UCR archive, DEVICE), 2 classes, official split (250 / 250); added by D299.
+# TS2Vec; settings as on every dataset, no shape-dependent setting (D153, D256).
+#   uv run python scripts/pretrain.py configs/ts2vec_ucr_computers.yaml --seeds 0
+defaults: [datasets/ucr_computers.yaml, methods/ts2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: ts2vec_ucr_computers

@@ -3,7 +3,7 @@
 Usage:
     uv run python scripts/convert_hust.py <folder with the 99 .mat files> <output root, e.g. data/canonical> [file ...]
 
-The folder as downloaded is data/raw/hust/HUST bearing a practical dataset for ball bearing fault diagnosis/HUST bearing dataset.
+The folder as downloaded is C:/Users/au808956/Documents/Data/raw/hust/HUST bearing a practical dataset for ball bearing fault diagnosis/HUST bearing dataset.
 Without file names (e.g. I402), all 99 files are converted. Runs that already exist are skipped,
 so an interrupted conversion can be restarted. Quirks found are printed.
 """

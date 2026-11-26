@@ -1,0 +1,5 @@
+# Worms (UCR archive, MOTION), 5 classes, official split (181 / 77); added by D299.
+# W-JEPA (D291): settings as on every dataset; one channel (10 tokens each), representation 10 tokens x 384 flattened.
+#   uv run python scripts/pretrain.py configs/wjepa_ucr_worms.yaml --seeds 0
+defaults: [datasets/ucr_worms.yaml, methods/wjepa.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: wjepa_ucr_worms

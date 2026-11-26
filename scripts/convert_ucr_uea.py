@@ -2,8 +2,8 @@
 
 Usage (from the repo root): the archive folder root, the canonical root, then dataset names (default: the
 nine of D275 and UWaveGestureLibrary, D276):
-    uv run python scripts/convert_ucr_uea.py data/raw data/canonical
-    uv run python scripts/convert_ucr_uea.py data/raw data/canonical FordB BasicMotions
+    uv run python scripts/convert_ucr_uea.py C:/Users/au808956/Documents/Data/raw data/canonical
+    uv run python scripts/convert_ucr_uea.py C:/Users/au808956/Documents/Data/raw data/canonical FordB BasicMotions
 Datasets already converted are skipped.
 """
 
@@ -16,6 +16,14 @@ from harness.data import canonical, ucr_uea
 SUBSET = ["FordB", "ACSF1", "PigArtPressure", "PigCVP", "RefrigerationDevices", "Phoneme", "ShakeGestureWiimoteZ",
           "Epilepsy", "BasicMotions",
           "UWaveGestureLibrary"]  # D276: instead of TF-C's Gesture
+# Physical sensor recordings chosen by the user's rule (eda/ucr_uea/physical_select.py, physical_candidates.csv; D299).
+SUBSET += ["Computers", "ElectricDevices", "FreezerRegularTrain", "HouseTwenty", "LargeKitchenAppliances", "PowerCons",
+           "ScreenType", "SmallKitchenAppliances", "AtrialFibrillation", "CinCECGTorso", "ECG200", "ECGFiveDays",
+           "NonInvasiveFetalECGThorax1", "TwoLeadECG", "FingerMovements", "HandMovementDirection", "SelfRegulationSCP1", "SelfRegulationSCP2",
+           "EOGHorizontalSignal", "InsectEPGRegularTrain", "Cricket", "ERing", "GunPoint", "GunPointAgeSpan",
+           "Libras", "NATOPS", "RacketSports", "ArticularyWordRecognition", "Haptics", "InlineSkate",
+           "ToeSegmentation1", "ToeSegmentation2", "Worms", "Earthquakes", "Lightning2", "Lightning7",
+           "MoteStrain", "SonyAIBORobotSurface1", "SonyAIBORobotSurface2", "StarLightCurves", "Trace", "Wafer"]
 
 
 def convert(raw_root, root, names=None):

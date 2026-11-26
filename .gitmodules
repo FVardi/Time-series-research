@@ -32,3 +32,24 @@
 	path = external/frera
 	url = https://github.com/Tian0426/FreRA
 	ignore = untracked
+[submodule "external/fei"]
+	path = external/fei
+	url = https://github.com/USTBInnovationPark/Frequency-masked-Embedding-Inference
+[submodule "external/wjepa"]
+	path = external/wjepa
+	url = https://github.com/Yogesh914/wjepa
+[submodule "external/tsmtm"]
+	path = external/tsmtm
+	url = https://github.com/zpc2002zpc/TS-MTM
+[submodule "external/crt"]
+	path = external/crt
+	url = https://github.com/BobZwr/Cross-Reconstruction-Transformer
+[submodule "external/series2vec"]
+	path = external/series2vec
+	url = https://github.com/Navidfoumani/Series2Vec
+[submodule "external/fantxent"]
+	path = external/fantxent
+	url = https://github.com/kristinaste/FA-NT-Xent
+[submodule "external/sleepgpt"]
+	path = external/sleepgpt
+	url = https://github.com/LordXX505/SleepGPT

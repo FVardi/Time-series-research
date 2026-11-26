@@ -1,0 +1,5 @@
+# Phoneme (UCR), segmented speech audio, 39 phonemes, official split (D275).
+# Series2Vec (D293): code settings on every dataset; one channel; representation 640 (time + frequency encoder).
+#   uv run python scripts/pretrain.py configs/series2vec_ucr_phoneme.yaml --seeds 0
+defaults: [datasets/ucr_phoneme.yaml, methods/series2vec.yaml]  # shared settings (D260), merged in this order; keys below override them
+name: series2vec_ucr_phoneme

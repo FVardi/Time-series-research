@@ -1,0 +1,35 @@
+# TF-C, official 2023 code, SleepEEG -> Epilepsy (D284): can the published result be recreated with the authors' own
+# code and protocol? Same wrapper as the FD-A -> FD-B reproduction (harness/methods/tfc_official.py; D36, D37).
+# Data as distributed, as the official code (SleepEEG SD 18.9; Epilepsy min-max scaled to [0, 1]).
+#   uv run python studies/tfc_reproduction/tfc_official.py studies/transfer_check/configs/tfc_official_sleepeeg_epilepsy.yaml
+name: tfc_official_sleepeeg_epilepsy
+dataset: tfc_sets
+source_run: sleepeeg  # pretraining data (its 'train' split, 371,055 windows)
+target_run: epilepsy  # fine-tuning (train, 60), validation (val, 20; added, D37) and test (test, 11,420)
+channels: [x]
+data_root: data/canonical
+seeds: [0]  # one seed (user, D280); the paper reports 5 runs
+device: cuda  # the official frequency augmentation only runs on a GPU
+
+tfc_official:
+  subset: false  # D37; the official main.py hard-codes True (debugging subset)
+  config_file: SleepEEG_Configs  # main.py picks the config of the pretraining dataset
+  weight_decay: 0.0003  # hard-coded in the official main.py for both Adam optimizers
+  official_config:  # checked against external/tfc/code/config_files/SleepEEG_Configs.py; a difference stops the run
+    num_epoch: 40  # used for both pretraining and fine-tuning
+    batch_size: 128  # pretraining batch
+    target_batch_size: 60  # fine-tuning batch (= all 60 Epilepsy training windows)
+    lr: 0.0003
+    beta1: 0.9
+    beta2: 0.99
+    drop_last: true
+    TSlength_aligned: 178  # window length; also the Transformer's width
+    num_classes_target: 2
+    Context_Cont.temperature: 0.2
+    Context_Cont.use_cosine_similarity: true
+    augmentation.jitter_ratio: 2
+
+evaluation:  # D38; the script reports the official protocol (best test accuracy over the fine-tuning epochs, D37) and the
+             # clean one (best validation F1, D43); the check uses the official one, as the paper
+  published_accuracy: 0.9495  # TF-C paper (arXiv 2206.08496), Table 2, SleepEEG -> Epilepsy, 5 runs: 0.9495 ± 0.0249
+  published_macro_f1: 0.9149
