@@ -1,18 +1,19 @@
 # Spectral probe (D244)
 
-Status: active. Probes run on FordA, CWRU, HUST and Paderborn with all finished runs (2026-11-17; catch24 dropped, D268), premise tests (a) and (c) on the same four (results kept; no longer shown in the notebook, and premise test (b) removed, D271). η² (D270) on the same four (2026-11-18). Open: CWRU's other methods and XJTU-SY (waiting for runs).
+Status: active. Probes run on FordA, CWRU, HUST and Paderborn with all finished runs (2026-11-17; catch24 dropped, D268), premise tests (a) and (c) on the same four (results kept; no longer shown in the notebook, and premise test (b) removed, D271). η² (D270) on the same four (2026-11-18). Probe and η² rerun on the data-driven bands (D302, D303) on the same four (2026-11-27; Paderborn still on its 64 kHz runs, D300); premise tests not rerun. Open: CWRU's other methods and XJTU-SY (waiting for runs).
 
 Do the SSL representations hold the spectrum of their input, in a form a linear probe can read?
 Nothing is retrained: the stored representations (`seed_0/Z_*.npy`) of existing runs are probed for
 spectral targets computed from the windows each encoder received (rebuilt with the run's own config
 and checked against its `windows.csv`).
 
-Targets per window and channel: log band energy (16 equal-width bands from 0 to Nyquist), log share of
-the total energy per band, log total energy, spectral centroid. FordA and XJTU-SY use only the relative
-energies and the centroid (their total energy is constant by construction). One ridge probe per target,
-trained on all training windows (alpha from 10⁻⁶…10⁸, D246), scored by test R²; floor and FFT reference rows.
+Target per window and channel (D304): the relative energy of every data-driven band (D302), log share of
+the window's total energy (D303). Before D304 also log band energy, log total energy and the spectral
+centroid (16 equal-width bands, D244). One ridge probe per target, trained on all training windows (alpha from 10⁻⁶…10⁸, D246), scored by test R²; floor and FFT reference rows.
 
-One config per dataset in `configs/`, listing the runs (add runs there as they are made):
+One config per dataset in `configs/`, listing the runs: FordA, CWRU, HUST, Paderborn and XJTU-SY by hand; the
+other benchmark datasets made by `make_configs.py` (D304; rerun it as more runs finish). All configs without
+results: `powershell -ExecutionPolicy Bypass -File scripts\queue_spectral_probe.ps1`. Single configs:
 
     uv run --no-sync python studies/spectral_probe/probe_spectral.py studies/spectral_probe/configs/forda.yaml
     uv run --no-sync python studies/spectral_probe/probe_spectral.py studies/spectral_probe/configs/cwru.yaml

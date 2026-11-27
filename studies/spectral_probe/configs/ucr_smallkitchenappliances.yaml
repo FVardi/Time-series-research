@@ -1,0 +1,25 @@
+# Made by make_configs.py: spectral probe (D304) on ucr_smallkitchenappliances, the latest finished run of each method (seed 0) and MiniRocket
+# as reference row (D268). Regenerate as more runs finish.
+name: ucr_smallkitchenappliances
+targets: [relative]  # D304: relative band energy only
+bands: data_driven  # D302/D303: from the pooled spectrum of each run's training windows
+label_fractions: [1.0]  # all training windows (D246)
+seed: 0  # D239
+alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # D246
+cv_groups: false  # as the dataset's benchmark probe (the runs' evaluation.cv_groups)
+cv_folds: 5  # as the benchmark (D26)
+fft_reference: true  # |rfft| of the same windows, probed the same way (D244)
+per_bearing: false  # D265: run-to-failure data only
+runs:
+  - runs/20261126_201451_crt_ucr_smallkitchenappliances
+  - runs/20261126_201918_fantxent_ucr_smallkitchenappliances
+  - runs/20261126_193750_fei_ucr_smallkitchenappliances
+  - runs/20261126_201706_series2vec_ucr_smallkitchenappliances
+  - runs/20261126_202059_sleepgpt_ucr_smallkitchenappliances
+  - runs/20261126_193430_tfc_ucr_smallkitchenappliances
+  - runs/20261126_193546_tfjepa_ucr_smallkitchenappliances
+  - runs/20261126_193054_ts2vec_ucr_smallkitchenappliances
+  - runs/20261126_201116_tsmtm_ucr_smallkitchenappliances
+  - runs/20261126_193327_tstcc_ucr_smallkitchenappliances
+  - runs/20261126_193926_wjepa_ucr_smallkitchenappliances
+  - runs/20261126_153417_minirocket_ucr_smallkitchenappliances

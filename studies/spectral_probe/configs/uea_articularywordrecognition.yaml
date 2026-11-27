@@ -1,0 +1,25 @@
+# Made by make_configs.py: spectral probe (D304) on uea_articularywordrecognition, the latest finished run of each method (seed 0) and MiniRocket
+# as reference row (D268). Regenerate as more runs finish.
+name: uea_articularywordrecognition
+targets: [relative]  # D304: relative band energy only
+bands: data_driven  # D302/D303: from the pooled spectrum of each run's training windows
+label_fractions: [1.0]  # all training windows (D246)
+seed: 0  # D239
+alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # D246
+cv_groups: false  # as the dataset's benchmark probe (the runs' evaluation.cv_groups)
+cv_folds: 5  # as the benchmark (D26)
+fft_reference: true  # |rfft| of the same windows, probed the same way (D244)
+per_bearing: false  # D265: run-to-failure data only
+runs:
+  - runs/20261126_205311_crt_uea_articularywordrecognition
+  - runs/20261126_205857_fantxent_uea_articularywordrecognition
+  - runs/20261126_203248_fei_uea_articularywordrecognition
+  - runs/20261126_205501_series2vec_uea_articularywordrecognition
+  - runs/20261126_210112_sleepgpt_uea_articularywordrecognition
+  - runs/20261126_202956_tfc_uea_articularywordrecognition
+  - runs/20261126_203058_tfjepa_uea_articularywordrecognition
+  - runs/20261126_202643_ts2vec_uea_articularywordrecognition
+  - runs/20261126_204925_tsmtm_uea_articularywordrecognition
+  - runs/20261126_202828_tstcc_uea_articularywordrecognition
+  - runs/20261126_203438_wjepa_uea_articularywordrecognition
+  - runs/20261126_153637_minirocket_uea_articularywordrecognition

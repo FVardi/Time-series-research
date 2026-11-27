@@ -1,0 +1,25 @@
+# Made by make_configs.py: spectral probe (D304) on uea_ering, the latest finished run of each method (seed 0) and MiniRocket
+# as reference row (D268). Regenerate as more runs finish.
+name: uea_ering
+targets: [relative]  # D304: relative band energy only
+bands: data_driven  # D302/D303: from the pooled spectrum of each run's training windows
+label_fractions: [1.0]  # all training windows (D246)
+seed: 0  # D239
+alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # D246
+cv_groups: false  # as the dataset's benchmark probe (the runs' evaluation.cv_groups)
+cv_folds: 5  # as the benchmark (D26)
+fft_reference: true  # |rfft| of the same windows, probed the same way (D244)
+per_bearing: false  # D265: run-to-failure data only
+runs:
+  - runs/20261126_130102_crt_uea_ering
+  - runs/20261126_130156_fantxent_uea_ering
+  - runs/20261126_125930_fei_uea_ering
+  - runs/20261126_130130_series2vec_uea_ering
+  - runs/20261126_130225_sleepgpt_uea_ering
+  - runs/20261126_125845_tfc_uea_ering
+  - runs/20261126_125907_tfjepa_uea_ering
+  - runs/20261126_125739_ts2vec_uea_ering
+  - runs/20261126_130038_tsmtm_uea_ering
+  - runs/20261126_125821_tstcc_uea_ering
+  - runs/20261126_125954_wjepa_uea_ering
+  - runs/20261126_150655_minirocket_uea_ering

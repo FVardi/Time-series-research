@@ -60,6 +60,8 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D301 | 2026-11-26 | TS-TCC not run on UEA RacketSports (30 samples: too few encoder steps for its temporal contrast) | Accepted |
 | D302 | 2026-11-26 | Spectral probe: data-driven bands from the pooled training spectrum, no labels (99 % occupied bandwidth; peaks of the 120 Hz-smoothed spectrum, prominence 6 dB, width 120 Hz / 10 bins at 0.75 of the prominence; bands centred on the peaks, no overlap; fewer than 3 peaks: 3 equal-width bands); `data_bands.py`, `find_bands.py`; the probe still uses D244's bands | Accepted |
 | D303 | 2026-11-26 | Spectral probe on the D302 bands (`bands: data_driven`, from each run's training windows; Paderborn per combination); relative target = band energy / power of all bins (the bands leave gaps); probe and η² rerun on FordA, CWRU, HUST, Paderborn; premise tests not rerun | Accepted |
+| D304 | 2026-11-26 | Spectral probe target: relative band energy only (absolute, total, centroid dropped); probe extended to every benchmark dataset with finished SSL runs (configs from `make_configs.py`), Speech Commands left out (memory) | Accepted |
+| D305 | 2026-11-27 | UCR ElectricDevices left out of the spectral probe: some series have no power in a band (relative energy log 0) | Accepted |
 
 ## Entries
 
@@ -516,3 +518,27 @@ CSV of `find_bands.py` (Paderborn's combination 0 only).
 **Consequences:** `probe_spectral.py` (`define_bands`), `band_eta2.py`, `classify_spectral.py`, the five study
 configs; `results/<name>.csv` and `<name>_eta2.csv` replaced (the D244 results stay in git). Paderborn is probed
 on its 64 kHz runs until they are redone (D300).
+
+## D304 — Spectral probe: relative band energy only, all benchmark datasets (2026-11-26)
+**Status:** Accepted
+**Context:** On CWRU, absolute band energy ranked the runs like relative (Spearman 0.92) and equals relative +
+total in logs; total was at R² 0.96–1.00 for nearly every run; the centroid summarised the same shape. The
+user wants the probes to predict the relative energy of the bands, on all benchmark datasets.
+**Decision (user):** the only target is the relative band energy, log(E_b / E), of every data-driven band (D302,
+D303) per channel. Configs for every dataset in `results/data_bands.csv` with a finished SSL run, made by
+`studies/spectral_probe/make_configs.py` (latest finished run per method, MiniRocket as reference row; folds as
+the dataset's benchmark probe). Speech Commands left out (16,000-sample windows x ~85,000 clips: ~11 GB before
+any probe); TF-C ECG dropped (D298). UCR/UEA have no sample rate (`as_recorded`, D275): bands in cycles per sample.
+**Alternatives:** keep all four target kinds (absolute and total add nothing; centroid optional).
+**Consequences:** `targets: [relative]` in all configs; the FordA, CWRU and HUST results from 2026-11-26 still hold
+the other kinds (ignored); `scripts/queue_spectral_probe.ps1` runs every config without results.
+
+## D305 — Spectral probe: ElectricDevices left out (2026-11-27)
+**Status:** Accepted
+**Context:** On UCR ElectricDevices, some series have exactly zero power in a data-driven band (band 0: 3 of 8,926
+training and 83 of 7,711 test series; band 1: 59 test series), so their relative energy is log 0. The probe
+stops instead of adding a constant.
+**Decision (user):** leave ElectricDevices out of the spectral probe.
+**Alternatives:** drop the windows with an undefined target from that band's probe (about 1 % of the test windows;
+the bands' R² would then cover different windows).
+**Consequences:** `make_configs.py` skips it (`LEFT_OUT`); its config removed.

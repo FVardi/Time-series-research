@@ -280,6 +280,7 @@ def main(config_path):
             key = window_set_key(folder)
             X, groups, cfg = encoder_inputs(folder)
             rate = cfg.get("windows", {}).get("sample_rate_hz")  # FordA: none given
+            rate = None if rate == "as_recorded" else rate  # UCR/UEA (D275): no rate given, as find_bands.py
             bands = define_bands(study, X["train"], rate)  # D244 or D302 (from the training windows only)
             (Y_train, info), (Y_test, _) = (spectral_targets(X[p], bands, study["targets"],
                                                              cfg["channels"], rate) for p in ("train", "test"))

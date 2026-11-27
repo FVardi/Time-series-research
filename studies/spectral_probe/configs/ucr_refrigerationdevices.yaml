@@ -1,0 +1,25 @@
+# Made by make_configs.py: spectral probe (D304) on ucr_refrigerationdevices, the latest finished run of each method (seed 0) and MiniRocket
+# as reference row (D268). Regenerate as more runs finish.
+name: ucr_refrigerationdevices
+targets: [relative]  # D304: relative band energy only
+bands: data_driven  # D302/D303: from the pooled spectrum of each run's training windows
+label_fractions: [1.0]  # all training windows (D246)
+seed: 0  # D239
+alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # D246
+cv_groups: false  # as the dataset's benchmark probe (the runs' evaluation.cv_groups)
+cv_folds: 5  # as the benchmark (D26)
+fft_reference: true  # |rfft| of the same windows, probed the same way (D244)
+per_bearing: false  # D265: run-to-failure data only
+runs:
+  - runs/20261125_133330_crt_ucr_refrigerationdevices
+  - runs/20261125_122403_fantxent_ucr_refrigerationdevices
+  - runs/20261124_162953_fei_ucr_refrigerationdevices
+  - runs/20261125_133515_series2vec_ucr_refrigerationdevices
+  - runs/20261125_133711_sleepgpt_ucr_refrigerationdevices
+  - runs/20261120_113552_tfc_ucr_refrigerationdevices
+  - runs/20261120_113614_tfjepa_ucr_refrigerationdevices
+  - runs/20261120_113443_ts2vec_ucr_refrigerationdevices
+  - runs/20261124_164857_tsmtm_ucr_refrigerationdevices
+  - runs/20261120_113529_tstcc_ucr_refrigerationdevices
+  - runs/20261124_163054_wjepa_ucr_refrigerationdevices
+  - runs/20261120_231456_minirocket_ucr_refrigerationdevices

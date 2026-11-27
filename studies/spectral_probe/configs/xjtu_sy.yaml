@@ -1,7 +1,7 @@
 # Spectral probe (D244) on XJTU-SY: the TF-C variants of both tasks, RUL (tfc_xjtu_sy*) and health stage (tfc_xjtu_sy_stage*).
 # The two tasks have different splits, so their windows (and targets) differ; runs of one task are listed together.
 name: xjtu_sy
-targets: [relative, centroid]  # windows standardised per window (D232): total energy is constant (D244)
+targets: [relative]  # D304: relative band energy only (was D244's four kinds)
 bands: data_driven  # D302: from the pooled spectrum of each run's training windows (data_bands.py); was n_bands: 16 (D244)
 label_fractions: [1.0]  # all training windows: the targets need no labelling (D246, supersedes D244's 1/10/100 %)
 seed: 0  # seed_0 of every run; label subsets and folds drawn with it (D239, D244)

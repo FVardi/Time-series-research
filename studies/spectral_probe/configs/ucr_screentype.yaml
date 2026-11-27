@@ -1,0 +1,25 @@
+# Made by make_configs.py: spectral probe (D304) on ucr_screentype, the latest finished run of each method (seed 0) and MiniRocket
+# as reference row (D268). Regenerate as more runs finish.
+name: ucr_screentype
+targets: [relative]  # D304: relative band energy only
+bands: data_driven  # D302/D303: from the pooled spectrum of each run's training windows
+label_fractions: [1.0]  # all training windows (D246)
+seed: 0  # D239
+alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # D246
+cv_groups: false  # as the dataset's benchmark probe (the runs' evaluation.cv_groups)
+cv_folds: 5  # as the benchmark (D26)
+fft_reference: true  # |rfft| of the same windows, probed the same way (D244)
+per_bearing: false  # D265: run-to-failure data only
+runs:
+  - runs/20261126_191609_crt_ucr_screentype
+  - runs/20261126_192259_fantxent_ucr_screentype
+  - runs/20261126_183054_fei_ucr_screentype
+  - runs/20261126_192023_series2vec_ucr_screentype
+  - runs/20261126_192504_sleepgpt_ucr_screentype
+  - runs/20261126_182735_tfc_ucr_screentype
+  - runs/20261126_182912_tfjepa_ucr_screentype
+  - runs/20261126_182145_ts2vec_ucr_screentype
+  - runs/20261126_191210_tsmtm_ucr_screentype
+  - runs/20261126_182505_tstcc_ucr_screentype
+  - runs/20261126_183309_wjepa_ucr_screentype
+  - runs/20261126_153236_minirocket_ucr_screentype
