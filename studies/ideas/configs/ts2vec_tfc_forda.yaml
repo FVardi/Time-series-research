@@ -1,0 +1,31 @@
+# M11 (a) on FordA: TS2Vec + time-frequency consistency at the top level, next to TS2Vec and |FFT|.
+#   uv run python studies/ideas/quick.py studies/ideas/configs/ts2vec_tfc_forda.yaml
+defaults: [../../../configs/datasets/forda.yaml, ../../../configs/methods/ts2vec.yaml, common.yaml]
+name: ts2vec_tfc_forda
+method: ts2vec_tfc
+seeds: [0, 1, 2, 3, 4]  # more than the standard seed 0 (D239), for all methods here; the holdout split stays fixed
+compare: [ts2vec, fft]  # TS2Vec with the same batches and number of iterations as the idea (D263)
+ts2vec_tfc:
+  # TS2Vec part: the values of configs/methods/ts2vec.yaml (official defaults, D28)
+  repr_dims: 320
+  hidden_dims: 64
+  depth: 10
+  lr: 0.001
+  batch_size: 8  # also the batch of NT-Xent (14 negatives; TF-C itself uses 64)
+  max_train_length: 3000
+  temporal_unit: 0
+  n_iters: 600
+  # added part: the values of configs/methods/tfc.yaml
+  lambda: 0.5  # TF-C paper (there between L_T + L_F and C); 1.0 = plain TS2Vec
+  temperature: 0.2  # TF-C paper
+  freq_encoder:  # TF-C's frequency branch
+    channels: [32, 64, 128]  # paper
+    kernel_size: 8  # paper
+    strides: [8, 1, 1]  # paper
+    padding: 4  # 2022 code
+    pool_padding: 1  # 2022 code
+    conv_bias: false  # 2022 code
+    dropout_block1: 0.35  # 2022 code
+    projector: [256, 128]  # paper; the time projector has the same sizes
+  # own choices, not from a paper (written in the code): spectrum of each crop zero-padded to the window length;
+  # consistency on the whole crop; probe on TS2Vec's output only

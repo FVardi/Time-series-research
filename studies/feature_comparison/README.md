@@ -6,9 +6,11 @@ Looks at features calculated from windows: how they evolve with the labels and o
 relate to each other, and how they behave over time. For looking only: no probe and no benchmark result.
 Training windows only, as recorded (not standardised).
 
-    uv run python studies/feature_comparison/compute.py studies/feature_comparison/configs/forda.yaml
+Open `feature_table.ipynb`: load a dataset, choose features, see them as a table (one row per series: label and
+features of one channel) and in plots. `pooling_pyramid.ipynb`: the spatial pooling pyramid, on
+Herning by default, also over speed and temperature. Clear outputs before committing (D100). To save every feature of a config to `runs/features/` instead:
 
-then open `feature_plots.ipynb` and set `RUN` to the folder it printed (clear outputs before committing, D100).
+    uv run python studies/feature_comparison/compute.py studies/feature_comparison/configs/forda.yaml
 
 **New feature set:** add `features/<name>.py` with `compute(x, fs)` (one window, 1-D) returning
 `{feature name: value}`, and list it under `feature_sets` in the config.

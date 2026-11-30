@@ -3,7 +3,7 @@
 name: ucr_freezerregulartrain
 targets: [relative]  # D304: relative band energy only
 bands: data_driven  # D302/D303: from the pooled spectrum of each run's training windows
-label_fractions: [1.0]  # all training windows (D246)
+label_fractions: [0.1, 1.0]  # as the dataset's benchmark probe (D307); unstratified subsets (D170)
 seed: 0  # D239
 alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # D246
 cv_groups: false  # as the dataset's benchmark probe (the runs' evaluation.cv_groups)

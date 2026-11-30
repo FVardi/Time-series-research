@@ -1,4 +1,4 @@
-"""Compute feature sets for a dataset's training windows, as a table for feature_plots.ipynb.
+"""Compute feature sets for a dataset's training windows, as a saved table.
 
 Usage (from the repository root):
     uv run python studies/feature_comparison/compute.py studies/feature_comparison/configs/<config>.yaml

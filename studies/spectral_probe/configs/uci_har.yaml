@@ -3,7 +3,7 @@
 name: uci_har
 targets: [relative]  # D304: relative band energy only
 bands: data_driven  # D302/D303: from the pooled spectrum of each run's training windows
-label_fractions: [1.0]  # all training windows (D246)
+label_fractions: [0.01, 0.1, 1.0]  # as the dataset's benchmark probe (D307); unstratified subsets (D170)
 seed: 0  # D239
 alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # D246
 cv_groups: true  # as the dataset's benchmark probe (the runs' evaluation.cv_groups)
@@ -11,9 +11,14 @@ cv_folds: 5  # as the benchmark (D26)
 fft_reference: true  # |rfft| of the same windows, probed the same way (D244)
 per_bearing: false  # D265: run-to-failure data only
 runs:
+  - runs/20261127_132425_crt_uci_har
+  - runs/20261127_133943_fantxent_uci_har
   - runs/20261126_113033_fei_uci_har
+  - runs/20261127_132945_series2vec_uci_har
   - runs/20261120_114707_tfc_uci_har
   - runs/20261120_114938_tfjepa_uci_har
   - runs/20261120_114241_ts2vec_uci_har
+  - runs/20261127_130542_tsmtm_uci_har
   - runs/20261120_114416_tstcc_uci_har
+  - runs/20261127_115239_wjepa_uci_har
   - runs/20261120_232310_minirocket_uci_har

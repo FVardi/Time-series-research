@@ -1,0 +1,25 @@
+# Made by make_configs.py: spectral probe (D304) on uea_selfregulationscp1, the latest finished run of each method (seed 0) and MiniRocket
+# as reference row (D268). Regenerate as more runs finish.
+name: uea_selfregulationscp1
+targets: [relative]  # D304: relative band energy only
+bands: data_driven  # D302/D303: from the pooled spectrum of each run's training windows
+label_fractions: [0.1, 1.0]  # as the dataset's benchmark probe (D307); unstratified subsets (D170)
+seed: 0  # D239
+alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # D246
+cv_groups: false  # as the dataset's benchmark probe (the runs' evaluation.cv_groups)
+cv_folds: 5  # as the benchmark (D26)
+fft_reference: true  # |rfft| of the same windows, probed the same way (D244)
+per_bearing: false  # D265: run-to-failure data only
+runs:
+  - runs/20261127_112808_crt_uea_selfregulationscp1
+  - runs/20261127_112958_fantxent_uea_selfregulationscp1
+  - runs/20261127_112315_fei_uea_selfregulationscp1
+  - runs/20261127_112903_series2vec_uea_selfregulationscp1
+  - runs/20261127_113032_sleepgpt_uea_selfregulationscp1
+  - runs/20261127_112221_tfc_uea_selfregulationscp1
+  - runs/20261127_112245_tfjepa_uea_selfregulationscp1
+  - runs/20261127_112107_ts2vec_uea_selfregulationscp1
+  - runs/20261127_112617_tsmtm_uea_selfregulationscp1
+  - runs/20261127_112156_tstcc_uea_selfregulationscp1
+  - runs/20261127_112345_wjepa_uea_selfregulationscp1
+  - runs/20261126_162817_minirocket_uea_selfregulationscp1

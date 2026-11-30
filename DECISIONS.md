@@ -63,6 +63,8 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D304 | 2026-11-26 | Spectral probe target: relative band energy only (absolute, total, centroid dropped); probe extended to every benchmark dataset with finished SSL runs (configs from `make_configs.py`), Speech Commands left out (memory) | Accepted |
 | D305 | 2026-11-27 | UCR ElectricDevices left out of the spectral probe: some series have no power in a band (relative energy log 0) | Accepted |
 | D306 | 2026-11-30 | Quick tests of ideas in `studies/ideas/`, scored on a held-out 20 % of the training data; the test set is not used until an idea becomes a method | Accepted |
+| D307 | 2026-11-30 | Spectral probe at each dataset's benchmark label budgets (1/10/100 %, 10/100 % or 100 %), unstratified subsets (D170); supersedes D246's all-training-windows-only | Accepted |
+| D308 | 2026-11-30 | Speech Commands v2 dropped from the benchmark (about 3 GPU days left for FEI, W-JEPA, Series2Vec and SleepGPT); existing runs kept, not compared | Accepted |
 
 ## Entries
 
@@ -556,3 +558,27 @@ windows at random, otherwise whole captures. An idea meets the test set only onc
 data (the encoder has then been pretrained on the scored inputs).
 **Consequences:** `studies/ideas/`; runs in `runs/ideas/`; scores not comparable with the standard runs. The folder
 is an exception to one question per study (D11).
+
+## D307 — Spectral probe at the benchmark's label budgets (2026-11-30)
+**Status:** Accepted
+**Context:** D246 fitted the spectral probes on all training windows only (the targets need no labels). The user
+wants them also at the label budgets of the classification probe.
+**Decision (user):** each dataset's spectral probe uses the label fractions of its benchmark probe (the runs'
+`evaluation.label_fractions`: 1/10/100 % on FordA, HUST, Paderborn, UCI HAR, FordB, SleepEEG; 10/100 % on CWRU and
+others; 100 % where the benchmark has no smaller budget, D133, D275). Labelled windows are an unstratified random
+subset (D170, regression), drawn with seed 0; alpha chosen by cross-validation within the subset as before.
+**Alternatives:** 1/10/100 % everywhere (the small datasets would leave too few windows); stratified subsets as the
+classification probe (the targets are not classes).
+**Consequences:** supersedes D246 (all training windows only; D246 is in the frozen archive). `label_fractions` in
+all configs (hand-written and `make_configs.py`); every config reruns (`scripts/queue_spectral_probe.ps1` now reruns
+configs whose results are older than the config).
+
+## D308 — Speech Commands dropped from the benchmark (2026-11-30)
+**Status:** Accepted
+**Context:** About a week of GPU queue was left; Speech Commands (84,843 clips of 16,000 samples) was the largest part
+(about 3 days for FEI, W-JEPA, Series2Vec and SleepGPT), with TS-TCC, TS-MTM, CRT, FA-NT-Xent and TF-JEPA already not
+run there (D282, D292, D293, D276), and it is the dataset furthest from bearings.
+**Decision (user):** drop it from the benchmark: no more runs; the existing runs (TS2Vec, TF-C, |FFT|, MiniRocket) stay
+in `runs/` but are not part of benchmark comparisons, so every method is compared on the same datasets (D263).
+**Alternatives:** run it last; drop only the slowest methods there.
+**Consequences:** `scripts/queue_subset.ps1`, P23, Speech Commands card.

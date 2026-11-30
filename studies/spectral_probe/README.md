@@ -9,7 +9,8 @@ and checked against its `windows.csv`).
 
 Target per window and channel (D304): the relative energy of every data-driven band (D302), log share of
 the window's total energy (D303). Before D304 also log band energy, log total energy and the spectral
-centroid (16 equal-width bands, D244). One ridge probe per target, trained on all training windows (alpha from 10⁻⁶…10⁸, D246), scored by test R²; floor and FFT reference rows.
+centroid (16 equal-width bands, D244). One ridge probe per target, trained at the dataset's benchmark label budgets (D307; unstratified subsets, D170;
+before D307 all training windows only, D246), alpha from 10⁻⁶…10⁸ (D246), scored by test R²; floor and FFT reference rows.
 
 One config per dataset in `configs/`, listing the runs: FordA, CWRU, HUST, Paderborn and XJTU-SY by hand; the
 other benchmark datasets made by `make_configs.py` (D304; rerun it as more runs finish). All configs without

@@ -47,9 +47,14 @@ def main():
         if not ssl:
             continue  # no SSL run finished yet
         # cross-validation as the dataset's benchmark probe (the runs' own evaluation settings agree)
-        groups = {yaml.safe_load(open(f"{r}/config.yaml")).get("evaluation", {}).get("cv_groups", False) for r in runs.values()}
+        evals = [yaml.safe_load(open(f"{r}/config.yaml")).get("evaluation", {}) for r in runs.values()]
+        groups = {e.get("cv_groups", False) for e in evals}
         if len(groups) != 1:
             raise ValueError(f"{d}: the runs disagree on cv_groups")
+        # label budgets as the dataset's benchmark probe (D307; e.g. no 1 % where it leaves too few labels, D275)
+        fractions = {tuple(e.get("label_fractions", [1.0])) for e in evals}
+        if len(fractions) != 1:
+            raise ValueError(f"{d}: the runs disagree on label_fractions")
         path = os.path.join(HERE, "configs", f"{d}.yaml")
         if os.path.exists(path) and not open(path).readline().startswith(MARK):
             raise ValueError(f"{path} was not made by this script; not overwritten")
@@ -59,7 +64,7 @@ def main():
             f"name: {d}",
             "targets: [relative]  # D304: relative band energy only",
             "bands: data_driven  # D302/D303: from the pooled spectrum of each run's training windows",
-            "label_fractions: [1.0]  # all training windows (D246)",
+            f"label_fractions: {list(fractions.pop())}  # as the dataset's benchmark probe (D307); unstratified subsets (D170)",
             "seed: 0  # D239",
             f"alphas: {ALPHAS}  # D246",
             f"cv_groups: {str(groups.pop()).lower()}  # as the dataset's benchmark probe (the runs' evaluation.cv_groups)",
@@ -68,8 +73,11 @@ def main():
             "per_bearing: false  # D265: run-to-failure data only",
             "runs:",
         ] + [f"  - {runs[m]}" for m in ssl] + ([f"  - {runs['minirocket']}"] if "minirocket" in runs else [])
+        text = "\n".join(lines) + "\n"
+        if os.path.exists(path) and open(path, encoding="utf-8").read() == text:
+            continue  # unchanged: not rewritten, so the queue does not rerun it
         with open(path, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
+            f.write(text)
         print(f"{d}: {len(ssl)} SSL runs" + (" + MiniRocket" if "minirocket" in runs else ""))
     for d, why in LEFT_OUT.items():
         print(f"left out {d}: {why}")

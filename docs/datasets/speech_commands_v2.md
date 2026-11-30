@@ -7,7 +7,7 @@ dataset `speech_commands_v2`, one run per folder (35 words and `_background_nois
 its own length, int16 codes with scale 1/32768 (as DCASE, D251); word, speaker, utterance and official split as
 columns. Status `final`. Reader `harness/data/speech_commands_v2.py`, script `scripts/convert_speech_commands_v2.py`
 (D274). **Config part:** `configs/datasets/speech_commands_v2.yaml`.
-**Role:** benchmark dataset outside condition monitoring at a high sampling rate; plain classification (D274).
+**Role:** dropped from the benchmark (user, D308): too costly for the slower methods; earlier role: benchmark dataset outside condition monitoring at a high sampling rate; plain classification (D274). Existing runs kept.
 
 ## Current split and task (official split, D274)
 - 35 classes (the words). Official split from the README: `validation_list.txt` (9,981 clips) and

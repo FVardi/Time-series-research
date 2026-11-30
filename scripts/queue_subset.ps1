@@ -30,8 +30,7 @@ $datasets = @(  # small datasets first (user, 2026-11-26): the finished ones, th
               "ucr_screentype", "ucr_smallkitchenappliances", "uea_articularywordrecognition", "uea_fingermovements", "ucr_eoghorizontalsignal",
               "uea_handmovementdirection", "uea_cricket", "ucr_electricdevices", "ucr_starlightcurves", "ucr_noninvasivefetalecgthorax1",
               "uea_selfregulationscp1", "uea_selfregulationscp2",
-              "uci_har", "hust", "cinc2017", "paderborn", "tfc_sleepeeg",
-              "speech_commands_v2")
+              "uci_har", "hust", "cinc2017", "paderborn", "tfc_sleepeeg")  # speech_commands_v2 dropped (D308)
 $ssl = @("ts2vec", "tstcc", "tfc", "tfjepa", "fei", "wjepa", "tsmtm", "crt", "series2vec", "fantxent", "sleepgpt")
 $skip = @("tfjepa_speech_commands_v2", "tfjepa_paderborn",  # none / run last
            "minirocket_tfc_sleepeeg",
@@ -51,7 +50,9 @@ foreach ($name in $queues[$Queue]) {
     $combinations = $name -like "*_paderborn"
     # finished = for Paderborn the combinations table exists; otherwise seed 0 stored and the run evaluated
     if ($combinations) {
-        $done = Get-ChildItem runs -File -Filter "*_$($name)_combinations.csv" -ErrorAction SilentlyContinue
+        # D300: Paderborn at 32 kHz from 2026-11-26; earlier (64 kHz) tables do not count as finished
+        $done = Get-ChildItem runs -File -Filter "*_$($name)_combinations.csv" -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -ge "20261126" }
     } else {
         $done = Get-ChildItem runs -Directory -Filter "*_$name" -ErrorAction SilentlyContinue |
                 Where-Object { (Test-Path (Join-Path $_.FullName "seed_0\Z_test.npy")) -and

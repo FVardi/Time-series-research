@@ -92,7 +92,7 @@ decisions are not listed. Dataset- and method-specific rules and departures are 
 - **P23 Standard runs.** One per method and dataset: `configs/<method>_<dataset>.yaml`, the
   dataset's one split, seed 0; only these enter benchmark tables (D239). Trained now (D276): TS2Vec,
   TS-TCC, TF-C (positives), TF-JEPA, FEI (D288, D289), W-JEPA (D291), TS-MTM (D292), CRT, Series2Vec, FA-NT-Xent (D293), SleepGPT (D294), and the baselines, on FordA, CWRU, HUST, Paderborn,
-  UCI HAR, Speech Commands, the UCR/UEA subset, the TF-C sets SleepEEG and Epilepsy, CinC 2017 ECG (D298); Herning and
+  UCI HAR, the UCR/UEA subset, the TF-C sets SleepEEG and Epilepsy, CinC 2017 ECG (D298); Speech Commands dropped (D308); Herning and
   XJTU-SY out for now; existing runs of the other methods are kept. `--seeds` overrides the
   config's seeds while exploring (D201); more seeds for conclusions later. Baselines use the same
   seeds so differences are paired (D78).
