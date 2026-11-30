@@ -1,0 +1,11 @@
+# Example idea on FordA; copy for a new idea.
+#   uv run python studies/ideas/quick.py studies/ideas/configs/example_forda.yaml
+defaults: [../../../configs/datasets/forda.yaml, common.yaml]  # common last: its seeds and probes apply
+name: example_forda
+method: example
+example:  # own choices for a quick test, not from a paper
+  epochs: 5
+  batch_size: 64
+  lr: 1.0e-3
+  hidden: 32
+  kernel: 9

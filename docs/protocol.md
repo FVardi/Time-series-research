@@ -104,7 +104,8 @@ decisions are not listed. Dataset- and method-specific rules and departures are 
   `configs/compare/<dataset>.yaml` (D203); statistics across datasets wait for about ten datasets.
 - **P26 Studies** live in `studies/<name>/` with a README, import only the harness (D11, D91);
   figures only in notebooks, committed with outputs cleared (D100). Dataset examination in
-  `eda/<dataset>/` (D68). The results report is updated only when asked.
+  `eda/<dataset>/` (D68). The results report is updated only when asked. Quick tests of ideas: `studies/ideas/`,
+  scored on held-out training data, never the test set (D306).
 - **P27 Environment.** uv, Python 3.14 (D14, D132); plain PyTorch, scikit-learn for probes (D15);
   text files with LF (D238).
 - **P28 Simple first; methods alike.** Experiments start in their simplest form and are extended one

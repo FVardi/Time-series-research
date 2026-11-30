@@ -1,0 +1,8 @@
+# Shared by every idea config: how ideas are scored (D306).
+device: cuda
+seeds: [0]  # as the standard runs (D239)
+holdout: {folds: 5, seed: 0}  # one of 5 folds (20 %) of the training data is held out (D306); fixed for all seeds
+compare: [fft]  # run on the same split, next to the idea (|FFT|: P22)
+fft: {}  # nothing to set
+evaluation:
+  probes: [logreg, floor]  # P15, P22; label_fractions come from the dataset part (P18)

@@ -1,0 +1,7 @@
+# FordA: whole series, official training split (D26, D27).
+#   uv run python studies/feature_comparison/compute.py studies/feature_comparison/configs/forda.yaml
+defaults: [../../../configs/datasets/forda.yaml]
+name: forda
+sample_rate_hz: 1  # our choice: frequencies in cycles per sample, so no sample rate is assumed
+feature_sets: [raw_stats, envelope_stats]
+variables: [label]  # the metadata to plot against; FordA has only the class

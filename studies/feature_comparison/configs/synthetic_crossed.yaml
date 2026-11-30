@@ -1,0 +1,17 @@
+# Synthetic data with known factors, every speed x temperature x state x bearing (D196).
+# Make the data once: uv run python scripts/make_synthetic.py configs/synthetic/crossed.yaml data/canonical
+#   uv run python studies/feature_comparison/compute.py studies/feature_comparison/configs/synthetic_crossed.yaml
+name: synthetic_crossed
+dataset: synthetic_crossed
+data_root: data/canonical
+channels: [AE, US]
+labels: synthetic_shared  # class = state (harness/labels.py, D198)
+windows:  # as studies/split_pilot/configs (D196)
+  length: 1024
+  sample_rate_hz: 10000  # the generated rate
+split:  # no test set: the data are generated to look at, nothing is evaluated on them here
+  train: {}  # every capture
+  test: {bearing: []}
+  pretrain_only: {bearing: []}
+feature_sets: [raw_stats, envelope_stats]
+variables: [state, speed_rpm, temperature_c, bearing, kappa_like]

@@ -62,6 +62,7 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D303 | 2026-11-26 | Spectral probe on the D302 bands (`bands: data_driven`, from each run's training windows; Paderborn per combination); relative target = band energy / power of all bins (the bands leave gaps); probe and η² rerun on FordA, CWRU, HUST, Paderborn; premise tests not rerun | Accepted |
 | D304 | 2026-11-26 | Spectral probe target: relative band energy only (absolute, total, centroid dropped); probe extended to every benchmark dataset with finished SSL runs (configs from `make_configs.py`), Speech Commands left out (memory) | Accepted |
 | D305 | 2026-11-27 | UCR ElectricDevices left out of the spectral probe: some series have no power in a band (relative energy log 0) | Accepted |
+| D306 | 2026-11-30 | Quick tests of ideas in `studies/ideas/`, scored on a held-out 20 % of the training data; the test set is not used until an idea becomes a method | Accepted |
 
 ## Entries
 
@@ -542,3 +543,16 @@ stops instead of adding a constant.
 **Alternatives:** drop the windows with an undefined target from that band's probe (about 1 % of the test windows;
 the bands' R² would then cover different windows).
 **Consequences:** `make_configs.py` skips it (`LEFT_OUT`); its config removed.
+
+## D306 — Quick tests of ideas on held-out training data (2026-11-30)
+**Status:** Accepted
+**Context:** New models need small, quick tests. The harness has no validation split, and choosing ideas by
+test score would break P19.
+**Decision (user):** ideas live in `studies/ideas/` and are scored on one fold of a stratified 5-fold split of the
+training data (20 %, fixed seed 0). Pretraining, standardisation and probes use the rest. Whole groups (e.g.
+bearings) are held out where the dataset's probe folds are grouped, single windows where its protocol splits
+windows at random, otherwise whole captures. An idea meets the test set only once it is a method in `harness/`.
+**Alternatives:** score on the test set (optimistic for the chosen idea); cross-validate the probe on the training
+data (the encoder has then been pretrained on the scored inputs).
+**Consequences:** `studies/ideas/`; runs in `runs/ideas/`; scores not comparable with the standard runs. The folder
+is an exception to one question per study (D11).
