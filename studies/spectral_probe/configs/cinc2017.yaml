@@ -1,0 +1,22 @@
+# Made by make_configs.py: spectral probe (D304) on cinc2017, the latest finished run of each method (seed 0) and MiniRocket
+# as reference row (D268). Regenerate as more runs finish.
+name: cinc2017
+targets: [relative]  # D304: relative band energy only
+bands: data_driven  # D302/D303: from the pooled spectrum of each run's training windows
+label_fractions: [0.01, 0.1, 1.0]  # as the dataset's benchmark probe (D307); unstratified subsets (D170)
+seed: 0  # D239
+alphas: [1.0e-6, 1.0e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 1.0e+5, 1.0e+6, 1.0e+7, 1.0e+8]  # D246
+cv_groups: true  # as the dataset's benchmark probe (the runs' evaluation.cv_groups)
+cv_folds: 5  # as the benchmark (D26)
+fft_reference: true  # |rfft| of the same windows, probed the same way (D244)
+per_bearing: false  # D265: run-to-failure data only
+runs:
+  - runs/20261201_061716_crt_cinc2017
+  - runs/20261130_221923_fei_cinc2017
+  - runs/20261130_214549_tfc_cinc2017
+  - runs/20261130_220349_tfjepa_cinc2017
+  - runs/20261130_212421_ts2vec_cinc2017
+  - runs/20261201_042901_tsmtm_cinc2017
+  - runs/20261130_212718_tstcc_cinc2017
+  - runs/20261130_234801_wjepa_cinc2017
+  - runs/20261130_092807_minirocket_cinc2017

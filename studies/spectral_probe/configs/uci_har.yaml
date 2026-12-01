@@ -15,6 +15,7 @@ runs:
   - runs/20261127_133943_fantxent_uci_har
   - runs/20261126_113033_fei_uci_har
   - runs/20261127_132945_series2vec_uci_har
+  - runs/20261130_095814_sleepgpt_uci_har
   - runs/20261120_114707_tfc_uci_har
   - runs/20261120_114938_tfjepa_uci_har
   - runs/20261120_114241_ts2vec_uci_har

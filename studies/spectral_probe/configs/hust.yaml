@@ -25,5 +25,12 @@ runs:
   - runs/20261110_165941_simmtm_hust
   - runs/20261110_173118_frera_hust
   - runs/20261120_125139_tfjepa_hust
+  - runs/20261130_145739_fei_hust
+  - runs/20261130_154501_wjepa_hust
+  - runs/20261130_175123_tsmtm_hust
+  - runs/20261130_184056_crt_hust
+  - runs/20261130_200007_series2vec_hust
+  - runs/20261130_202300_fantxent_hust
+  - runs/20261130_202544_sleepgpt_hust
   # MiniRocket as reference row (catch24 dropped, D268)
   - runs/20261113_052457_minirocket_hust
