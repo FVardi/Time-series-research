@@ -26,7 +26,7 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest"]
 # Notebooks and plots (eda/ and the study notebooks, D68); installed by every plain `uv sync` (default-groups below)
-eda = ["jupyter", "matplotlib", "scipy"]
+eda = ["jupyter", "matplotlib", "ripser", "scipy"]
 
 # Makes 'harness' an installable library (D11); uv installs it in editable mode.
 [build-system]
