@@ -26,6 +26,12 @@ def create(path, n_captures, row_shape, settings, names, dtype="float64"):
     return f
 
 
+def channels(path):
+    """The signal channels a stored file was made from (its settings' 'channels')."""
+    with h5py.File(path, "r") as f:
+        return json.loads(f.attrs["settings"])["channels"]
+
+
 def load(path, run_ids, capture_ids, settings):
     """Stored features (n, windows, feature channels) of the given captures, in the given order.
 

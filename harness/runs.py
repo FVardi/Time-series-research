@@ -5,7 +5,6 @@ import os
 import random
 import shutil
 import subprocess
-import sys
 from datetime import datetime
 
 import numpy as np
@@ -75,9 +74,7 @@ def new_run_dir(config_path, config):
     config.yaml in the run folder is the config file with its shared parts merged in (D260), so
     it holds every setting of the run in one place; the files it was merged from are copied,
     comments included, into config_sources/.
-    Warns when the working tree has uncommitted changes (D99): runs meant for the report
-    are made from a committed tree, because the commit alone then reproduces the code.
-    The run still starts; git.json records the state either way.
+    git.json records the commit and whether the working tree had uncommitted changes (D326: no warning).
     """
     folder = os.path.join("runs", f"{datetime.now():%Y%m%d_%H%M%S}_{config['name']}")
     os.makedirs(folder)
@@ -92,15 +89,7 @@ def new_run_dir(config_path, config):
         shutil.copy(source, os.path.join(folder, "config_sources", rel))
     git = git_commit()
     save_json(os.path.join(folder, "git.json"), git)
-    if git["uncommitted_changes"]:
-        print(UNCOMMITTED_WARNING, file=sys.stderr, flush=True)
     return folder
-
-
-UNCOMMITTED_WARNING = (
-    "\n*** WARNING: the working tree has uncommitted changes. ***\n"
-    "The run is recorded with commit + 'uncommitted_changes: true' (git.json), so the commit alone\n"
-    "does not reproduce the code. Runs meant for the report should start from a committed tree (D99).\n")
 
 
 def save_json(path, obj):

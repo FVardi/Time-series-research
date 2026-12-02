@@ -16,16 +16,19 @@ import h5py
 import numpy as np
 import pandas as pd
 
-DATASET = "herning"
+DATASET = "herning"  # the September 2026 validation run; the November lubricant campaign is "herning_lubricant" (D311)
 STREAM = "scope"  # AE and UL come from the same oscilloscope, so they share one clock (D1)
 CHANNELS = {"AE": "acoustic_emission", "UL": "ultrasound"}  # source name -> sensor type (D22, D25)
 TIMING_ACCURACY = "host clock; exact trigger time unknown"  # D22 item 4
+# Notes about single source files, added to their runs' extras (D22 item 7).
+NOTES = {"scope_20260901_112732.h5": "test_parameters contradicts the actual schedule "
+                                     "(60 min / 500 rpm / 60 C vs 13 h, 0-3000 rpm, 25-100 C)."}
 
 
-def run_id_from_path(path):
-    """'scope_20260901_112732.h5' -> 'herning_20260901_112732'."""
+def run_id_from_path(path, dataset=DATASET):
+    """'scope_20260901_112732.h5' -> 'herning_20260901_112732' (with the dataset name as prefix)."""
     stem = os.path.splitext(os.path.basename(path))[0]
-    return f"{DATASET}_{stem.removeprefix('scope_')}"
+    return f"{dataset}_{stem.removeprefix('scope_')}"
 
 
 def _plain(value):
@@ -54,13 +57,14 @@ def sweep_names(f):
     return sorted(sweeps.keys(), key=lambda name: sweeps[name].attrs["tick"])
 
 
-def read_tables(path, max_captures=None):
+def read_tables(path, dataset=DATASET, status="validation", max_captures=None):
     """Build the four metadata tables (D2) for one source file.
 
     Returns a dict of DataFrames: runs, captures, channels, telemetry.
+    dataset: the canonical dataset the run belongs to (D311); status: validation, provisional or final (D7).
     max_captures limits the number of sweeps (used by the tests only).
     """
-    run_id = run_id_from_path(path)
+    run_id = run_id_from_path(path, dataset)
     stat = os.stat(path)
 
     with h5py.File(path, "r") as f:
@@ -73,13 +77,13 @@ def read_tables(path, max_captures=None):
         extras["scope_settings"] = {"common": _attrs(meta["scope_settings"])}
         for ch in meta["scope_settings"]:
             extras["scope_settings"][ch] = _attrs(meta["scope_settings"][ch])
-        extras["note"] = ("test_parameters contradicts the actual schedule "
-                          "(60 min / 500 rpm / 60 C vs 13 h, 0-3000 rpm, 25-100 C).")
+        if os.path.basename(path) in NOTES:
+            extras["note"] = NOTES[os.path.basename(path)]
         bearing = extras["bearing"]
         runs = pd.DataFrame([{
-            "dataset": DATASET,
+            "dataset": dataset,
             "run_id": run_id,
-            "status": "validation",  # D7, D22 item 2
+            "status": status,  # D7 (the September run: validation, D22 item 2)
             "bearing": f"{bearing['manufacturer']} {bearing['model']}",
             "lubricant": extras["lubricant"]["product_name"],
             "source_name": os.path.basename(path),  # D24: name, size and modification time

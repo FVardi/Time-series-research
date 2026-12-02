@@ -22,7 +22,7 @@ import pandas as pd
 from scipy.signal import resample_poly
 from sklearn.model_selection import train_test_split
 
-from harness.features import band_features, mssp_stats, stored_features, subband_power
+from harness.features import band_features, mssp_decimated, mssp_stats, stored_features, subband_power
 from harness.data import canonical
 from harness.labels import LABELS
 
@@ -30,7 +30,8 @@ PARTS = ("train", "test", "pretrain_only")
 # Feature sets a config can ask for with windows: features (each module has compute, settings, names).
 FEATURE_SETS = {"band": band_features,  # per-window band features (D165)
                 "mssp": mssp_stats,  # MSSP statistics per band over the whole capture (D181)
-                "subbands": subband_power}  # per-window 1/12-octave sub-band power (D186)
+                "subbands": subband_power,  # per-window 1/12-octave sub-band power (D186)
+                "mssp_decimated": mssp_decimated}  # MSSP statistics per octave band after decimation by 4 (D316)
 
 
 def stream_rates(meta):
@@ -46,9 +47,14 @@ def select(meta, filters):
 
     The stream's sample rate and the telemetry columns (one row per capture, D2; e.g. Herning's
     operating point) are joined onto each capture, so they can be filtered on and used for labels.
+    So are the run's dataset, lubricant and extras, as run_dataset, run_lubricant and run_extras (e.g.
+    Herning's exclusion rules, oil and clamp load for its labels, D309, D312).
     """
     caps = meta["captures"].merge(stream_rates(meta), on=["run_id", "stream"])
     caps = caps.merge(meta["telemetry"], on=["run_id", "capture_id"], how="left")
+    run_cols = meta["runs"][["run_id", "dataset", "lubricant", "extras"]].rename(
+        columns={"dataset": "run_dataset", "lubricant": "run_lubricant", "extras": "run_extras"})
+    caps = caps.merge(run_cols, on="run_id", how="left")
     keep = np.ones(len(caps), dtype=bool)
     for column, allowed in filters.items():
         allowed = allowed if isinstance(allowed, list) else [allowed]
@@ -100,12 +106,21 @@ def cut_stored(path, feature_set, captures, channels, length, rate_hz):
     """As cut() with a feature transform, but reading the stored features (D172, D181).
 
     Only for windows that are whole captures (Herning: one sweep = one window); stops otherwise.
+    channels may be a subset of the file's channels, in the same order (e.g. AE only, D316): then only
+    their feature columns are kept.
     Returns X (n_captures, feature windows, feature channels) and the same table as cut().
     """
     if (captures.n_samples != length).any() or (captures.sample_rate_hz != rate_hz).any():
         raise ValueError("stored features need windows that are whole captures at the recorded rate")
-    expected = FEATURE_SETS[feature_set].settings(channels, rate_hz)  # the file must have been made with these
+    module = FEATURE_SETS[feature_set]
+    stored = stored_features.channels(path)
+    if [ch for ch in stored if ch in channels] != list(channels):
+        raise ValueError(f"channels {channels} are not a subset of the stored {stored} in the same order")
+    expected = module.settings(stored, rate_hz)  # the file must have been made with these
     X = stored_features.load(path, captures.run_id, captures.capture_id, expected)
+    if list(channels) != stored:  # keep the columns of the chosen channels (names start with the channel)
+        keep = [i for i, name in enumerate(module.names(stored)) if name.split()[0] in channels]
+        X = X[..., keep]
     rows = [{"run_id": c.run_id, "capture_id": c.capture_id, "start": 0, "stop": length,
              "resampled_from_hz": c.sample_rate_hz} for c in captures.itertuples()]
     return X, pd.DataFrame(rows)

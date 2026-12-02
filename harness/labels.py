@@ -6,7 +6,11 @@ table and returns two lists, one entry per capture:
   group: the unit that must stay on one side of the split, or None (D121)
 """
 
-from harness import kappa
+import json
+
+import numpy as np
+
+from harness import film, kappa
 
 
 def cwru(captures):
@@ -48,25 +52,66 @@ HERNING = {"rpm_per_cmd_hz": 59.5, "rpm_min": 50, "rpm_max": 3600, "temp_min_c":
            "not_rotating_rpm_target": 100, "cooldown_temp_target": 25,
            "d_pw_mm": 38.0, "nu_40_cst": 22.0, "nu_100_cst": 4.1}
 
+# Exclusion rules per Herning dataset (the rig changed between them). 'herning': the September run, as D55.
+# 'herning_lubricant' (D312): the bearing turns at the 100 rpm target and the lowest step is 30 C, so neither is
+# excluded; the cool-down (temperature target 25, only at the end of each run) and VFD off stay excluded.
+EXCLUSIONS = {
+    "herning": {"not_rotating_rpm_target": 100, "temp_min_c": 38},
+    "herning_lubricant": {"not_rotating_rpm_target": None, "temp_min_c": None},
+}
+
+
+def herning_operating_point(c):
+    """(rpm, temperature in C) of one capture, or None if the sweep is excluded (D55, D312).
+
+    rpm = frequency-converter command x 59.5 (the measured rpm is unreliable); temperature = the
+    Omron process value (measured on the housing). Excluded in every Herning dataset: cool-down tail
+    (temperature target 25) and rpm outside 50-3600 (this includes rpm target 0, VFD off). Excluded
+    where EXCLUSIONS says so: bearing not rotating (rpm target 100) and temperature below a minimum.
+    Needs the telemetry columns and run_dataset, which windows.select joins onto the captures.
+    """
+    h, rules = HERNING, EXCLUSIONS[c.run_dataset]  # stops on a dataset without rules
+    rpm = c.telem_vfd_cmd_hz * h["rpm_per_cmd_hz"]
+    temp = c.telem_omron_pv_c
+    excluded = (c.telem_temp_target == h["cooldown_temp_target"] or not h["rpm_min"] <= rpm <= h["rpm_max"]
+                or c.telem_rpm_target == rules["not_rotating_rpm_target"]
+                or (rules["temp_min_c"] is not None and temp < rules["temp_min_c"]))
+    return None if excluded else (rpm, temp)
+
 
 def herning(captures):
     """Herning (D55): label = kappa of the sweep's operating point (a number; regression, D58);
-    group = None (random split, D169).
-
-    rpm = frequency-converter command x 59.5 (the measured rpm is unreliable); temperature = the
-    Omron process value. Sweeps excluded by D55 get no label: bearing not rotating (rpm target 100),
-    cool-down tail (temperature target 25), rpm outside 50-3600 (this includes rpm target 0, VFD off),
-    temperature below 38 C. Needs the telemetry columns, which windows.select joins onto the captures.
-    """
+    group = None (random split, D169). Excluded sweeps get no label (herning_operating_point)."""
     h = HERNING
     labels = []
     for c in captures.itertuples():
-        rpm = c.telem_vfd_cmd_hz * h["rpm_per_cmd_hz"]
-        temp = c.telem_omron_pv_c
-        excluded = (c.telem_rpm_target == h["not_rotating_rpm_target"] or c.telem_temp_target == h["cooldown_temp_target"]
-                    or not h["rpm_min"] <= rpm <= h["rpm_max"] or temp < h["temp_min_c"])
-        labels.append(None if excluded else kappa.kappa(rpm, temp, h["d_pw_mm"], h["nu_40_cst"], h["nu_100_cst"]))
+        op = herning_operating_point(c)
+        labels.append(None if op is None else kappa.kappa(op[0], op[1], h["d_pw_mm"], h["nu_40_cst"], h["nu_100_cst"]))
     return labels, [None] * len(labels)
+
+
+def herning_film(captures):
+    """Herning (D309): label = relative Hamrock-Dowson minimum film thickness of the sweep's operating
+    point (harness/film.py; regression); group = None (random split, as D169).
+
+    Operating point and exclusions as the kappa label (D55; per dataset, D312). Oil = the run's lubricant (runs table);
+    load = the run's nominal clamp load, test_parameters.expected_load_g in the file metadata (the
+    load cell is not in the sweep telemetry; loads above 74 kg are estimates, +/-30 %). Needs the run
+    columns, which windows.select joins onto the captures.
+    """
+    labels = []
+    for c in captures.itertuples():
+        op = herning_operating_point(c)
+        load_kg = json.loads(c.run_extras)["test_parameters"]["expected_load_g"] / 1000.0
+        labels.append(None if op is None else film.relative_film_thickness(op[0], op[1], load_kg, c.run_lubricant))
+    return labels, [None] * len(labels)
+
+
+def herning_film_log(captures):
+    """Herning (D320): the natural logarithm of herning_film's label (the film-thickness formula is a product of
+    powers, so its log is linear in the logs of the operating conditions); same exclusions and groups."""
+    labels, groups = herning_film(captures)
+    return [None if l is None else float(np.log(l)) for l in labels], groups
 
 
 def synthetic(captures):
@@ -149,7 +194,7 @@ def official_label(captures):
     return list(captures.label), [None] * len(captures)
 
 
-LABELS = {"cwru": cwru, "cwru_zhao": cwru_zhao, "paderborn_lessmeier": paderborn_lessmeier, "herning": herning, "hust": hust, "synthetic": synthetic,
+LABELS = {"cwru": cwru, "cwru_zhao": cwru_zhao, "paderborn_lessmeier": paderborn_lessmeier, "herning": herning, "herning_film": herning_film, "herning_film_log": herning_film_log, "hust": hust, "synthetic": synthetic,
           "synthetic_kappa": synthetic_kappa, "synthetic_shared": synthetic_shared,
           "xjtu_sy_rul": xjtu_sy_rul, "xjtu_sy_health_stage": xjtu_sy_health_stage, "uci_har": uci_har,
           "speech_commands_v2": speech_commands_v2, "official_label": official_label, "cinc2017": cinc2017}

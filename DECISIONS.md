@@ -65,6 +65,27 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D306 | 2026-11-30 | Quick tests of ideas in `studies/ideas/`, scored on a held-out 20 % of the training data; the test set is not used until an idea becomes a method | Accepted |
 | D307 | 2026-11-30 | Spectral probe at each dataset's benchmark label budgets (1/10/100 %, 10/100 % or 100 %), unstratified subsets (D170); supersedes D246's all-training-windows-only | Accepted |
 | D308 | 2026-11-30 | Speech Commands v2 dropped from the benchmark (about 3 GPU days left for FEI, W-JEPA, Series2Vec and SleepGPT); existing runs kept, not compared | Accepted |
+| D309 | 2026-12-01 | Herning: relative Hamrock-Dowson minimum film thickness as a second label (`labels: herning_film`, `harness/film.py`) for the lubricant/load campaign; λ (roughness) later; oil properties partly estimated | Accepted |
+| D310 | 2026-12-01 | Herning AE-UL coherence (EDA): envelopes only, per setpoint, modulation up to 2 kHz; UL 3–8 kHz, AE 36–44 and 50–560 kHz, because UL is heterodyned | Accepted |
+| D311 | 2026-12-01 | The November Herning lubricant campaign is its own dataset `herning_lubricant` (5 MHz, 0.1-s sweeps, hybrid bearing); the September run stays `herning`; slip-ring twins converted as separate runs; SP channel not converted (broken) | Accepted |
+| D312 | 2026-12-01 | `herning_lubricant`: sweeps at the 100 rpm target and below 38 °C keep their labels (bearing turns, 30 °C is a real step); cool-down and VFD off stay excluded; exclusion rules per dataset in `labels.EXCLUSIONS` | Accepted |
+| D313 | 2026-12-01 | Herning AE-UL (EDA): per-sweep envelope cross-correlation, 250 Hz–2 kHz, delays ±5 ms, for shared bursts | Accepted |
+| D314 | 2026-12-01 | `herning_lubricant`: AE and UL both downsampled by 4 (5 → 1.25 MHz), one factor so that they stay aligned | Accepted |
+| D315 | 2026-12-01 | Herning AE-UL (EDA): cross-correlation of the windowed RMS series, mean per speed/temperature setpoint, shown as a surface at delay 0 | Accepted |
+| D316 | 2026-12-01 | Sensor-complementarity study on `herning_lubricant`: MSSP statistics per octave band over whole sweeps after D314's decimation (AE 31.25–500 kHz, 4 bands; UL 0.625–20 kHz, 5 bands; feature set `mssp_decimated`); AE, UL and both with ridge; slip ring connected runs only | Accepted |
+| D317 | 2026-12-02 | Sensor complementarity: five random 80/20 splits (seeds 0–4) instead of D169's one draw, for the spread of the AE/UL/both gap; Pearson r of the statistics with speed, temperature, load and h_rel (`studies/sensor_complementarity/`) | Accepted |
+| D318 | 2026-12-02 | Sensor complementarity: Foodlube High Torq 150 at 14 and 60 kg added (8 connected runs, three oils; its 150 kg run not recorded yet); features rebuilt and all 15 configs rerun | Accepted |
+| D319 | 2026-12-02 | Sensor complementarity: information split from the three test R² (variance partitioning; Gaussian PID with MMI redundancy) and CCA between the AE and UL statistics (PCA to 99 %, closed form; test-sweep canonical correlations and r with the conditions) | Accepted |
+| D320 | 2026-12-02 | Sensor complementarity: also the log of the relative film thickness as target (`labels: herning_film_log`, 15 configs `_log`), and the ridge probes scored per oil (`per_oil.py`) | Accepted |
+| D321 | 2026-12-02 | Sensor complementarity correlations: Spearman's ρ instead of Pearson's r; plus conditional ρ with speed, temperature and load, each within strata where the other two are at one setpoint (weighted mean over strata) | Accepted |
+| D322 | 2026-12-02 | Sensor complementarity: the conditional ρ with load also holds the oil constant (strata: speed and temperature setpoint and oil) | Accepted |
+| D323 | 2026-12-02 | Sensor complementarity: every conditional ρ holds all the other conditions and the oil constant (speed and temperature strata now lie within one run) | Accepted |
+| D324 | 2026-12-02 | Sensor complementarity: conditional ρ also per oil, with the share of strata agreeing in sign and the ρ in the weakest oil, to see whether a statistic's relation holds in every oil | Accepted |
+| D325 | 2026-12-02 | Sensor complementarity: LightGBM regression (library defaults) on the stored statistics next to ridge, both targets, all splits and budgets, per oil (`lightgbm_probe.py`); a study probe, not a harness baseline (D233 stands) | Accepted |
+| D326 | 2026-12-02 | D99 withdrawn: runs for results need not start from a committed tree and get no warning; git.json still records the commit and uncommitted changes (supersedes D99) | Accepted |
+| D327 | 2026-12-02 | Sensor complementarity: information split (D319) for both probes (ridge, LightGBM), both targets, all splits and budgets, over all test sweeps and within each oil; PID bits for LightGBM read as Gaussian-channel equivalents | Accepted |
+| D328 | 2026-12-02 | Sensor complementarity: a third probe, ridge on the statistics with the RMS statistics log-transformed (power-law scaling), same splits, budgets, targets and per-oil scores (`log_rms_probe.py`); in the information split | Accepted |
+| D329 | 2026-12-02 | Sensor complementarity CCA: structure coefficients (each statistic's correlation with its sensor's canonical variate, training sweeps) and a sign convention for the pairs, aligned across splits to split 0 | Accepted |
 
 ## Entries
 
@@ -582,3 +603,241 @@ run there (D282, D292, D293, D276), and it is the dataset furthest from bearings
 in `runs/` but are not part of benchmark comparisons, so every method is compared on the same datasets (D263).
 **Alternatives:** run it last; drop only the slowest methods there.
 **Consequences:** `scripts/queue_subset.ps1`, P23, Speech Commands card.
+
+## D309 — Relative film-thickness label for Herning (2026-12-01)
+**Status:** Accepted
+**Context:** The new Herning campaign varies oil (Keratech 22, Foodlube Hi-Power 22, Foodlube Hi-Torque 150), load
+(14/60/150 kg), rpm and temperature; κ (D55) ignores load and the pressure-viscosity coefficient α.
+**Decision (user):** a second label, h_min at the operating point relative to a reference, from Hamrock & Dowson's
+minimum film thickness with the rig's constant geometry and materials dropped: (η₀n)^0.68 α^0.49 F^−0.073; λ
+(with roughness) waits. Usable from configs (`labels: herning_film`), studies/ideas and eda (`from harness import film`).
+Claude's choices within it: rpm, temperature and exclusions as κ (D55); load = the run's nominal clamp load
+(`expected_load_g`); ν₁₀₀ of Keratech 22 = 4.1 (harness value, D55; not on its TDS); α* at 50/80 °C from Villamayor
+et al. (2023) Table 8 for the nearest oil (PARA#1, PAO4, PAO16), exponential in T; densities estimated (860/830/850
+kg/m³, none on the datasheets), thermal expansion 6.5e-4 /K (typical value); reference Keratech 22, 1000 rpm, 40 °C,
+60 kg (only scales the label).
+**Alternatives:** κ only (no load or α); absolute h_min or λ (needs the geometry and roughness); Gold's α = s·ν^t.
+**Consequences:** `harness/film.py`, `herning_film` in `harness/labels.py`; `windows.select` joins the run's
+lubricant and extras (`run_lubricant`, `run_extras`); Herning card; tests in `tests/test_herning_film.py`.
+
+## D310 — AE-UL coherence of Herning on envelopes only (2026-12-01)
+**Status:** Accepted
+**Context:** UL is the heterodyned output of a UE Systems Ultra-Trak 750 (40 ± 2 kHz, output about 2 kHz wide, per its
+manual), so raw AE and UL at one frequency are not the same ultrasound.
+**Decision:** compare Hilbert envelopes, per speed and temperature setpoint, modulation 50 Hz–2 kHz. UL band-passed at
+3–8 kHz (own choice, around its 5.6 kHz hump), AE at 36–44 kHz (own choice, around 40 kHz) and 50–560 kHz (D165).
+**Alternatives:** raw coherence (kept in the notebook for reference only); UL over D165's 1–126 kHz (mostly noise at
+low speed).
+**Consequences:** `eda/herning/envelope_coherence.ipynb` only; D165's bands for the methods are unchanged.
+
+## D311 — The November lubricant campaign as its own dataset (2026-12-01)
+**Status:** Accepted
+**Context:** The campaign (`lubricant-endurance-2026-11`: Keratech 22 and Foodlube Hi-Power 22 at 14/60/150 kg,
+Hi-Torque 150 to come) differs from the September validation run in bearing (SYJ25 hybrid B02), sample rate
+(5 MHz vs 2.5 MHz), sweep length (0.1 s vs 0.2 s) and channels (an SP channel); stored features need one rate and
+one length per dataset.
+**Decision (user):** convert it as dataset `herning_lubricant`; the September run stays `herning`. The SP channel is
+broken and not converted (AE and UL only, D25). The `_sliptwin` runs (slip ring lifted instead of connected,
+`test_parameters.slip_ring`) are converted as separate runs; whether to use them is set per config.
+**Alternatives:** one dataset `herning` filtered by run (breaks the one-rate rule of `derive_features.py`).
+**Consequences:** `convert_herning.py` takes the dataset and status (D7) as arguments; the September-only note is kept
+for that file only (`herning.NOTES`); `tests/test_herning.py` reads a source named by `HERNING_SOURCE`.
+
+## D312 — Exclusions of the lubricant campaign (2026-12-01)
+**Status:** Accepted
+**Context:** D55's exclusions came from the September rig: no rotation at the 100 rpm target, temperatures below 38 °C
+left out as in the MSSP code. In the campaign the bearing turns at the 100 rpm target (measured median 87 rpm, run
+20261120) and the temperature steps are 30, 40, …, 100 °C; the 25 °C target is only the 10-sweep cool-down at the end.
+**Decision (user):** for `herning_lubricant`, keep the 100 rpm sweeps and the sweeps below 38 °C; exclude only the
+cool-down (temperature target 25) and rpm outside 50–3,600 (VFD off). `herning` keeps D55 unchanged.
+**Alternatives:** D55's rules for both (about 13 % of the campaign's rotating sweeps without a label).
+**Consequences:** `labels.EXCLUSIONS` per dataset, used by both Herning labels; `windows.select` also joins the run's
+dataset (`run_dataset`); card `docs/datasets/herning_lubricant.md`.
+
+## D313 — AE-UL envelope cross-correlation of Herning (2026-12-01)
+**Status:** Accepted
+**Context:** coherence (D310) dilutes short shared bursts over time and modulation frequency.
+**Decision:** normalised cross-correlation of the envelopes (bands of D310) within each sweep, band-passed at 250 Hz–2 kHz
+(lower edge own choice, upper the UL output bandwidth), delays ±5 ms (own choice); null: UL of the previous sweep of
+the same setpoint.
+**Alternatives:** burst detection and coincidence (needs thresholds; later, if wanted).
+**Consequences:** `eda/herning/envelope_coherence.ipynb` only.
+
+## D314 — Herning lubricant campaign downsampled by 4 (2026-12-01)
+**Status:** Accepted
+**Context:** how far the 5 MHz sweeps can be downsampled (average spectra in `eda/herning/herning_eda.ipynb`): relative
+to standstill, AE exceeds the floor by 3 dB up to about 410 kHz (1600–3000 rpm), UL up to about 58 kHz.
+**Decision (user):** one factor for AE and UL, 4 (1.25 MHz), so that their samples stay aligned.
+**Alternatives:** AE by 4 and UL by 25 (different rates); 10 or more (loses AE above 200 kHz).
+**Consequences:** used in the EDA notebook (`scipy.signal.decimate`, its default filter); the conversion and the canonical
+data are unchanged. Open: the 500 kHz cutoff of that filter lies inside D165's top AE band (400–560 kHz).
+
+## D315 — Herning AE-UL cross-correlation of windowed RMS (2026-12-01)
+**Status:** Accepted
+**Context:** a simple view of how AE and UL energy vary together over the operating points, one run at a time.
+**Decision:** (user) cross-correlation of the windowed RMS series, averaged over the sweeps of each speed and temperature
+setpoint, shown as a surface. (own choices) the surface is read at delay 0 by default; signals broadband after D314's
+downsampling, sweep mean removed. Normalisation, sign and ±5 ms as D313; windows 1 ms without overlap (D165) by default.
+**Alternatives:** the peak over ±5 ms (a setting; biased upwards); band-passed envelopes (D313).
+**Consequences:** `eda/herning/herning_eda.ipynb` only.
+
+## D316 — Filter-bank statistics for the AE/UL complementarity study (2026-12-01)
+**Status:** Accepted
+**Context:** The first study on `herning_lubricant` (draft article) asks whether AE and UL carry complementary
+information about the lubrication condition. UL is heterodyned (D310) with little energy above 20 kHz (user).
+**Decision (user):** per sweep, decimate each channel by 4 as D314 (5 → 1.25 MHz; `scipy.signal.decimate` defaults:
+order-8 Chebyshev I, zero phase); octave bands halving down from the top, AE 31.25–500 kHz (4 bands; the top edge is
+the decimation filter's passband edge) and UL 0.625–20 kHz (5 bands), plus the broadband set as D50/D181 (AE
+31.25–500 kHz, UL 0–20 kHz); the 14 MSSP statistics (D49) over the whole filtered sweep. Probed with ridge (as D170)
+for the relative film thickness (D309) from AE only, UL only and both; slip ring connected runs only (Keratech 22 and
+Foodlube Hi-Power 22 at 14/60/150 kg); random 80/20 of sweeps (as D169). The windowed per-band RMS is for the SSL
+methods later.
+**Alternatives:** the September bands (D165); IEC 61260 base-10 octaves; UL up to 58 kHz (D314's floor); the lifted
+(`_sliptwin`) runs too.
+**Consequences:** feature set `mssp_decimated` (`harness/features/mssp_decimated.py`), stored in
+`data/derived/herning_lubricant/mssp_decimated.h5`; `windows.cut_stored` can keep one sensor's columns of a stored
+file; configs `configs/datasets/herning_lubricant.yaml`, `configs/mssp_herning_lubricant_{both,ae,ul}.yaml`.
+
+## D317 — Spread over splits and correlations for the complementarity study (2026-12-02)
+**Status:** Accepted
+**Context:** The first run (D316, one split) gave ridge R² 0.931 (both), 0.859 (UL), 0.819 (AE) at 100 % labels; a
+claim needs the spread of the gap, and the question whether the sensors follow different operating conditions.
+**Decision (user):** repeat with split seeds 0–4 (departure from D169's one fixed draw, for this study; probe seed 0,
+D239); Pearson's r of each statistic with speed, temperature, load and the relative film thickness over the study's
+labelled sweeps. Probing speed, temperature and load, and a breakdown per oil and load, wait.
+**Alternatives:** more probe seeds on one split (with `raw` they only change the 1 % and 10 % label subsets);
+Spearman correlation.
+**Consequences:** `configs/mssp_herning_lubricant_{both,ae,ul}_split{1-4}.yaml`; `studies/sensor_complementarity/`
+(`run_splits.ps1`, `collect.py`, `correlations.ipynb`, `results/`); `studies/README.md`.
+
+## D318 — Hi-Torque runs in the complementarity study (2026-12-02)
+**Status:** Accepted
+**Context:** Foodlube High Torq 150 runs at 14 kg (20261124_084811) and 60 kg (20261201_083638) were recorded and
+converted (slip ring connected); its 150 kg run is not recorded yet. D316 used the six Keratech and Hi-Power runs.
+**Decision (user):** add both to the study now (8 runs, three oils; Hi-Torque without 150 kg); rebuild the stored
+features to include them and rerun all 15 configs (split seeds 0–4).
+**Alternatives:** wait for the 150 kg run (balanced loads per oil).
+**Consequences:** run list in `configs/datasets/herning_lubricant.yaml`; `run_splits.ps1` reruns configs older than the
+features file; `collect.py` stops if the runs use different rig runs. The relative film thickness of Hi-Torque
+reaches about 11 (VG 22 oils: about 3), so its sweeps dominate the target's upper range.
+
+## D319 — CCA and information split for the complementarity study (2026-12-02)
+**Status:** Accepted
+**Context:** D317's probes give the test R² of AE, UL and both; open: how much of what they explain is shared or
+unique, and whether the directions AE and UL share follow the film thickness or the operating conditions.
+**Decision (user):** both analyses on split seeds 0–4. (own choices, from standards) Information split from the three
+test R² per split and label fraction, no new fits: variance partitioning (Borcard et al. 1992) and a Gaussian partial
+information decomposition with MMI redundancy (Barrett 2015). CCA between the AE and UL statistics: training
+standardisation as the probes, PCA per sensor to 99 % of the training variance (as SVCCA), closed-form CCA on the
+training sweeps; canonical correlations and r with speed, temperature, load and h_rel on the test sweeps.
+**Alternatives:** regularised CCA (a penalty to choose); other PID redundancy measures (for Gaussian variables and a
+one-dimensional target they reduce to MMI); nonlinear versions.
+**Consequences:** `studies/sensor_complementarity/{information_split,cca}.py`, `results/{information_split,cca_pairs}.csv`,
+README steps 3–4. Both read linear structure only, and the label is a function of the conditions (D309), so neither
+separates film sensing from condition sensing (README).
+
+## D320 — Log target and per-oil scores for the complementarity study (2026-12-02)
+**Status:** Accepted
+**Context:** With High Torq 150 added (D318), ridge R² at 100 % labels fell from 0.93/0.86/0.82 (both/UL/AE, VG 22 oils
+only) to 0.60/0.48/0.38; High Torq's h_rel reaches about 11 against about 3 for the VG 22 oils.
+**Decision (user):** (1) probe ln(h_rel) as well: the Hamrock-Dowson film thickness is a product of powers, so its log
+is linear in the logs of the operating conditions; (2) score the probes per oil. (Own choices) per oil: the same
+label subset and ridge fit as `evaluate.py`, recomputed from the stored representations (seed 0); R² within each oil
+on the target's own scale, and MAE and mean error in h_rel units for both targets (log predictions exponentiated) so
+the targets compare on one scale.
+**Alternatives:** a non-linear probe; standardising the target per oil.
+**Consequences:** `labels.herning_film_log`; `configs/mssp_herning_lubricant_{both,ae,ul}_log[_split{1-4}].yaml`;
+`run_splits.ps1` runs both targets; `collect.py` has a target column; `studies/sensor_complementarity/per_oil.py`
+(`results/per_oil.csv`, `per_oil_summary.csv`).
+
+## D321 — Spearman and conditional correlations in the complementarity study (2026-12-02)
+**Status:** Accepted
+**Context:** D317's correlations were Pearson's r and marginal; the features follow the conditions non-linearly, and
+each condition's correlation should not include the other two.
+**Decision (user):** Spearman's ρ (ties: mean rank, as scipy), marginal and conditional on the other two conditions.
+(own choices) conditional ρ: within strata where the other two are at one setpoint (rpm and temperature targets,
+nominal load), mean over strata weighted by sweeps; strata need ≥ 10 sweeps; oil not held constant.
+**Alternatives:** partial rank correlation (ranks regressed on the other conditions; assumes linear rank relations).
+**Consequences:** `correlations.ipynb`; `results/correlations.csv` now holds ρ, `results/conditional_correlations.csv`.
+
+## D322 — Load correlation within one oil (2026-12-02)
+**Status:** Accepted
+**Context:** In D321's conditional ρ with load, each stratum compared runs of different oils, and High Torq 150 has no
+150 kg run, so the load ρ partly compared oils.
+**Decision (user):** for load, hold the oil constant too: strata of one speed and temperature setpoint and one oil
+(three loads for the two VG 22 oils, two for High Torq 150). Speed and temperature stay as D321.
+**Alternatives:** D321 as it was (oil mixed into the load ρ).
+**Consequences:** `correlations.ipynb`, `results/conditional_correlations.csv` (1,260 load strata instead of 420).
+
+## D323 — Conditional correlations with all other conditions held (2026-12-02)
+**Status:** Accepted
+**Context:** After D322 only load was conditioned on the oil; the speed and temperature strata still mixed oils and so
+compared runs.
+**Decision (user):** for each of speed, temperature and load, hold all the others and the oil constant. Load and oil
+fix the run, so the speed and temperature strata lie within one run each (112 and 240 strata).
+**Alternatives:** D321/D322 (oil mixed into the speed and temperature ρ).
+**Consequences:** `correlations.ipynb`, `results/conditional_correlations.csv`. Load as D322.
+
+## D324 — Consistency of the conditional correlations across oils (2026-12-02)
+**Status:** Accepted
+**Context:** D323's conditional ρ is a mean over strata; it does not show whether a statistic's relation is the same
+in every oil, which is what generalisation across oils needs.
+**Decision (user):** from the same strata, the conditional ρ per oil; (own choices) the share of strata, weighted by
+sweeps, whose ρ has the sign of the conditional ρ; and the "weakest oil" ρ (smallest per-oil ρ in that direction).
+**Alternatives:** the spread (SD) of the per-oil ρ; a held-out-oil probe (the real generalisation test; not done).
+**Consequences:** `correlations.ipynb` (last cell), `results/conditional_by_oil.csv`.
+
+## D325 — LightGBM regression in the complementarity study (2026-12-02)
+**Status:** Accepted
+**Context:** The ridge probe is linear; with three oils the relative film thickness is far from linear in the
+statistics (D320: High Torq underpredicted, within-oil R² low for the h_rel target).
+**Decision (user):** a LightGBM regression on the same statistics. (Own choices) LightGBM's library defaults (100 trees,
+31 leaves, learning rate 0.1, at least 20 samples per leaf; random_state 0), no tuning; the stored standardised
+statistics of each run, the same label subsets as `evaluate.py`; both targets, split seeds 0–4, all three budgets;
+scored like `per_oil.py`. A study probe only: D233 (no LightGBM harness baseline) is unchanged.
+**Alternatives:** D157's scaled `min_data_in_leaf` (superseded); tuning on folds.
+**Consequences:** `lightgbm` dependency in `pyproject.toml`; `studies/sensor_complementarity/lightgbm_probe.py`
+(`results/lightgbm.csv`, `lightgbm_summary.csv`).
+
+## D326 — No committed tree required for runs (2026-12-02)
+**Status:** Accepted
+**Context:** D99 asked that runs meant for the report start from a committed tree and printed a warning otherwise.
+**Decision (user):** withdraw D99: no such requirement and no warning. `git.json` still records the commit and whether
+the tree had uncommitted changes (the run index marks them, D98).
+**Alternatives:** keep D99.
+**Consequences:** warning removed from `harness/runs.py`; `docs/protocol.md` P24; D99 marked superseded in
+`decisions_archive/`.
+
+## D327 — Information split for all probes and per oil (2026-12-02)
+**Status:** Accepted
+**Context:** D319's information split read only the ridge R² over all test sweeps; LightGBM (D325) and the per-oil
+scores (D320) were added since.
+**Decision (user):** compute it for ridge and LightGBM, both targets, all split seeds and budgets, over all test sweeps
+and within each oil. (Own choices) inputs `per_oil.csv` and `lightgbm.csv`; an unexplained part 1 − R²(both) added;
+for LightGBM the PID bits are the Gaussian-channel equivalent of the test R², not an exact mutual information.
+**Alternatives:** ridge only (D319).
+**Consequences:** `information_split.py`; `results/information_split.csv`, `results/information_split_summary.csv`.
+
+## D328 — Ridge with log-transformed RMS statistics (2026-12-02)
+**Status:** Accepted
+**Context:** Ridge (R² 0.60/0.78 for h_rel/ln h_rel, both sensors) trails LightGBM (0.94); the film thickness is a
+product of powers of the conditions and the band RMS grows steeply with speed and load, so a linear fit may lack the
+log scale. The MSSP statistics (D49) are not logged; departure for this study only.
+**Decision (user):** a third probe: ridge on the statistics with ln of the RMS statistics (the 11 '... rms' columns),
+both targets, split seeds 0-4, all budgets, per oil. (Own choices) the statistics recovered from each run's stored
+standardised representations and its standardisation.json; ridge, label subsets and scores as `per_oil.py`.
+**Alternatives:** log of every positive statistic (frequency statistics have a weaker case: within an octave band they
+vary by at most a factor 2; shape statistics only a statistical one); a new feature set in the harness.
+**Consequences:** `studies/sensor_complementarity/log_rms_probe.py` (`results/log_rms.csv`, `log_rms_summary.csv`);
+`information_split.py` reads it as probe `ridge_log_rms`.
+
+## D329 — Structure coefficients and signs of the canonical pairs (2026-12-02)
+**Status:** Accepted
+**Context:** D319's CCA gave each pair's correlations with the conditions but not which statistics and bands make it up;
+a pair's sign is arbitrary and flipped between splits, so means over splits shrank towards 0.
+**Decision (user):** structure coefficients: on the training sweeps, the correlation of each standardised statistic
+with its sensor's canonical variate (the usual reading of a CCA; raw weights are unstable under collinearity).
+(Own convention) signs: in split 0 the largest |AE coefficient| of each pair is positive; in splits 1-4 each pair
+points the same way as split 0's pair of that number (positive inner product of the coefficients).
+**Alternatives:** raw canonical weights; mean |r| over splits; sklearn's svd_flip on the weights.
+**Consequences:** `cca.py` (`results/cca_structure.csv`; `cca_pairs.csv` now with aligned signs).

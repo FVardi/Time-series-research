@@ -1,4 +1,4 @@
-"""Run folders (D99) and configs composed from shared parts (D260)."""
+"""Run folders (D326) and configs composed from shared parts (D260)."""
 
 import glob
 import os
@@ -15,14 +15,14 @@ def make_run(tmp_path, monkeypatch, uncommitted):
     return runs.new_run_dir("config.yaml", {"name": "test"})
 
 
-def test_warns_on_uncommitted_changes(tmp_path, monkeypatch, capsys):
-    make_run(tmp_path, monkeypatch, uncommitted=True)
-    assert "uncommitted changes" in capsys.readouterr().err
-
-
-def test_silent_on_clean_tree(tmp_path, monkeypatch, capsys):
-    make_run(tmp_path, monkeypatch, uncommitted=False)
-    assert capsys.readouterr().err == ""
+def test_records_uncommitted_changes_without_warning(tmp_path, monkeypatch, capsys):
+    """D326: the state is recorded in git.json; no warning either way."""
+    import json
+    for uncommitted in (True, False):
+        folder = make_run(tmp_path, monkeypatch, uncommitted=uncommitted)
+        assert json.load(open(os.path.join(folder, "git.json")))["uncommitted_changes"] is uncommitted
+        assert capsys.readouterr().err == ""
+        os.rename(folder, folder + f"_{uncommitted}")  # the next run gets the same name within the same second
 
 
 def test_parts_merge_in_order(tmp_path):

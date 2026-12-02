@@ -97,8 +97,8 @@ decisions are not listed. Dataset- and method-specific rules and departures are 
   config's seeds while exploring (D201); more seeds for conclusions later. Baselines use the same
   seeds so differences are paired (D78).
 - **P24 Run folders** (`runs/<date_time>_<name>/`, not committed): resolved config and its source
-  files, git commit, hardware, window table, representations, results (D17, D33, D260). Runs meant
-  for results start from a committed tree; otherwise a warning (D99). Superseded runs move to
+  files, git commit (and whether the tree had uncommitted changes), hardware, window table,
+  representations, results (D17, D33, D260); no committed tree required (D326). Superseded runs move to
   `runs/archive/`; diagnostics keep suffixed names (D239).
 - **P25 Comparison tables** from hand-written run lists, `scripts/compare.py`
   `configs/compare/<dataset>.yaml` (D203); statistics across datasets wait for about ten datasets.

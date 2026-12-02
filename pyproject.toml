@@ -7,6 +7,7 @@ dependencies = [
     "antropy",  # Hjorth parameters in the MSSP statistics (harness/methods/mssp_features.py, D82)
     "einops",  # imported by the official TS-TCC Transformer (external/tstcc/models/attention.py, D104)
     "h5py",
+    "lightgbm",  # LightGBM regression in studies/sensor_complementarity/lightgbm_probe.py (D325; not a harness baseline, D233)
     "numba",  # MiniRocket (external/minirocket, D81)
     "numpy",
     "pycatch22==1.0.2",  # catch24 baseline (D85, D90); exact version: v1.0 changed the feature values

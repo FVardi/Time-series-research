@@ -1,0 +1,6 @@
+# Sensor complementarity study (D317; studies/sensor_complementarity/): mssp_herning_lubricant_ul.yaml with another draw
+# of the random 80/20 split. Split seed 0 is the standard run itself; seeds 1-4 are these files. Probe seed 0 (D239).
+defaults: [mssp_herning_lubricant_ul.yaml]
+name: mssp_herning_lubricant_ul_split2
+split:
+  random: {test_fraction: 0.2, seed: 2}  # D317: split seeds 0-4

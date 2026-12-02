@@ -12,6 +12,11 @@ rule (D214).
 `telem_omron_pv_c`, ASTM D341 viscosity, ISO 281 ν₁, d_pw 38 mm; exclusions as MSSP (rpm target
 100, temperature target 25, rpm outside 50–3,600, T < 38 °C). Regression on κ itself (D12, D55).
 
+Second label, for the lubricant/load campaign (`labels: herning_film`, D309): relative Hamrock–Dowson minimum film
+thickness (η₀n)^0.68 α^0.49 F^−0.073 divided by its value at Keratech 22, 1000 rpm, 40 °C, 60 kg
+(`harness/film.py`). Same rpm, temperature (housing) and exclusions as κ; oil from the run's lubricant, load from its
+nominal clamp load. Oil properties and their sources in `film.OILS` (densities and Keratech ν₁₀₀ estimated).
+
 ## Inputs (D165)
 Per sweep, a sequence of per-window band features: 12 octave bands (AE 50–100, 100–200, 200–400,
 400–560 kHz; UL eight base-10 octaves 1.0–126 kHz), order-5 zero-phase Butterworth, 1 ms windows
@@ -32,5 +37,5 @@ standardised per channel. Stored once in `data/derived/herning/band_features.h5`
 - Sweep vs window representations (Q2); VFD interference and the UL band above 40 kHz (Q3).
 - Work resumes when the dataset is updated; MSSP rerun under D255 in the meantime.
 
-History: D12, D20, D22, D25, D52, D55, D56, D59–D61, D165, D169, D170, D172, D173, D181, D186–D188, D195, D276.
+History: D12, D20, D22, D25, D52, D55, D56, D59–D61, D165, D169, D170, D172, D173, D181, D186–D188, D195, D276, D309.
 Superseded: D51, D62, D64.

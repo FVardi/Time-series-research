@@ -1,0 +1,10 @@
+# Sensor complementarity on the lubricant campaign (D316): the MSSP statistics per octave band after decimation
+# by 4 (harness/features/mssp_decimated.py), UL only, probed for the relative film thickness (D309).
+# Compare with the other two of mssp_herning_lubricant_{both,ae,ul}: the same split, probes and label budgets.
+defaults: [datasets/herning_lubricant.yaml]  # shared settings (D260); keys below override them
+name: mssp_herning_lubricant_ul
+channels: [UL]  # columns of these sensors from the stored file (windows.cut_stored, D316)
+method: raw  # one window per sweep: flattening it gives the statistics themselves (as mssp_herning, D187)
+device: cpu  # numpy only (D79)
+
+raw: {}  # nothing to set

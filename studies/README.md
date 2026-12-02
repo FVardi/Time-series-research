@@ -15,6 +15,7 @@ README starts with a `Status:` line, which `scripts/status.py` copies into `STAT
 | [method_checks](method_checks/README.md) | One-off checks of single methods (pooling, timing) |
 | [feature_comparison](feature_comparison/README.md) | How do calculated features evolve with the labels, relate to each other and behave over time? |
 | [ideas](ideas/README.md) | Quick tests of new models on held-out training data (D306; many small questions) |
+| [sensor_complementarity](sensor_complementarity/README.md) | Do AE and UL carry complementary information about the lubrication condition? (D316, D317) |
 
 The method benchmark itself is not a study folder: it is the standard runs (`configs/<method>_<dataset>.yaml`,
 D239), compared with `scripts/compare.py` and `configs/compare/` (D203); its progress is in `STATUS.md`.

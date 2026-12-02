@@ -17,7 +17,7 @@ def telemetry_rows():
         (1500 / 59.5, 30.0, 1500, 25),   # cool-down tail (temperature target 25)
         (1500 / 59.5, 37.0, 1500, 40),   # below 38 C
         (3700 / 59.5, 60.0, 3700, 60),   # above 3600 rpm
-    ], columns=["telem_vfd_cmd_hz", "telem_omron_pv_c", "telem_rpm_target", "telem_temp_target"])
+    ], columns=["telem_vfd_cmd_hz", "telem_omron_pv_c", "telem_rpm_target", "telem_temp_target"]).assign(run_dataset="herning")
 
 
 def test_kappa_labels_and_exclusions():

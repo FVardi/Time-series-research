@@ -1,9 +1,11 @@
 """Convert one Herning source file to the canonical format.
 
 Usage:
-    uv run python scripts/convert_herning.py <source.h5> <output root, e.g. data/canonical>
+    uv run python scripts/convert_herning.py <source.h5> <output root> <dataset> <status>
+    e.g. uv run python scripts/convert_herning.py "<Data>/AU Herning test rig/20261109_114623/scope_20261109_114623.h5" data/canonical herning_lubricant provisional
 
-Reads the source file only; writes <output root>/herning/<run_id>/.
+dataset: herning (the September validation run) or herning_lubricant (the November campaign, D311);
+status: validation, provisional or final (D7). Reads the source file only; writes <output root>/<dataset>/<run_id>/.
 """
 
 import sys
@@ -33,13 +35,13 @@ def signals(path, tables):
                 print(f"  {n} / {len(tables['captures'])} sweeps", flush=True)
 
 
-def convert(path, root, max_captures=None):
-    tables = herning.read_tables(path, max_captures)
+def convert(path, root, dataset, status, max_captures=None):
+    tables = herning.read_tables(path, dataset, status, max_captures)
     run_id = tables["runs"].run_id[0]
-    print(f"Converting {path} -> {canonical.run_dir(root, herning.DATASET, run_id)}")
-    canonical.write_run(root, herning.DATASET, run_id, tables, signals(path, tables))
+    print(f"Converting {path} -> {canonical.run_dir(root, dataset, run_id)}")
+    canonical.write_run(root, dataset, run_id, tables, signals(path, tables))
     print("Done.")
 
 
 if __name__ == "__main__":
-    convert(sys.argv[1], sys.argv[2])
+    convert(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4])

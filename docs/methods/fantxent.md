@@ -34,4 +34,6 @@ repository; it is to be derived from PhysioNet's per-patient summary files.
 ## Where it runs
 Every benchmark dataset except Speech Commands (`configs/fantxent_<dataset>.yaml`).
 
+On Windows with CUDA the process used to crash at exit (0xC0000409) after every file was written: PyTorch frees the cuDNN state of the LSTM's dropout after CUDA is unloaded. `scripts/pretrain.py` therefore ends FA-NT-Xent runs with `TerminateProcess` (exit code 0; `os._exit(0)` elsewhere) once `main()` has succeeded (2026-12-02); results are unaffected.
+
 History: D277, D293.

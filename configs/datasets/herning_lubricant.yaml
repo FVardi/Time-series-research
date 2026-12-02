@@ -1,0 +1,25 @@
+# Shared settings of every herning_lubricant config (D260): the November lubricant campaign (D311).
+# Configs name this file under 'defaults:'; their own keys override it (deep merge). Card: docs/datasets/herning_lubricant.md.
+dataset: herning_lubricant
+data_root: data/canonical
+channels: [AE, UL]
+labels: herning_film  # relative Hamrock-Dowson minimum film thickness of the sweep's operating point (D309); exclusions D312
+task: regression  # the label is a number (as kappa, D58)
+windows:  # one window = one whole sweep, features read from the stored file
+  length: 500000  # 0.1 s at 5 MHz
+  sample_rate_hz: 5000000  # as recorded; the feature set decimates itself (D316)
+  features: mssp_decimated  # decimation by 4, broadband + octave bands, 14 MSSP statistics each: (1, 154) for AE and UL
+  features_file: data/derived/herning_lubricant/mssp_decimated.h5  # scripts/derive_features.py, feature set mssp_decimated
+  standardise: true  # each statistic with the mean and SD of the training sweeps (as D253, D255)
+split:  # as D169: the labelled sweeps, 80/20 at random, one fixed draw
+  captures:  # slip ring connected only (D316): Keratech 22 and Foodlube Hi-Power 22 at 14, 60 and 150 kg;
+             # Foodlube High Torq 150 at 14 and 60 kg (D318; 150 kg not recorded yet)
+    run_id: [herning_lubricant_20261109_114623, herning_lubricant_20261112_085645, herning_lubricant_20261117_095407,
+             herning_lubricant_20261119_102430, herning_lubricant_20261120_092036, herning_lubricant_20261122_123912,
+             herning_lubricant_20261124_084811, herning_lubricant_20261201_083638]
+  random: {test_fraction: 0.2, seed: 0}
+seeds: [0]  # standard run: seed 0 (D239)
+evaluation:  # as Herning (D40, D58, D59, D170)
+  label_fractions: [0.01, 0.1, 1.0]
+  probes: [ridge, floor_mean]
+  published_accuracy: null  # nothing published

@@ -28,6 +28,8 @@ Contents
   the whole run against κ within rpm levels; scale scan of the block length (how much intensity variation survives
   averaging); same-shape test of the multiplicative model (loud vs quiet in-band spectra), also at finer band widths
   (sub-bands); burst durations and intervals (sizing the feature windows).
+- `herning/envelope_coherence.ipynb` — one campaign run: Hilbert envelopes of four sweeps (low/high speed and
+  temperature) and the AE-UL envelope cross-correlation by speed and temperature (D310, D313).
 - `herning/check_bands.py` — D52 band check (moved from `scripts/`).
 - `herning/spectra_herning.py` — average spectra per operating point (moved from `scripts/`).
 - `herning/check_vfd_lines.py` — frequency-converter line comb test, QUESTIONS.md Q3 (moved from `scripts/`).

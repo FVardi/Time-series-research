@@ -33,6 +33,7 @@ import argparse
 import os
 import platform
 import re
+import sys
 import time
 
 import numpy as np
@@ -284,3 +285,18 @@ if __name__ == "__main__":
     args = parser.parse_args()
     torch.set_num_threads(os.cpu_count())
     main(args.config, args.seeds, args.combination)
+    # FA-NT-Xent on Windows + CUDA: its LSTM dropout runs in cuDNN, and PyTorch frees the cached cuDNN dropout state
+    # at interpreter shutdown after CUDA is unloaded, so the process ends with 0xC0000409 although every file is written
+    # (found 2026-12-02 by isolating the LSTM's dropout). Ending the process here skips that clean-up: on Windows only
+    # TerminateProcess does (os._exit still runs the libraries' shutdown code, where the crash is). Reached only after
+    # main() succeeded, so errors still give a non-zero exit code; every file is closed by then.
+    if runs.load_config(args.config)["method"] == "fantxent":
+        sys.stdout.flush()
+        sys.stderr.flush()
+        if os.name == "nt":
+            import ctypes
+            k = ctypes.windll.kernel32
+            k.GetCurrentProcess.restype = ctypes.c_void_p  # 64-bit handle; ctypes' default (32-bit int) truncates it
+            k.TerminateProcess.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+            k.TerminateProcess(k.GetCurrentProcess(), 0)
+        os._exit(0)

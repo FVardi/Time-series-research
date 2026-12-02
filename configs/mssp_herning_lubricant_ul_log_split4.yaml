@@ -1,0 +1,5 @@
+# Sensor complementarity study (D320): mssp_herning_lubricant_ul_split4.yaml with the log of the relative film thickness
+# as the target (labels.herning_film_log).
+defaults: [mssp_herning_lubricant_ul_split4.yaml]
+name: mssp_herning_lubricant_ul_log_split4
+labels: herning_film_log  # ln(h_rel) (D320)
