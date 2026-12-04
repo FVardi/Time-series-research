@@ -11,7 +11,9 @@ cv_folds: 5  # as the benchmark (D26)
 fft_reference: true  # |rfft| of the same windows, probed the same way (D244)
 per_bearing: false  # D265: run-to-failure data only
 runs:
+  - runs/20261202_172343_fei_tfc_sleepeeg
   - runs/20261120_165851_tfc_tfc_sleepeeg
   - runs/20261120_201507_tfjepa_tfc_sleepeeg
   - runs/20261120_130336_ts2vec_tfc_sleepeeg
   - runs/20261120_141703_tstcc_tfc_sleepeeg
+  - runs/20261202_202633_wjepa_tfc_sleepeeg

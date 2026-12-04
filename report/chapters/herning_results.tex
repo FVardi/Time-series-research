@@ -1,0 +1,312 @@
+
+\chapter{Herning lubricant campaign: are AE and UL complementary?}
+\label{ch:herning-complementarity}
+
+% Tables from studies/sensor_complementarity/results/ (CSV files written by the study's scripts; see the study's
+% README.md), read on 2026-12-04. Decisions D309, D316--D330. High Torq 150 at 150 kg is not recorded yet: every number
+% here changes when that run is added (studies/sensor_complementarity/run_all.ps1, D330).
+
+\section{Question and setup}
+
+\section{Random splits}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Random 80/20 splits of the sweeps (split seeds 0--4): test $R^2$ over all test sweeps, mean $\pm$ SD over the five splits, and the paired gap of both sensors over each single sensor (mean; splits with a positive gap).}
+\label{tab:hc-random}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lllccccc}
+\toprule
+Probe & Target & Labels & AE & UL & Both & Both $-$ AE & Both $-$ UL \\
+\midrule
+Ridge & $h_\mathrm{rel}$ & 1\,\% & $0.171 \pm 0.027$ & $-0.011 \pm 0.414$ & $-0.644 \pm 2.175$ & $-0.816$ (4/5) & $-0.633$ (4/5) \\
+ &  & 10\,\% & $0.362 \pm 0.015$ & $0.463 \pm 0.019$ & $0.577 \pm 0.011$ & $+0.215$ (5/5) & $+0.114$ (5/5) \\
+ &  & 100\,\% & $0.382 \pm 0.013$ & $0.482 \pm 0.014$ & $0.601 \pm 0.023$ & $+0.218$ (5/5) & $+0.119$ (5/5) \\
+ & $\ln h_\mathrm{rel}$ & 1\,\% & $0.363 \pm 0.033$ & $-1.093 \pm 3.451$ & $0.449 \pm 0.155$ & $+0.086$ (4/5) & $+1.542$ (4/5) \\
+ &  & 10\,\% & $0.586 \pm 0.005$ & $0.592 \pm 0.096$ & $0.733 \pm 0.057$ & $+0.147$ (5/5) & $+0.141$ (5/5) \\
+ &  & 100\,\% & $0.600 \pm 0.006$ & $0.649 \pm 0.007$ & $0.775 \pm 0.006$ & $+0.175$ (5/5) & $+0.126$ (5/5) \\
+\midrule
+Ridge, log RMS & $h_\mathrm{rel}$ & 1\,\% & $0.172 \pm 0.029$ & $0.096 \pm 0.180$ & $-1.190 \pm 3.385$ & $-1.361$ (4/5) & $-1.286$ (4/5) \\
+ &  & 10\,\% & $0.361 \pm 0.015$ & $0.517 \pm 0.004$ & $0.555 \pm 0.131$ & $+0.194$ (4/5) & $+0.037$ (4/5) \\
+ &  & 100\,\% & $0.382 \pm 0.011$ & $0.527 \pm 0.010$ & $0.631 \pm 0.032$ & $+0.249$ (5/5) & $+0.105$ (5/5) \\
+ & $\ln h_\mathrm{rel}$ & 1\,\% & $0.354 \pm 0.028$ & $-2.050 \pm 5.725$ & $0.349 \pm 0.472$ & $-0.006$ (4/5) & $+2.399$ (4/5) \\
+ &  & 10\,\% & $0.585 \pm 0.005$ & $0.688 \pm 0.092$ & $0.818 \pm 0.003$ & $+0.233$ (5/5) & $+0.130$ (5/5) \\
+ &  & 100\,\% & $0.599 \pm 0.005$ & $0.738 \pm 0.006$ & $0.829 \pm 0.010$ & $+0.230$ (5/5) & $+0.091$ (5/5) \\
+\midrule
+LightGBM & $h_\mathrm{rel}$ & 1\,\% & $0.328 \pm 0.017$ & $0.300 \pm 0.025$ & $0.421 \pm 0.014$ & $+0.094$ (5/5) & $+0.122$ (5/5) \\
+ &  & 10\,\% & $0.756 \pm 0.016$ & $0.681 \pm 0.005$ & $0.833 \pm 0.008$ & $+0.077$ (5/5) & $+0.153$ (5/5) \\
+ &  & 100\,\% & $0.872 \pm 0.010$ & $0.845 \pm 0.005$ & $0.940 \pm 0.003$ & $+0.068$ (5/5) & $+0.096$ (5/5) \\
+ & $\ln h_\mathrm{rel}$ & 1\,\% & $0.554 \pm 0.005$ & $0.590 \pm 0.018$ & $0.702 \pm 0.013$ & $+0.149$ (5/5) & $+0.112$ (5/5) \\
+ &  & 10\,\% & $0.799 \pm 0.006$ & $0.814 \pm 0.005$ & $0.893 \pm 0.002$ & $+0.095$ (5/5) & $+0.079$ (5/5) \\
+ &  & 100\,\% & $0.864 \pm 0.004$ & $0.876 \pm 0.002$ & $0.938 \pm 0.002$ & $+0.074$ (5/5) & $+0.062$ (5/5) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Per oil}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Random splits, 100\,\% labels: test $R^2$ within each oil (against the oil's own mean) and over all test sweeps; mean over the five splits. In brackets: test sweeps per split (mean).}
+\label{tab:hc-oil-r2}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llccccccccc}
+\toprule
+& & \multicolumn{3}{c}{Ridge} & \multicolumn{3}{c}{Ridge, log RMS} & \multicolumn{3}{c}{LightGBM} \\
+Target & Oil & AE & UL & Both & AE & UL & Both & AE & UL & Both \\
+\midrule
+$h_\mathrm{rel}$ & Keratech 22 (2,488) & $-0.050$ & $-0.233$ & $-0.070$ & $-0.143$ & $0.034$ & $0.094$ & $0.730$ & $0.728$ & $0.876$ \\
+ & Foodlube H1 Power 22 (2,458) & $-0.874$ & $-0.962$ & $-0.692$ & $-0.798$ & $-0.915$ & $-0.481$ & $0.521$ & $0.289$ & $0.824$ \\
+ & Foodlube High Torq 150 (1,654) & $0.149$ & $0.360$ & $0.536$ & $0.152$ & $0.408$ & $0.554$ & $0.838$ & $0.808$ & $0.920$ \\
+ & all test sweeps (6,600) & $0.382$ & $0.482$ & $0.601$ & $0.382$ & $0.527$ & $0.631$ & $0.872$ & $0.845$ & $0.940$ \\
+\midrule
+$\ln h_\mathrm{rel}$ & Keratech 22 (2,488) & $0.672$ & $0.678$ & $0.790$ & $0.645$ & $0.771$ & $0.837$ & $0.871$ & $0.889$ & $0.933$ \\
+ & Foodlube H1 Power 22 (2,458) & $0.562$ & $0.579$ & $0.721$ & $0.582$ & $0.650$ & $0.785$ & $0.830$ & $0.840$ & $0.927$ \\
+ & Foodlube High Torq 150 (1,654) & $-0.154$ & $0.076$ & $0.426$ & $-0.147$ & $0.344$ & $0.570$ & $0.656$ & $0.683$ & $0.848$ \\
+ & all test sweeps (6,600) & $0.600$ & $0.649$ & $0.775$ & $0.599$ & $0.738$ & $0.829$ & $0.864$ & $0.876$ & $0.938$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Random splits, 100\,\% labels, both sensors: MAE and mean error (prediction $-$ truth) in $h_\mathrm{rel}$ units for both targets (log-target predictions exponentiated); mean over the five splits.}
+\label{tab:hc-oil-mae}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+& & \multicolumn{2}{c}{Ridge} & \multicolumn{2}{c}{Ridge, log RMS} & \multicolumn{2}{c}{LightGBM} \\
+Target & Oil & MAE & Bias & MAE & Bias & MAE & Bias \\
+\midrule
+$h_\mathrm{rel}$ & Keratech 22 & $0.42$ & $+0.12$ & $0.39$ & $+0.08$ & $0.13$ & $+0.03$ \\
+ & Foodlube H1 Power 22 & $0.47$ & $+0.21$ & $0.44$ & $+0.18$ & $0.13$ & $+0.06$ \\
+ & Foodlube High Torq 150 & $0.81$ & $-0.50$ & $0.79$ & $-0.39$ & $0.36$ & $-0.15$ \\
+ & all test sweeps & $0.54$ & $-0.00$ & $0.51$ & $-0.00$ & $0.19$ & $-0.01$ \\
+\midrule
+$\ln h_\mathrm{rel}$ & Keratech 22 & $0.20$ & $+0.07$ & $0.17$ & $+0.04$ & $0.10$ & $+0.00$ \\
+ & Foodlube H1 Power 22 & $0.21$ & $+0.11$ & $0.18$ & $+0.10$ & $0.09$ & $+0.03$ \\
+ & Foodlube High Torq 150 & $1.00$ & $-0.70$ & $0.87$ & $-0.56$ & $0.49$ & $-0.24$ \\
+ & all test sweeps & $0.40$ & $-0.11$ & $0.35$ & $-0.09$ & $0.19$ & $-0.05$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Information split}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Information split of the test $R^2$ (random splits, 100\,\% labels; mean $\pm$ SD over the five splits). Variance partitioning in $R^2$ units; Gaussian PID with MMI redundancy in bits. Upper block: all test sweeps; lower block: LightGBM within each oil.}
+\label{tab:hc-info}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+& & \multicolumn{4}{c}{Variance partitioning ($R^2$)} & \multicolumn{4}{c}{Gaussian PID (bits)} \\
+Probe & Target / oil & Unique AE & Unique UL & Shared & Unexpl. & Red. & Uniq.\ AE & Uniq.\ UL & Syn. \\
+\midrule
+Ridge & $h_\mathrm{rel}$ & $0.119 \pm 0.013$ & $0.218 \pm 0.025$ & $0.264 \pm 0.013$ & $0.399$ & $0.35$ & $0.00$ & $0.13$ & $0.19$ \\
+ & $\ln h_\mathrm{rel}$ & $0.126 \pm 0.005$ & $0.175 \pm 0.007$ & $0.473 \pm 0.007$ & $0.225$ & $0.66$ & $0.00$ & $0.09$ & $0.32$ \\
+Ridge, log RMS & $h_\mathrm{rel}$ & $0.105 \pm 0.023$ & $0.249 \pm 0.033$ & $0.278 \pm 0.024$ & $0.369$ & $0.35$ & $0.00$ & $0.19$ & $0.18$ \\
+ & $\ln h_\mathrm{rel}$ & $0.091 \pm 0.011$ & $0.230 \pm 0.011$ & $0.508 \pm 0.012$ & $0.171$ & $0.66$ & $0.00$ & $0.31$ & $0.31$ \\
+LightGBM & $h_\mathrm{rel}$ & $0.096 \pm 0.006$ & $0.068 \pm 0.011$ & $0.777 \pm 0.013$ & $0.060$ & $1.34$ & $0.14$ & $0.00$ & $0.55$ \\
+ & $\ln h_\mathrm{rel}$ & $0.062 \pm 0.002$ & $0.074 \pm 0.002$ & $0.802 \pm 0.004$ & $0.062$ & $1.44$ & $0.00$ & $0.07$ & $0.50$ \\
+\midrule
+LightGBM, $h_\mathrm{rel}$ & Keratech 22 & $0.148 \pm 0.030$ & $0.146 \pm 0.024$ & $0.582 \pm 0.041$ & $0.124$ & $0.91$ & $0.04$ & $0.04$ & $0.52$ \\
+LightGBM, $h_\mathrm{rel}$ & Foodlube H1 Power 22 & $0.535 \pm 0.121$ & $0.303 \pm 0.071$ & $-0.014 \pm 0.099$ & $0.176$ & $0.25$ & $0.28$ & $0.00$ & $0.72$ \\
+LightGBM, $h_\mathrm{rel}$ & Foodlube High Torq 150 & $0.113 \pm 0.014$ & $0.082 \pm 0.016$ & $0.726 \pm 0.016$ & $0.080$ & $1.19$ & $0.13$ & $0.00$ & $0.51$ \\
+LightGBM, $\ln h_\mathrm{rel}$ & Keratech 22 & $0.043 \pm 0.005$ & $0.062 \pm 0.005$ & $0.827 \pm 0.007$ & $0.067$ & $1.48$ & $0.00$ & $0.11$ & $0.36$ \\
+LightGBM, $\ln h_\mathrm{rel}$ & Foodlube H1 Power 22 & $0.087 \pm 0.009$ & $0.097 \pm 0.012$ & $0.743 \pm 0.010$ & $0.073$ & $1.26$ & $0.02$ & $0.06$ & $0.55$ \\
+LightGBM, $\ln h_\mathrm{rel}$ & Foodlube High Torq 150 & $0.165 \pm 0.009$ & $0.192 \pm 0.014$ & $0.491 \pm 0.021$ & $0.152$ & $0.77$ & $0.00$ & $0.06$ & $0.53$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Held-out operating conditions}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Held-out operating conditions (D330): test $R^2$ over the pooled predictions of all folds of a scheme (all 33,001 sweeps are predicted once), and the number of folds in which both sensors beat the better single sensor. Temperature: 14 folds, one temperature step each (30 and 100\,$^\circ$C are extrapolation); load: 3 folds, one nominal load each (held-out runs).}
+\label{tab:hc-holdout}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llllcccc}
+\toprule
+Held out & Probe & Target & Labels & AE & UL & Both & Both best \\
+\midrule
+temperature step & Ridge & $h_\mathrm{rel}$ & 1\,\% & $0.135$ & $0.208$ & $0.278$ & 8/14 \\
+ &  &  & 10\,\% & $0.268$ & $0.405$ & $0.489$ & 12/14 \\
+ &  &  & 100\,\% & $0.291$ & $0.386$ & $0.486$ & 12/14 \\
+ &  & $\ln h_\mathrm{rel}$ & 1\,\% & $0.236$ & $-0.127$ & $0.074$ & 12/14 \\
+ &  &  & 10\,\% & $0.539$ & $0.599$ & $0.724$ & 13/14 \\
+ &  &  & 100\,\% & $0.558$ & $0.609$ & $0.748$ & 14/14 \\
+\midrule
+ & LightGBM & $h_\mathrm{rel}$ & 1\,\% & $0.293$ & $0.285$ & $0.411$ & 12/14 \\
+ &  &  & 10\,\% & $0.599$ & $0.565$ & $0.736$ & 14/14 \\
+ &  &  & 100\,\% & $0.703$ & $0.648$ & $0.828$ & 14/14 \\
+ &  & $\ln h_\mathrm{rel}$ & 1\,\% & $0.504$ & $0.557$ & $0.674$ & 14/14 \\
+ &  &  & 10\,\% & $0.741$ & $0.775$ & $0.867$ & 14/14 \\
+ &  &  & 100\,\% & $0.799$ & $0.824$ & $0.911$ & 14/14 \\
+\midrule
+load & Ridge & $h_\mathrm{rel}$ & 1\,\% & $-0.053$ & $0.004$ & $0.024$ & 1/3 \\
+ &  &  & 10\,\% & $-0.200$ & $0.186$ & $0.148$ & 1/3 \\
+ &  &  & 100\,\% & $-0.162$ & $0.240$ & $0.136$ & 1/3 \\
+ &  & $\ln h_\mathrm{rel}$ & 1\,\% & $-0.221$ & $0.196$ & $0.306$ & 2/3 \\
+ &  &  & 10\,\% & $0.289$ & $0.363$ & $0.509$ & 3/3 \\
+ &  &  & 100\,\% & $0.306$ & $0.417$ & $0.523$ & 3/3 \\
+\midrule
+ & LightGBM & $h_\mathrm{rel}$ & 1\,\% & $0.003$ & $-0.194$ & $-0.057$ & 1/3 \\
+ &  &  & 10\,\% & $0.097$ & $-0.200$ & $0.070$ & 1/3 \\
+ &  &  & 100\,\% & $0.036$ & $-0.240$ & $0.131$ & 1/3 \\
+ &  & $\ln h_\mathrm{rel}$ & 1\,\% & $0.233$ & $0.045$ & $0.234$ & 2/3 \\
+ &  &  & 10\,\% & $0.361$ & $0.224$ & $0.412$ & 1/3 \\
+ &  &  & 100\,\% & $0.422$ & $0.263$ & $0.476$ & 1/3 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Unseen temperature steps}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Leave one temperature step out, 100\,\% labels: test $R^2$ of both sensors in each fold, and its gap over the better single sensor.}
+\label{tab:hc-temp-folds}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{rrcccccccc}
+\toprule
+& & \multicolumn{4}{c}{LightGBM} & \multicolumn{4}{c}{Ridge} \\
+& & \multicolumn{2}{c}{$\ln h_\mathrm{rel}$} & \multicolumn{2}{c}{$h_\mathrm{rel}$} & \multicolumn{2}{c}{$\ln h_\mathrm{rel}$} & \multicolumn{2}{c}{$h_\mathrm{rel}$} \\
+$T$ ($^\circ$C) & Sweeps & Both & Gap & Both & Gap & Both & Gap & Both & Gap \\
+\midrule
+30 & 2,360 & $0.637$ & $+0.411$ & $0.612$ & $+0.273$ & $0.265$ & $+0.398$ & $0.202$ & $+0.136$ \\
+40 & 2,360 & $0.873$ & $+0.136$ & $0.856$ & $+0.080$ & $0.588$ & $+0.193$ & $0.459$ & $+0.151$ \\
+45 & 2,361 & $0.876$ & $+0.077$ & $0.837$ & $+0.028$ & $0.709$ & $+0.209$ & $0.523$ & $+0.139$ \\
+50 & 2,360 & $0.908$ & $+0.076$ & $0.896$ & $+0.111$ & $0.737$ & $+0.141$ & $0.571$ & $+0.137$ \\
+55 & 2,359 & $0.924$ & $+0.092$ & $0.905$ & $+0.095$ & $0.764$ & $+0.136$ & $0.601$ & $+0.140$ \\
+60 & 2,360 & $0.909$ & $+0.072$ & $0.880$ & $+0.138$ & $0.738$ & $+0.139$ & $0.574$ & $+0.126$ \\
+65 & 2,360 & $0.920$ & $+0.065$ & $0.900$ & $+0.144$ & $0.722$ & $+0.121$ & $0.547$ & $+0.123$ \\
+70 & 2,360 & $0.910$ & $+0.056$ & $0.884$ & $+0.121$ & $0.747$ & $+0.128$ & $0.522$ & $+0.127$ \\
+75 & 2,360 & $0.919$ & $+0.058$ & $0.867$ & $+0.129$ & $0.755$ & $+0.131$ & $0.430$ & $+0.157$ \\
+80 & 2,360 & $0.925$ & $+0.075$ & $0.872$ & $+0.131$ & $0.766$ & $+0.131$ & $0.270$ & $+0.159$ \\
+85 & 2,361 & $0.921$ & $+0.082$ & $0.855$ & $+0.179$ & $0.737$ & $+0.159$ & $0.047$ & $+0.126$ \\
+90 & 2,360 & $0.910$ & $+0.089$ & $0.818$ & $+0.145$ & $0.700$ & $+0.207$ & $-0.393$ & $-0.014$ \\
+95 & 2,360 & $0.900$ & $+0.108$ & $0.771$ & $+0.159$ & $0.462$ & $+0.055$ & $-4.505$ & $-3.628$ \\
+100 & 2,320 & $0.843$ & $+0.137$ & $0.746$ & $+0.208$ & $0.610$ & $+0.233$ & $-0.379$ & $+0.300$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Unseen loads}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Leave one load out, 100\,\% labels: test $R^2$ per fold (held-out runs; sweeps in brackets), MAE of both sensors in $h_\mathrm{rel}$ units, and the mean error of both sensors on the High Torq sweeps of the fold (none at 150\,kg).}
+\label{tab:hc-load-folds}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lllccccc}
+\toprule
+Held out & Probe & Target & AE & UL & Both & MAE both & Bias High Torq \\
+\midrule
+14 kg (12,375) & Ridge & $h_\mathrm{rel}$ & $-0.046$ & $0.150$ & $0.153$ & $0.87$ & $-1.30$ \\
+ &  & $\ln h_\mathrm{rel}$ & $0.266$ & $0.353$ & $0.464$ & $0.78$ & $-1.35$ \\
+ & LightGBM & $h_\mathrm{rel}$ & $-0.074$ & $0.173$ & $0.289$ & $0.75$ & $-1.17$ \\
+ &  & $\ln h_\mathrm{rel}$ & $0.261$ & $0.400$ & $0.563$ & $0.68$ & $-1.54$ \\
+\midrule
+60 kg (12,376) & Ridge & $h_\mathrm{rel}$ & $0.037$ & $0.412$ & $0.228$ & $0.82$ & $-0.79$ \\
+ &  & $\ln h_\mathrm{rel}$ & $0.452$ & $0.451$ & $0.558$ & $0.60$ & $-0.94$ \\
+ & LightGBM & $h_\mathrm{rel}$ & $0.320$ & $0.171$ & $0.308$ & $0.64$ & $-1.17$ \\
+ &  & $\ln h_\mathrm{rel}$ & $0.525$ & $0.410$ & $0.518$ & $0.63$ & $-1.45$ \\
+\midrule
+150 kg (8,250) & Ridge & $h_\mathrm{rel}$ & $-7.179$ & $-1.826$ & $-3.017$ & $0.71$ & -- \\
+ &  & $\ln h_\mathrm{rel}$ & $-0.234$ & $0.263$ & $0.390$ & $0.30$ & -- \\
+ & LightGBM & $h_\mathrm{rel}$ & $-3.591$ & $-15.782$ & $-6.808$ & $1.06$ & -- \\
+ &  & $\ln h_\mathrm{rel}$ & $0.339$ & $-0.734$ & $-0.047$ & $0.58$ & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Single statistics}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Spearman correlations of the single statistics. Conditions: conditional $\rho$, with all other conditions and the oil held constant (mean over strata, D323); `weakest oil': statistics whose $\rho$ is at least 0.5 in absolute value in every oil (D324). $h_\mathrm{rel}$: marginal $\rho$ over all labelled sweeps.}
+\label{tab:hc-corr}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrrl}
+\toprule
+Condition & Sensor & Stats & $|\rho| \ge 0.8$ & $|\rho| \ge 0.5$ & Weakest oil $\ge 0.5$ & Strongest $\rho$ & Statistic \\
+\midrule
+speed & AE & 70 & 18 & 26 & 23 & $+0.99$ & 62.5-125 kHz rms \\
+ & UL & 84 & 6 & 13 & 12 & $+0.96$ & 1.25-2.5 kHz rms \\
+temperature & AE & 70 & 6 & 15 & 13 & $-0.87$ & broadband 31.25-500 kHz mobility \\
+ & UL & 84 & 0 & 9 & 4 & $+0.62$ & 5-10 kHz shape\_factor \\
+load & AE & 70 & 1 & 21 & 10 & $-0.83$ & 62.5-125 kHz complexity \\
+ & UL & 84 & 2 & 6 & 4 & $+0.91$ & 5-10 kHz mobility \\
+\midrule
+$h_\mathrm{rel}$ (marginal) & AE & 70 & 0 & 0 & -- & $-0.43$ & 125-250 kHz center\_frequency \\
+ & UL & 84 & 0 & 1 & -- & $-0.50$ & broadband 0-20 kHz complexity \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Canonical correlation analysis}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{CCA between the AE and UL statistics (random splits; mean $\pm$ SD over the five splits): canonical correlation on the training and the test sweeps, and Pearson's $r$ of the pair's AE / UL variate with the conditions and $h_\mathrm{rel}$ on the test sweeps. Signs aligned across splits (D329). First eight of 35 pairs.}
+\label{tab:hc-cca}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{rcccccc}
+\toprule
+Pair & $\rho$ train & $\rho$ test & $r$ speed & $r$ temperature & $r$ load & $r$ $h_\mathrm{rel}$ \\
+\midrule
+1 & $0.973 \pm 0.000$ & $0.972 \pm 0.002$ & $+0.85$ / $+0.84$ & $+0.18$ / $+0.14$ & $+0.33$ / $+0.32$ & $+0.06$ / $+0.11$ \\
+2 & $0.883 \pm 0.001$ & $0.883 \pm 0.003$ & $+0.33$ / $+0.33$ & $-0.20$ / $-0.23$ & $-0.45$ / $-0.52$ & $+0.28$ / $+0.30$ \\
+3 & $0.793 \pm 0.000$ & $0.791 \pm 0.005$ & $+0.20$ / $+0.19$ & $+0.24$ / $+0.23$ & $-0.56$ / $-0.64$ & $-0.02$ / $+0.05$ \\
+4 & $0.769 \pm 0.001$ & $0.762 \pm 0.009$ & $-0.15$ / $-0.11$ & $+0.58$ / $+0.56$ & $-0.16$ / $-0.17$ & $-0.13$ / $-0.16$ \\
+5 & $0.617 \pm 0.002$ & $0.604 \pm 0.016$ & $-0.01$ / $+0.00$ & $-0.29$ / $-0.24$ & $-0.03$ / $+0.01$ & $+0.20$ / $+0.18$ \\
+6 & $0.472 \pm 0.003$ & $0.467 \pm 0.014$ & $-0.02$ / $-0.09$ & $+0.19$ / $+0.17$ & $+0.10$ / $+0.14$ & $-0.28$ / $-0.33$ \\
+7 & $0.401 \pm 0.003$ & $0.379 \pm 0.034$ & $-0.10$ / $-0.12$ & $-0.04$ / $-0.05$ & $-0.02$ / $-0.04$ & $-0.09$ / $-0.17$ \\
+8 & $0.380 \pm 0.005$ & $0.377 \pm 0.010$ & $-0.05$ / $-0.00$ & $-0.08$ / $-0.23$ & $-0.05$ / $-0.04$ & $+0.07$ / $+0.07$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{CCA structure coefficients (correlation of each standardised statistic with its sensor's canonical variate, training sweeps; mean over the five splits, SD $\le 0.02$): the four largest per side for the first six pairs. Band in kHz.}
+\label{tab:hc-cca-structure}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llp{0.82\linewidth}}
+\toprule
+Pair & Side & Statistics \\
+\midrule
+1 & AE & broadband 31.25-500 kHz spectral skewness $+0.95$; broadband 31.25-500 kHz center frequency $-0.94$; broadband 31.25-500 kHz spectral kurtosis $+0.94$; broadband 31.25-500 kHz spectral bandwidth $-0.93$ \\
+ & UL & 1.25-2.5 kHz rms $+0.95$; 10-20 kHz rms $+0.92$; 0.625-1.25 kHz rms $+0.89$; 2.5-5 kHz rms $+0.83$ \\
+\midrule
+2 & AE & 31.25-62.5 kHz mobility $+0.79$; 31.25-62.5 kHz center frequency $+0.74$; broadband 31.25-500 kHz complexity $+0.70$; 62.5-125 kHz center frequency $-0.55$ \\
+ & UL & 5-10 kHz mobility $-0.57$; broadband 0-20 kHz complexity $-0.48$; broadband 0-20 kHz rms $+0.48$; 5-10 kHz rms $+0.47$ \\
+\midrule
+3 & AE & 62.5-125 kHz complexity $+0.56$; 62.5-125 kHz mobility $-0.50$; 62.5-125 kHz center frequency $-0.47$; 31.25-62.5 kHz complexity $-0.43$ \\
+ & UL & 5-10 kHz dominant frequency $-0.67$; 2.5-5 kHz complexity $+0.52$; 5-10 kHz mobility $-0.45$; broadband 0-20 kHz crest factor $-0.38$ \\
+\midrule
+4 & AE & 62.5-125 kHz crest factor $+0.57$; 62.5-125 kHz margin factor $+0.55$; broadband 31.25-500 kHz crest factor $+0.55$; broadband 31.25-500 kHz margin factor $+0.54$ \\
+ & UL & broadband 0-20 kHz margin factor $+0.70$; broadband 0-20 kHz shape factor $+0.62$; broadband 0-20 kHz crest factor $+0.61$; 10-20 kHz margin factor $+0.61$ \\
+\midrule
+5 & AE & 31.25-62.5 kHz shape factor $+0.44$; 31.25-62.5 kHz margin factor $+0.44$; 31.25-62.5 kHz kurtosis $+0.41$; 31.25-62.5 kHz crest factor $+0.35$ \\
+ & UL & 1.25-2.5 kHz mobility $-0.50$; 10-20 kHz complexity $-0.47$; 10-20 kHz mobility $-0.29$; 10-20 kHz crest factor $+0.28$ \\
+\midrule
+6 & AE & 250-500 kHz spectral bandwidth $+0.39$; broadband 31.25-500 kHz dominant frequency $+0.32$; broadband 31.25-500 kHz skewness $-0.29$; 125-250 kHz dominant frequency $-0.28$ \\
+ & UL & broadband 0-20 kHz crest factor $-0.31$; broadband 0-20 kHz mobility $+0.28$; broadband 0-20 kHz margin factor $-0.27$; 1.25-2.5 kHz complexity $+0.26$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Summary}

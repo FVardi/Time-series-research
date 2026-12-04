@@ -12,7 +12,10 @@ fft_reference: true  # |rfft| of the same windows, probed the same way (D244)
 per_bearing: false  # D265: run-to-failure data only
 runs:
   - runs/20261201_061716_crt_cinc2017
+  - runs/20261201_103158_fantxent_cinc2017
   - runs/20261130_221923_fei_cinc2017
+  - runs/20261201_085817_series2vec_cinc2017
+  - runs/20261201_104328_sleepgpt_cinc2017
   - runs/20261130_214549_tfc_cinc2017
   - runs/20261130_220349_tfjepa_cinc2017
   - runs/20261130_212421_ts2vec_cinc2017

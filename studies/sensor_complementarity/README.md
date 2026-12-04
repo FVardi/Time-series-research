@@ -1,5 +1,11 @@
 # Sensor complementarity: do AE and UL carry complementary information? (D316-D319)
 
+Held-out conditions (D330, `holdout_pooled.csv`, 100 % labels, LightGBM, ln h_rel / h_rel): unseen temperature
+steps R² both 0.911 / 0.828, UL 0.824 / 0.648, AE 0.799 / 0.703; both is best in all 14 folds (gaps 0.06-0.14
+inside, larger at 30 and 100 C). Unseen loads (= unseen runs) R² both 0.476, AE 0.422, UL 0.263 (ln h_rel); the
+150 kg fold (extrapolation, VG 22 oils only) fails, at 60 kg both = AE, High Torq underpredicted by about 1.4 h_rel
+when one of its two runs is held out.
+
 Status: five splits on 8 runs done for both targets (D318, D320), with per-oil scores. At 100 % labels:
 - h_rel: R² both 0.601 ± 0.023, UL 0.482 ± 0.014, AE 0.382 ± 0.013; gaps both − UL +0.119 ± 0.013, both − AE
   +0.218 ± 0.025, 5 of 5 splits (also at 10 %).
@@ -67,6 +73,21 @@ over whole sweeps after decimation by 4 (`mssp_decimated`, D316): AE 70, UL 84.
    `information_split.py`, which reads it as probe `ridge_log_rms`.
 
        uv run python studies/sensor_complementarity/log_rms_probe.py
+
+7. **Held-out conditions** (D330): `holdout.py` holds out each temperature step (14 folds, across all runs; 30 and
+   100 °C are extrapolation) and each load (14/60/150 kg; load varies between runs, so these are held-out runs), and
+   fits ridge (alpha on folds grouped by temperature step) and LightGBM on AE, UL and both, both targets, all budgets.
+   `results/holdout.csv` (per fold, overall and per oil), `results/holdout_pooled.csv` (pooled over a scheme's folds);
+   prints the pooled R² and the gaps both − AE, both − UL. About half an hour on CPU.
+
+**When a new run arrives** (e.g. High Torq at 150 kg): copy it into `Documents/Data/AU Herning test rig/` and run
+
+    powershell -ExecutionPolicy Bypass -File studies\sensor_complementarity\run_all.ps1
+
+It converts the new file, stops and names the run ID if a slip-ring-connected run is not in
+`configs/datasets/herning_lubricant.yaml` yet (add it there and start again), adds only the new sweeps to the stored
+features (`derive_features.py --update`), and reruns every probe, the information split, the CCA and the hold-outs.
+Then run `correlations.ipynb` by hand.
 
 Notes:
 - The label is a function of speed, temperature, load and oil (D309), so neither the probes nor steps 3-4 can tell

@@ -86,6 +86,20 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D327 | 2026-12-02 | Sensor complementarity: information split (D319) for both probes (ridge, LightGBM), both targets, all splits and budgets, over all test sweeps and within each oil; PID bits for LightGBM read as Gaussian-channel equivalents | Accepted |
 | D328 | 2026-12-02 | Sensor complementarity: a third probe, ridge on the statistics with the RMS statistics log-transformed (power-law scaling), same splits, budgets, targets and per-oil scores (`log_rms_probe.py`); in the information split | Accepted |
 | D329 | 2026-12-02 | Sensor complementarity CCA: structure coefficients (each statistic's correlation with its sensor's canonical variate, training sweeps) and a sign convention for the pairs, aligned across splits to split 0 | Accepted |
+| D330 | 2026-12-02 | Sensor complementarity: held-out temperature steps (14 folds) and held-out loads (3 folds, i.e. runs) for ridge and LightGBM (`holdout.py`); `derive_features.py --update`; `run_all.ps1` recomputes the study when runs arrive | Accepted |
+| D331 | 2026-12-02 | Paper 2 (shared-private JEPA): new study `studies/shared_private`; step 1 a synthetic two-sensor generator (planted shared and private AR(1) factors, linear mixing, white noise) and a linear reference (cross-sensor CCA, then past-future CCA of each sensor's residual) | Accepted |
+| D332 | 2026-12-02 | Shared-private study, step 2: linear two-sensor JEPA (shared block only) on the synthetic data in two variants, EMA teacher and VICReg, differing only in the anti-collapse mechanism (`jepa_shared.py`) | Accepted |
+| D333 | 2026-12-02 | Shared-private study, step 2: a third variant, W-MSE (hard batch whitening, Cholesky), and the energy of the embedding along each CCA direction as a diagnostic | Accepted |
+| D334 | 2026-12-03 | Shared-private study, step 2: a fourth variant, SIGReg (LeJEPA Algorithm 1; the anti-collapse term of D-JEPA), λ 0.05 and 1024 directions | Accepted |
+| D335 | 2026-12-03 | Shared-private study: first test on Herning, a random 10 % of Paper 1's sweeps (same split) as 100 x 1 ms windows of D165 features in the D316 bands; full model (shared + private blocks, masked prediction within a sweep, separation term), VICReg (user) with W-MSE as a switch | Superseded by D336 |
+| D336 | 2026-12-03 | Shared-private study, Herning test: W-MSE as the anti-collapse term (the user meant W-MSE, not VICReg); otherwise as D335; VICReg stays as a switch | Accepted |
+| D337 | 2026-12-03 | Shared-private study, Herning test input: one number per sensor and window, the log energy of the broadband signal (Paper 1's definition), windows of 0.5 ms (200 per sweep); replaces D335's D165 features in octave bands | Accepted |
+| D338 | 2026-12-04 | Shared-private study: synthetic planted-bands test of the learned time-frequency front end; one shared latent (sets the energy of a shared band in both sensors, constant per sweep) and one private latent per sensor (own band), at different frequencies per sensor, white background noise only; K = 4 Gaussian filters per bank initialised at the top four octaves; arms fixed bank / one learnable bank per sensor (A) / two banks per sensor (B); success = filter response in the planted bands + block R² and leakage | Accepted |
+| D339 | 2026-12-04 | Planted-bands test: add a nonlinear leakage probe (R² from a cubic polynomial of s, of the own private latent, and of both, onto each block), evaluation only, to check whether the private blocks hold nonlinear functions of s | Accepted |
+| D340 | 2026-12-04 | Planted-bands test: identity predictor for the private block (context mean of p predicts the target mean directly) instead of a learned linear map, all arms; cross-sensor predictors unchanged | Accepted |
+| D341 | 2026-12-04 | Planted-bands test: separation term = normalised HSIC (Gaussian kernels, median-heuristic bandwidth) between each sensor's c and p, replacing the squared correlation, all arms; weight unchanged | Accepted |
+| D342 | 2026-12-04 | Planted-bands test, decisive test of the learnable front end: layout "many" (shared band + four private bands per sensor, more varying bands than filters) with a stopping rule fixed before the run: keep the learnable front end only if A or B beats the fixed bank on cubic(s) -> c by >= 0.10 in both sensors and has a shared filter >= 0.40 inside the shared band; one variant allowed (front-end lr x10), else drop it | Accepted |
+| D343 | 2026-12-04 | Planted-bands test: rerun layout "many" with seeds 1-4 (a seed sets both the generated data and the training), all arms alike, D342's stopping rule applied per seed | Accepted |
 
 ## Entries
 
@@ -841,3 +855,189 @@ with its sensor's canonical variate (the usual reading of a CCA; raw weights are
 points the same way as split 0's pair of that number (positive inner product of the coefficients).
 **Alternatives:** raw canonical weights; mean |r| over splits; sklearn's svd_flip on the weights.
 **Consequences:** `cca.py` (`results/cca_structure.csv`; `cca_pairs.csv` now with aligned signs).
+
+## D330 — Held-out conditions, and recomputing the study as runs arrive (2026-12-02)
+**Status:** Accepted
+**Context:** All results so far use random splits of sweeps, so every test sweep has training sweeps from the same run
+at almost the same operating point (QUESTIONS.md Q1: such a split is solved by the operating point alone). D56 planned
+a temperature hold-out for Herning, details open. High Torq's 150 kg run is still to come.
+**Decision (user):** (1) leave one temperature step out (all 14 steps in turn, across all runs; 30 and 100 °C are
+extrapolation) and (2) leave one load out (14/60/150 kg; load varies between runs, so held-out runs), for ridge and
+LightGBM on AE, UL and both, both targets, the config's label budgets. (Own choices, from standards) standardisation
+with the training sweeps; ridge alpha on 5 folds grouped by temperature step (as D59's grouping by hold;
+`evaluate.ridge_grouped`); LightGBM defaults (D325); scores per fold and pooled over the folds of a scheme, overall and
+per oil. New runs: `derive_features.py --update` copies stored rows and computes only new captures; `check_runs.py`
+stops while a connected run is missing from the run list; `run_all.ps1` reruns the study.
+**Alternatives:** leave one oil out (High Torq's film range lies far outside the VG 22 oils'); a middle temperature
+block only (QUESTIONS.md Q1).
+**Consequences:** `studies/sensor_complementarity/{holdout,check_runs}.py`, `run_all.ps1`,
+`results/holdout.csv`, `holdout_pooled.csv`; `scripts/derive_features.py`; `tests/test_derive_features_update.py`;
+README.
+
+## D331 — Shared-private study, step 1: synthetic data and linear reference (2026-12-02)
+**Status:** Accepted
+**Context:** Paper 2 is a shared-private JEPA for two synchronous sensors (Project doc
+`claude/paper2-shared-private-jepa-brief.md`); its ladder starts with synthetic data whose shared and private parts are
+known, and the linear solution the method should match.
+**Decision (user):** start the study with that step. (Own choices) shared and private factors as independent AR(1)
+processes (coefficient 0.9, unit variance), 2 shared and 2 private per sensor, 12 channels per sensor with Gaussian
+mixing and white noise (SD 0.5), a linear label using all factors (true shares 0.54 / 0.27 / 0.14 / noise 0.05);
+200 + 50 sequences of 100 steps, split by sequence, seed 0. Reference: CCA between the sensors for the shared block,
+then past-future CCA (Akaike 1975) of each sensor's residual for the private block; least-squares probes.
+**Alternatives:** CCA only (no private reference); a nonlinear generator first (harder to read).
+**Consequences:** `studies/shared_private/` (`synthetic.py`, README); `studies/README.md`.
+
+## D332 — Shared-private study, step 2: EMA and VICReg variants (2026-12-02)
+**Status:** Accepted
+**Context:** Step 2 of the ladder (D331): does a cross-sensor JEPA with the shared block only find the CCA subspace?
+A JEPA needs an anti-collapse mechanism; the EMA teacher is the JEPA standard, whitening matches the linear theory.
+**Decision (user):** run both and compare them. (Own choices) linear encoders to a 2-dimensional block and linear
+predictors in both directions; MSE prediction loss in both variants (TS-JEPA uses L1 on layer-normalised targets,
+which is degenerate in 2 dimensions); AdamW lr 1e-3, weight decay 0.01, 100 epochs, batch 256; EMA momentum schedule
+from TS-JEPA; VICReg terms with the paper's coefficients; RankMe as the collapse measure. Seed 0.
+**Alternatives:** EMA only (the standard); whitening only (the theory's case).
+**Consequences:** `studies/shared_private/jepa_shared.py`, README; `synthetic.py` gets `make_data()` (refactor,
+same output).
+
+## D333 — Shared-private study, step 2: W-MSE variant (2026-12-02)
+**Status:** Accepted
+**Context:** In D332's runs both EMA and VICReg collapsed dimensionally (RankMe about 1 of 2). Hard whitening makes
+the embedding's covariance the identity, so dimensions cannot coincide, and its linear minimiser is the CCA subspace.
+**Decision (user):** add W-MSE (Ermolov et al., ICML 2021) as a third variant, keeping EMA and VICReg. (Own choices)
+whitening of the whole batch with the Cholesky factor of its covariance, + 1e-6 on the diagonal; no L2 normalisation
+after whitening (W-MSE has it; in 2 dimensions it keeps only the angle); same predictors, MSE loss and optimiser as
+the other variants. Diagnostic added for all variants: squared covariance of the embedding with each CCA variate.
+**Alternatives:** replace VICReg by W-MSE; larger embeddings with an expander.
+**Consequences:** `studies/shared_private/jepa_shared.py`, README (results and the analysis of the collapse).
+
+## D334 — Shared-private study, step 2: SIGReg variant (2026-12-03)
+**Status:** Accepted
+**Context:** D-JEPA (arXiv 2611.16639), the closest prior shared-private JEPA, uses SIGReg from LeJEPA as its
+anti-collapse term; step 2 had tested EMA, VICReg and W-MSE (D332, D333).
+**Decision (user):** add SIGReg as a fourth variant. Settings from LeJEPA (arXiv 2511.08544): Algorithm 1 (random
+unit directions resampled every step, Epps-Pulley statistic against N(0, 1) with 17 points on [-5, 5]), loss
+(1 - λ) · prediction + λ · SIGReg with λ = 0.05 and 1024 directions (the paper's recommended starting values), no
+teacher, targets with gradient. (Own choices) SIGReg averaged over the two sensors' embeddings; the characteristic
+function written with cos and sin instead of complex exponentials (same value, about 4x faster on a CPU).
+**Alternatives:** none run; fewer directions would be faster in 2 dimensions but depart from LeJEPA's value.
+**Consequences:** `studies/shared_private/jepa_shared.py`, README.
+
+## D335 — Shared-private study: first test on Herning (2026-12-03)
+**Status:** Superseded by D336
+**Context:** The user wants to see whether the shared-private JEPA works on real data: whether the shared and private
+blocks differ, and how well probes on them predict the relative film thickness (D309). Sweeps are stationary,
+independent recordings, so the private block uses masked prediction within a sweep (user, 3 Dec).
+**Decision (user):** a small subset of Herning; VICReg as the anti-collapse term (cheaper than SIGReg). (Own choices)
+a random 10 % of the training and of the test sweeps of Paper 1's split (D317, seed 0); input per sweep 100 windows
+of 1 ms with D165's four features in each D316 octave band after D316's decimation; per-sensor per-window MLP
+(64-64) to 4 shared + 4 private dimensions (4 = Paper 1's CCA pairs with test rho > 0.7), sweep embedding = mean
+over windows; linear predictors; cross-sensor prediction of the sweep-mean shared blocks; private: a random 70 % of
+a sweep's windows (TS-JEPA's mask ratio) predicted from the other 30 % as means; separation = squared Frobenius
+norm of the c-p correlation matrix (as D-JEPA), weight 1; VICReg terms 25/25/1 on all four blocks; AdamW lr 1e-3,
+weight decay 0.01, batch 256, 100 epochs, seed 0; W-MSE available as a switch (same cost; matched CCA in step 2).
+Evaluation: harness ridge probes at 1/10/100 % labels for film thickness, speed, temperature, load; block
+diagnostics (RankMe, test canonical correlations between blocks); baselines on the same sweeps.
+**Alternatives:** all sweeps (longer feature extraction); D316's windowed RMS only (fewer features); W-MSE or SIGReg
+as the default.
+**Consequences:** `studies/shared_private/herning_features.py`, `jepa_herning.py`, README;
+`data/derived/herning_lubricant/shared_private_subset.npz`.
+
+## D336 — Shared-private study, Herning test with W-MSE (2026-12-03)
+**Status:** Accepted
+**Context:** D335 took VICReg as the anti-collapse term; the user meant W-MSE, the cheap variant that matched the
+linear reference in step 2 (D333), where VICReg collapsed on small blocks (D332).
+**Decision (user):** W-MSE as the default anti-collapse term of the Herning test; everything else as D335. VICReg
+stays available as a switch (`jepa_herning.py vicreg`).
+**Alternatives:** VICReg (D335); SIGReg (matched too, but about 50 times slower in step 2).
+**Consequences:** `studies/shared_private/jepa_herning.py` (default variant), README.
+
+## D337 — Shared-private study, Herning input: broadband log energy in 0.5 ms windows (2026-12-03)
+**Status:** Accepted
+**Context:** D335 used D165's four features in each D316 octave band per 1 ms window, chosen by Claude without asking.
+**Decision (user):** start simple: per sensor and window only the log energy (natural log of the mean square) of the
+broadband signal, windows of 0.5 ms. (Standard) broadband as Paper 1 defines it after its decimation by 4 (D316): AE
+band-passed to 31.25-500 kHz, UL low-passed to 20 kHz, filtered over the whole sweep; 625 samples per window, 200
+windows per 0.1 s sweep. Everything else as D335/D336.
+**Alternatives:** D165's four features per octave band (D335); log RMS per octave band (D316's plan).
+**Consequences:** `studies/shared_private/herning_features.py`, `jepa_herning.py` (docstrings, baseline name),
+README; the derived file is rewritten by the next run of herning_features.py.
+
+## D338 — Shared-private study: synthetic planted-bands test (2026-12-04)
+**Status:** Accepted
+**Context:** Paper 2's core claim for the learned time-frequency front end (version B: a shared-path and a private-path
+filter bank per sensor) is that the banks move to where shared and private information lie; test it on data where
+these frequencies are planted, before Herning.
+**Decision (user):** shared information at sweep level (a latent s sets the energy of a shared band in both sensors,
+constant within a sweep); one shared latent and one private latent per sensor, one band each, the shared band at
+different frequencies in AE and UL; white background noise only; K = 4 filters per bank, initialised log-spaced
+(top four octaves, as Paper 1's octave bands); success = filter response inside the planted bands plus block R²
+(c -> s, p -> own private latent) and leakage (p -> s, c -> private latent), against a fixed bank and version A.
+Own choices (in `planted_bands.py`): band positions AE 0.15/0.40, UL 0.25/0.08 of Nyquist, constant-Q FWHM 0.2;
+Gaussian-in-frequency filters on window periodograms; block sizes 1; losses and training as D336.
+**Alternatives:** window-level shared modulation (needs a window-level L_cross) or both; two latents per kind; tones,
+coloured noise or trap variants; K = 8 or random initialisation; filter centres only or block R² only as criterion.
+**Consequences:** new `studies/shared_private/planted_bands.py`; README section.
+
+## D339 — Planted-bands test: nonlinear leakage probe (2026-12-04)
+**Status:** Accepted
+**Context:** First D338 run: UL's private latent is lost in every arm (p_UL -> b R² ≈ 0) and B's private banks drift
+towards the shared bands. Hypothesis: L_sep and the linear leakage R² only see linear correlation, so p may hold a
+nonlinear function of s (e.g. s^2), rewarded by masked prediction because it is constant within a sweep.
+**Decision (user):** check the hypothesis before changing the method: add a nonlinear leakage probe to the evaluation.
+Own choice: least squares from a cubic polynomial (x, x^2, x^3) of s, of the own private latent, and of both
+(additive), onto each block; test R².
+**Alternatives:** larger front-end learning rate or longer training (all arms alike); a nonlinear separation term
+(e.g. HSIC), a method change, deferred until the cause is known.
+**Consequences:** `planted_bands.py` evaluation and docstring; generator, model and training unchanged.
+
+## D340 — Planted-bands test: identity private predictor (2026-12-04)
+**Status:** Accepted
+**Context:** D339 run and debugging: UL's private block holds no sweep information in any arm. The learned linear
+private predictor started negative for UL (-0.99, -0.99, -0.49); since the context and target means of p from the
+same sweep always correlate positively, a negative weight pushes the encoder to remove sweep information, and
+training sticks at weight 0, no sweep information (study README).
+**Decision (user):** identity predictor for the private block in all arms: loss MSE of the standardised context and
+target means, 2 - 2 corr. Cross-sensor predictors stay learned (different encoders can flip sign).
+**Alternatives:** learned predictor initialised at +1 (can still drift negative); check seeds 0-4 first.
+**Consequences:** `planted_bands.py` (Model.priv, docstring). `jepa_herning.py` (D335-D337) still has the learned
+private predictor (4 x 4); not changed.
+
+## D341 — Planted-bands test: HSIC separation (2026-12-04)
+**Status:** Accepted
+**Context:** D340 run: UL's private block holds s (cubic R² 0.94-0.97) instead of b, as functions of s that are
+linearly uncorrelated with c (fixed/A: p linear and c nonlinear in s; B: the reverse); the squared-correlation L_sep
+cannot see this.
+**Decision (user):** HSIC as the separation term. Own choices: normalised HSIC (HSIC(K, L) / sqrt(HSIC(K, K)
+HSIC(L, L))) with Gaussian kernels on the batch-standardised blocks, bandwidth by the median heuristic (Gretton et
+al.), replacing the squared correlation (its linear-kernel special case), weight SEP = 1 unchanged, all arms.
+**Alternatives:** condition the private prediction on a stop-gradient c (D-JEPA); larger private block.
+**Consequences:** `planted_bands.py` computes its own loss (W-MSE branch of `jepa_herning.py` with the identity
+private predictor and HSIC); `jepa_herning.py` unchanged.
+
+## D342 — Planted-bands test: decisive test of the learnable front end (2026-12-04)
+**Status:** Accepted
+**Context:** D341 run: blocks separate in every arm, but the fixed octave bank already separates the two latents per
+sensor, so learnable filters cannot show a benefit; same-octave bands do not change that (generator check, README).
+The user asked whether the direction is worth pursuing; agreed: one decisive test with a stopping rule set beforehand.
+**Decision (user):** layout "many": per sensor the shared band (AE 0.15, UL 0.25) and four private bands with
+independent latents (AE 0.12, 0.19, 0.30, 0.45; UL 0.08, 0.20, 0.31, 0.55; own choice of positions), so more bands
+vary than there are filters (generator check: s from the octave filters R² 0.22-0.35, from one matched filter about
+0.70). Everything else as D338-D341; `planted_bands.py many`, layout "two" unchanged.
+Stopping rule (set before the run; numbers own choice): keep the learnable front end if one learnable arm (A or B)
+has, in both sensors, (1) R² cubic(s) -> c at least 0.10 above the fixed arm and (2) a shared-path filter (B: shared
+bank; A: its bank) with >= 0.40 of its response inside the shared band (octave start: at most 0.20). If not, one
+variant: front-end learning rate x10 for A and B, same rule; if still not met, drop the learnable front end from
+Paper 2 and continue with fixed bands (the brief's fallback). B vs A is reported, not part of the rule.
+**Alternatives:** same-octave layout (does not defeat the fixed bank); stop the direction now.
+**Consequences:** `planted_bands.py` (LAYOUTS, command-line layout, several private latents in generator and
+evaluation); results `results/planted_bands_many*.csv`.
+
+## D343 — Planted-bands test: seeds 1-4 for the decisive layout (2026-12-04)
+**Status:** Accepted
+**Context:** D342's stopping rule was met by A with seed 0 only; B did not beat A. The user raised robustness.
+**Decision (user):** rerun layout "many" with seeds 1-4, all arms (fixed, A, B) alike. Own choice: one seed sets
+both the generated data and the training (initialisation, batches, masks). D342's rule is applied per seed and
+reported as the number of seeds that pass, per arm.
+**Alternatives:** seeds for the training only (same data); attribution in A or the Herning test first.
+**Consequences:** `planted_bands.py` takes the seed as a second argument; results
+`results/planted_bands_many_seed<k>*.csv`; seed 0 keeps its file names.
