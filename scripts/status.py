@@ -73,10 +73,12 @@ def run_folders():
             found.setdefault(name, []).append({"folder": f"runs/{entry}", "date": date, "done": done})
         else:  # Paderborn combination: count it towards the config's combined run
             found.setdefault(name + "#c", []).append({"folder": f"runs/{entry}", "date": date, "done": done})
-    for path in sorted(glob.glob("runs/*_combinations.csv"), reverse=True):
+    for path in sorted(glob.glob("runs/*_combinations.csv")):  # oldest first: each goes in front, so the newest ends first
         m = re.match(r"^(\d{8})_\d{6}_(.+)_combinations\.csv$", os.path.basename(path))
         date = f"{m.group(1)[:4]}-{m.group(1)[4:6]}-{m.group(1)[6:]}"
-        found.setdefault(m.group(2), []).insert(0, {"folder": path.replace(os.sep, "/"), "date": date, "done": True})
+        # D300: Paderborn at 32 kHz from 2026-11-26; earlier (64 kHz) tables do not count as finished (as queue_subset.ps1)
+        done = not (m.group(2).endswith("_paderborn") and m.group(1) < "20261126")
+        found.setdefault(m.group(2), []).insert(0, {"folder": path.replace(os.sep, "/"), "date": date, "done": done})
     return found
 
 
@@ -92,6 +94,9 @@ def state(name, found):
     if parts:  # Paderborn combinations started, table not written yet
         n = len({re.search(r"_c(\d+)$", r["folder"]).group(1) for r in parts if r["done"]})
         return f"◐ {n}/10", parts[0]["date"], parts[0]["folder"]
+    newest_table = (found.get(name) or [{}])[0].get("folder", "").endswith("_combinations.csv")
+    if newest_table:  # only a Paderborn table from before D300 (64 kHz)
+        return "✗ 64 kHz", found[name][0]["date"], found[name][0]["folder"]
     started = found.get(name, [])
     if started:  # folder without results: encoded but not evaluated, or running, stopped or failed
         encoded = glob.glob(os.path.join(started[0]["folder"], "seed_*", "Z_test.npy"))
@@ -212,7 +217,7 @@ def main():
         "",
         "✓ finished (date of the newest finished run) · ◐ not evaluated: encoded, `evaluate.py` not run yet ·",
         "◐ started, nothing stored yet (running, stopped or failed; Paderborn: combinations finished of 10) ·",
-        "○ config ready, not run · – no config.",
+        "○ config ready, not run · – no config · ✗ 64 kHz: Paderborn only at 64 kHz, to redo at 32 kHz (D300).",
         "✓ (compare): the run named in `configs/compare/<dataset>.yaml` (D203).",
         "",
         *progress,

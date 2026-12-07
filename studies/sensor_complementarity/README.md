@@ -42,7 +42,8 @@ over whole sweeps after decimation by 4 (`mssp_decimated`, D316): AE 70, UL 84.
 4. **Correlations** (D317, D321): `correlations.ipynb`, Spearman's ρ of every statistic with speed, temperature, load
    and the relative film thickness, over all the study's labelled sweeps (`results/correlations.csv`); and the
    conditional ρ with each of speed, temperature and load while all the others and the oil are held constant
-   (D322, D323; `results/conditional_correlations.csv`); per oil, with the share of strata agreeing in sign
+   (D322, D323; `results/conditional_correlations.csv`), and for oil the Kruskal-Wallis ε² within strata of fixed
+   speed, temperature and load (D345; column `oil_epsilon2`); per oil, with the share of strata agreeing in sign
    (D324; `results/conditional_by_oil.csv`). For looking only. Clear outputs before committing (D100).
 
 3. **Information split** (D319, D327): `information_split.py`, after `run_splits.ps1` and `lightgbm_probe.py`. From

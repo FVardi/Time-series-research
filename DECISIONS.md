@@ -100,6 +100,9 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D341 | 2026-12-04 | Planted-bands test: separation term = normalised HSIC (Gaussian kernels, median-heuristic bandwidth) between each sensor's c and p, replacing the squared correlation, all arms; weight unchanged | Accepted |
 | D342 | 2026-12-04 | Planted-bands test, decisive test of the learnable front end: layout "many" (shared band + four private bands per sensor, more varying bands than filters) with a stopping rule fixed before the run: keep the learnable front end only if A or B beats the fixed bank on cubic(s) -> c by >= 0.10 in both sensors and has a shared filter >= 0.40 inside the shared band; one variant allowed (front-end lr x10), else drop it | Accepted |
 | D343 | 2026-12-04 | Planted-bands test: rerun layout "many" with seeds 1-4 (a seed sets both the generated data and the training), all arms alike, D342's stopping rule applied per seed | Accepted |
+| D344 | 2026-12-07 | Spectral probe: a ridge fit whose exact solution does not fit in memory (sklearn's SVD fallback at a tiny alpha) is solved with solver 'lsqr' instead, printed; Paderborn config on the 32 kHz runs (D300) | Accepted |
+| D345 | 2026-12-07 | Sensor complementarity: oil as a fourth condition, Kruskal-Wallis ε² of each statistic across the oils within strata of fixed speed, temperature and load; runs assumed not to degrade the bearing | Accepted |
+| D346 | 2026-12-07 | Paper 2 direction: performance over front-end interpretability; learnable filters dropped from the method (ablation at most); fixed physics-based front end in physical units with dataset metadata (constant-Q bands, a few fixed window lengths, log power + kurtosis per band and window); method = shared-private JEPA with identity private predictor and HSIC; next a Herning check without SSL | Accepted |
 
 ## Entries
 
@@ -1041,3 +1044,47 @@ reported as the number of seeds that pass, per arm.
 **Alternatives:** seeds for the training only (same data); attribution in A or the Herning test first.
 **Consequences:** `planted_bands.py` takes the seed as a second argument; results
 `results/planted_bands_many_seed<k>*.csv`; seed 0 keeps its file names.
+
+## D344 — Spectral probe: memory fallback for ridge; Paderborn at 32 kHz (2026-12-07)
+**Status:** Accepted
+**Context:** The D307 rerun stopped on SleepEEG x W-JEPA at 100 %: at a tiny alpha sklearn's ridge falls back to an
+exact SVD of the standardised Z (296,844 x 3,840, 8.5 GB) and ran out of memory. Paderborn failed because its config
+listed the 64 kHz runs, which no longer exist (D300).
+**Decision (user asked for the runs; the fallback is own choice):** a ridge fit that raises MemoryError is solved with
+solver 'lsqr' (sklearn defaults), the same ridge problem solved iteratively; printed when it happens. Every other fit
+is unchanged. The Paderborn config lists the 32 kHz standard runs of the benchmark subset (10 methods x 10
+combinations; CRT not on Paderborn, D293); MiniRocket added when its 32 kHz runs have finished.
+**Alternatives:** leave out the alphas that do not fit (changes the grid); one eigendecomposition per fold for all
+alphas (faster, exact, but a rewrite of the probe).
+**Consequences:** `probe_spectral.fit_ridge`; `configs/paderborn.yaml`. The 64 kHz Paderborn results (2026-11-27)
+are replaced by the rerun.
+
+## D345 — Conditional effect of oil in the complementarity study (2026-12-07)
+**Status:** Accepted
+**Context:** D323 gives each statistic's conditional ρ with speed, temperature and load; oil was missing. Oil is
+categorical, so Spearman's ρ does not apply.
+**Decision (user):** oil as a fourth condition: within strata of one speed setpoint, temperature setpoint and load, the
+Kruskal-Wallis H across the oils as the rank effect size ε² = H/(n − 1) (Tomczak & Tomczak 2014; η² on ranks, comparable
+to ρ² of the other conditions); weighted mean over strata as D323. A stratum holds one run per oil, so ε² compares runs;
+the runs are taken not to degrade the bearing (user). (Own choices) strata as D323 (at least 10 sweeps, at least two
+oils); ties and tie correction as `scipy.stats.kruskal`.
+**Alternatives:** η² on the raw values (not rank-based, unlike the other conditions); no oil condition.
+**Consequences:** `correlations.ipynb` (new cells after the conditional ρ); `results/conditional_correlations.csv`
+gains the column `oil_epsilon2`.
+
+## D346 — Paper 2 direction: fixed physics-based front end (2026-12-07)
+**Status:** Accepted
+**Context:** Planted-bands seeds (D343): learnable filters beat coarse fixed octaves on the shared block in 5/5 seeds
+but localise on the shared band in 1/5; before a flexible network, filters only move as far as a bottleneck forces
+them and solutions are not unique (duplicates, cancelling combinations). Discussion 4-7 Dec (Project brief).
+**Decision (user):** the goal is performance on this type of data, not front-end interpretability. Learnable filters
+are dropped from the method (at most an ablation; window length and bands never learned together). The front end is
+fixed and physics-based, in physical units (Hz, seconds) with dataset metadata supplied (sampling rate, valid band
+per sensor, UL heterodyne frequency, speed): constant-Q bands over each sensor's valid band, a few fixed window
+lengths, log power and kurtosis per band and window. The method is the shared-private JEPA with the identity private
+predictor (D340) and HSIC (D341); further blocks (window-level shared, periodic) only if the data show such structure.
+Next: a Herning check without SSL of which bands, window lengths and statistics carry film-thickness information
+(within oils) and whether AE and UL co-vary at window level.
+**Alternatives:** learnable filter bank (D338-D343); learnable partition or time scales; full spectrum with sparse
+gates.
+**Consequences:** Project brief updated; check design (band grid, window lengths, statistics) asked one at a time.

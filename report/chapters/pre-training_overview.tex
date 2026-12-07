@@ -1,24 +1,90 @@
 \chapter{Pre-training overview}
 
-% Standard pretraining runs (D239: configs/<method>_<dataset>.yaml, seed 0), from the progress table in STATUS.md
-% (scripts/status.py, 2026-11-18).
+% Standard pretraining runs (D239: configs/<method>_<dataset>.yaml, seed 0; FordA: configs/compare/forda.yaml, D203),
+% from configs/ and runs/ on 2026-12-07, by the same rules as scripts/status.py. Before: STATUS.md of 2026-11-18.
 
 \begin{table}[ht]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccccccccc}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccccccccccc}
 \toprule
-dataset & TS2Vec & T-Loss & TS-TCC & TS-JEPA & PatchTST & TF-C & TF-JEPA & SimMTM & FreRA \\
+dataset & \rotatebox{90}{TS2Vec} & \rotatebox{90}{T-Loss} & \rotatebox{90}{TS-TCC} & \rotatebox{90}{TS-JEPA} & \rotatebox{90}{PatchTST} & \rotatebox{90}{TF-C} & \rotatebox{90}{TF-JEPA} & \rotatebox{90}{FEI} & \rotatebox{90}{W-JEPA} & \rotatebox{90}{TS-MTM} & \rotatebox{90}{CRT} & \rotatebox{90}{Series2Vec} & \rotatebox{90}{FA-NT-Xent} & \rotatebox{90}{SleepGPT} & \rotatebox{90}{SimMTM} & \rotatebox{90}{FreRA} \\
 \midrule
-CWRU &  &  &  &  &  & \checkmark &  &  &  \\
-FordA & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-Herning & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-HUST & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & \checkmark & \checkmark \\
-Paderborn & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & \checkmark &  \\
-XJTU-SY (RUL) &  &  &  &  &  &  & -- &  & -- \\
-XJTU-SY (stage) &  &  &  &  &  &  & -- &  & -- \\
+ACSF1 & \checkmark &  & \checkmark &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  \\
+BasicMotions & \checkmark &  & \checkmark &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  \\
+CinC 2017 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+CWRU & \checkmark &  & \checkmark &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  \\
+Epilepsy & \checkmark &  & \checkmark &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  \\
+Epilepsy (TF-C) & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+FordA & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+FordB & \checkmark &  & \checkmark &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  \\
+Herning & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- & -- & -- & -- & -- & -- & \checkmark & \checkmark \\
+HUST & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+Paderborn & \checkmark & $\ast$ & \checkmark & $\ast$ & $\ast$ & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark & \checkmark & \checkmark & $\ast$ &  \\
+Phoneme & \checkmark &  & \checkmark &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  \\
+RefrigerationDevices & \checkmark &  & \checkmark &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  \\
+SleepEEG (TF-C) & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+UCI-HAR & \checkmark &  & \checkmark &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  \\
+UWaveGestureLibrary & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+XJTU-SY (RUL) &  &  &  &  &  &  & -- & -- & -- & -- & -- & -- & -- & -- &  & -- \\
+XJTU-SY (stage) &  &  &  &  &  &  & -- & -- & -- & -- & -- & -- & -- & -- &  & -- \\
 \bottomrule
 \end{tabular}
-\caption{Standard pretraining runs (seed 0) per dataset and SSL method, as of 2026-11-18. \checkmark\ run and evaluated; ($\circ$) started, not evaluated; empty: config ready, not run; -- no config. Paderborn: all 10 train/test combinations.}
+\caption{Standard pretraining runs (seed 0) on the benchmark subset (D276) and the earlier bearing datasets, as of 2026-12-07. \checkmark\ run and evaluated; empty: config ready, not run; -- no config; $\times$ not run by decision (skip list in \texttt{scripts/queue\_subset.ps1}: D293 memory, D299 too short or too few series, D301); $\ast$ run only at 64 kHz (D222), replaced by D300. Paderborn: all 10 train/test combinations at 32 kHz. Speech Commands (D308) and TF-C ECG (D298) are no longer in the benchmark.}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccccccccccc}
+\toprule
+dataset & \rotatebox{90}{TS2Vec} & \rotatebox{90}{T-Loss} & \rotatebox{90}{TS-TCC} & \rotatebox{90}{TS-JEPA} & \rotatebox{90}{PatchTST} & \rotatebox{90}{TF-C} & \rotatebox{90}{TF-JEPA} & \rotatebox{90}{FEI} & \rotatebox{90}{W-JEPA} & \rotatebox{90}{TS-MTM} & \rotatebox{90}{CRT} & \rotatebox{90}{Series2Vec} & \rotatebox{90}{FA-NT-Xent} & \rotatebox{90}{SleepGPT} & \rotatebox{90}{SimMTM} & \rotatebox{90}{FreRA} \\
+\midrule
+ArticularyWordRecognition & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+AtrialFibrillation & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark & -- & -- \\
+CinCECGTorso & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+Computers & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+Cricket & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+Earthquakes & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+ECG200 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+ECGFiveDays & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+ElectricDevices & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+EOGHorizontalSignal & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+ERing & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+FingerMovements & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark & \checkmark & \checkmark & -- & -- \\
+FreezerRegularTrain & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+GunPoint & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+GunPointAgeSpan & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+HandMovementDirection & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+Haptics & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+HouseTwenty & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+InlineSkate & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+InsectEPGRegularTrain & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+LargeKitchenAppliances & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+Libras & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark & \checkmark & \checkmark & -- & -- \\
+Lightning2 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+Lightning7 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+MoteStrain & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark & -- & -- \\
+NATOPS & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark & \checkmark & \checkmark & -- & -- \\
+NonInvasiveFetalECGThorax1 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+PowerCons & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+RacketSports & \checkmark & -- & $\times$ & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark & \checkmark & \checkmark & -- & -- \\
+ScreenType & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+SelfRegulationSCP1 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+SelfRegulationSCP2 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+SmallKitchenAppliances & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+SonyAIBORobotSurface1 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark & -- & -- \\
+SonyAIBORobotSurface2 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+StarLightCurves & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+ToeSegmentation1 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+ToeSegmentation2 & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+Trace & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+TwoLeadECG & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+Wafer & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+Worms & \checkmark & -- & \checkmark & -- & -- & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Standard pretraining runs (seed 0) on the 42 UCR/UEA datasets added in D299, as of 2026-12-07. \checkmark\ run and evaluated; empty: config ready, not run; -- no config; $\times$ not run by decision (skip list in \texttt{scripts/queue\_subset.ps1}: D293 memory, D299 too short or too few series, D301).}
 \end{table}

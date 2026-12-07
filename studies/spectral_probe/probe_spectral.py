@@ -205,6 +205,18 @@ def cv_folds(n, groups, study, seed):
     return list(KFold(n_splits=study["cv_folds"], shuffle=True, random_state=seed).split(np.zeros(n)))
 
 
+def fit_ridge(Z, Y, alpha):
+    """StandardScaler + Ridge, as harness/evaluate.ridge. At a tiny alpha the system can be near-singular, and
+    sklearn then falls back to an exact SVD of the whole standardised Z; on very many windows with wide Z that does
+    not fit in memory (SleepEEG x W-JEPA: 296,844 x 3,840, 8.5 GB). Only then the same ridge problem is solved
+    iteratively (solver 'lsqr', sklearn defaults), and this is printed (D344). Every other fit is unchanged."""
+    try:
+        return make_pipeline(StandardScaler(), Ridge(alpha=alpha)).fit(Z, Y)
+    except MemoryError:
+        print(f"    alpha {alpha:g}: the exact solution does not fit in memory; solved with lsqr (D344)", flush=True)
+        return make_pipeline(StandardScaler(), Ridge(alpha=alpha, solver="lsqr")).fit(Z, Y)
+
+
 def ridge_per_target(Z, Y, Z_test, folds, alphas):
     """A ridge probe for every column of Y, each with its own alpha; returns the alphas and the test predictions.
 
@@ -214,13 +226,13 @@ def ridge_per_target(Z, Y, Z_test, folds, alphas):
     cv = np.zeros((len(alphas), Y.shape[1]))  # mean validation R² per alpha and target
     for a, alpha in enumerate(alphas):
         for tr, va in folds:
-            model = make_pipeline(StandardScaler(), Ridge(alpha=alpha)).fit(Z[tr], Y[tr])
+            model = fit_ridge(Z[tr], Y[tr], alpha)
             cv[a] += r2_score(Y[va], model.predict(Z[va]), multioutput="raw_values") / len(folds)
     best = cv.argmax(axis=0)  # first maximum per target
     pred = np.empty((len(Z_test), Y.shape[1]))
     for a in np.unique(best):  # refit on all labelled windows, once per chosen alpha
         cols = best == a
-        model = make_pipeline(StandardScaler(), Ridge(alpha=alphas[a])).fit(Z, Y[:, cols])
+        model = fit_ridge(Z, Y[:, cols], alphas[a])
         pred[:, cols] = model.predict(Z_test).reshape(len(Z_test), -1)
     return np.asarray(alphas)[best], pred
 

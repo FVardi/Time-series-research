@@ -2,7 +2,11 @@
 \chapter{Main results SSL methods}
 
 % Results of the standard runs (D239: configs/<method>_<dataset>.yaml, seed 0), copied from the run
-% folders listed in STATUS.md on 2026-11-17. Main probe per dataset; floor = probe that ignores the features.
+% folders listed in STATUS.md on 2026-11-17; on 2026-12-07 the methods added since (TF-JEPA on HUST, FEI, W-JEPA,
+% TS-MTM, CRT, Series2Vec, FA-NT-Xent, SleepGPT; CWRU: all but TF-C) and Paderborn at 32 kHz (D300) were added from
+% the latest finished run of each config. Main probe per dataset; floor = probe that ignores the features.
+% The sections 'Further benchmark datasets' and 'UCR/UEA datasets added in D299' were added on 2026-12-07 in the
+% same way (latest finished run of each standard config, seed 0, logreg; budgets as in each dataset's config).
 % Upper block: SSL methods; lower block: baselines. Run = date stamp of the folder in runs/.
 
 \section{CWRU}
@@ -13,7 +17,20 @@
 method & \multicolumn{2}{c}{label budget} & run \\
  & 10\,\% & 100\,\% & \\
 \midrule
+TS2Vec & 0.934 & 0.987 & \texttt{\footnotesize 20261120\_113634} \\
+TS-TCC & 0.898 & 0.956 & \texttt{\footnotesize 20261120\_113732} \\
 TF-C & 0.987 & 0.996 & \texttt{\footnotesize 20261105\_153432} \\
+TF-JEPA & 0.956 & 1.000 & \texttt{\footnotesize 20261120\_113810} \\
+FEI & 0.885 & 0.951 & \texttt{\footnotesize 20261124\_165124} \\
+W-JEPA & 0.907 & 0.951 & \texttt{\footnotesize 20261124\_165837} \\
+TS-MTM & 0.867 & 0.934 & \texttt{\footnotesize 20261124\_172651} \\
+CRT & 0.819 & 0.965 & \texttt{\footnotesize 20261125\_122939} \\
+Series2Vec & 0.951 & 1.000 & \texttt{\footnotesize 20261125\_134134} \\
+FA-NT-Xent & 0.920 & 0.982 & \texttt{\footnotesize 20261125\_123725} \\
+SleepGPT & 1.000 & 1.000 & \texttt{\footnotesize 20261125\_123904} \\
+\midrule
+$|$FFT$|$ & 1.000 & 1.000 & \texttt{\footnotesize 20261120\_231538} \\
+MiniRocket & 0.969 & 1.000 & \texttt{\footnotesize 20261120\_231557} \\
 \midrule
 floor & 0.106 & 0.102 & \\
 \bottomrule
@@ -38,6 +55,13 @@ TF-C & 0.889 & 0.900 & 0.914 & \texttt{\footnotesize 20261027\_144405} \\
 TF-JEPA & 0.827 & 0.860 & 0.908 & \texttt{\footnotesize 20261027\_153543} \\
 SimMTM & 0.581 & 0.809 & 0.896 & \texttt{\footnotesize 20261027\_153657} \\
 FreRA & 0.630 & 0.864 & 0.923 & \texttt{\footnotesize 20261027\_153909} \\
+FEI & 0.709 & 0.786 & 0.841 & \texttt{\footnotesize 20261124\_175845} \\
+W-JEPA & 0.628 & 0.819 & 0.856 & \texttt{\footnotesize 20261126\_105232} \\
+TS-MTM & 0.568 & 0.620 & 0.633 & \texttt{\footnotesize 20261126\_105731} \\
+CRT & 0.745 & 0.830 & 0.877 & \texttt{\footnotesize 20261126\_110438} \\
+Series2Vec & 0.570 & 0.770 & 0.896 & \texttt{\footnotesize 20261126\_110813} \\
+FA-NT-Xent & 0.728 & 0.836 & 0.873 & \texttt{\footnotesize 20261126\_111259} \\
+SleepGPT & 0.892 & 0.933 & 0.952 & \texttt{\footnotesize 20261126\_111403} \\
 \midrule
 $|$FFT$|$ & 0.817 & 0.937 & 0.939 & \texttt{\footnotesize 20261020\_144122} \\
 catch22 & 0.783 & 0.819 & 0.843 & \texttt{\footnotesize 20261020\_144235} \\
@@ -90,8 +114,16 @@ TS-TCC & 0.721 & 0.922 & 0.979 & \texttt{\footnotesize 20261110\_165216} \\
 TS-JEPA & 0.441 & 0.650 & 0.727 & \texttt{\footnotesize 20261111\_065149} \\
 PatchTST & 0.279 & 0.409 & 0.458 & \texttt{\footnotesize 20261110\_171649} \\
 TF-C & 0.936 & 0.985 & 0.997 & \texttt{\footnotesize 20261105\_150730} \\
+TF-JEPA & 0.404 & 0.497 & 0.539 & \texttt{\footnotesize 20261120\_125139} \\
 SimMTM & 0.505 & 0.679 & 0.893 & \texttt{\footnotesize 20261110\_165941} \\
 FreRA & 0.455 & 0.699 & 0.942 & \texttt{\footnotesize 20261110\_173118} \\
+FEI & 0.724 & 0.940 & 0.981 & \texttt{\footnotesize 20261130\_145739} \\
+W-JEPA & 0.717 & 0.856 & 0.937 & \texttt{\footnotesize 20261130\_154501} \\
+TS-MTM & 0.151 & 0.144 & 0.157 & \texttt{\footnotesize 20261130\_175123} \\
+CRT & 0.888 & 0.979 & 0.994 & \texttt{\footnotesize 20261130\_184056} \\
+Series2Vec & 0.696 & 0.934 & 0.990 & \texttt{\footnotesize 20261130\_200007} \\
+FA-NT-Xent & 0.876 & 0.978 & 0.993 & \texttt{\footnotesize 20261130\_202300} \\
+SleepGPT & 0.912 & 0.993 & 0.996 & \texttt{\footnotesize 20261130\_202544} \\
 \midrule
 $|$FFT$|$ & 0.776 & 0.971 & 0.992 & \texttt{\footnotesize 20261113\_050828} \\
 envelope & 0.549 & 0.685 & 0.881 & \texttt{\footnotesize 20261113\_051009} \\
@@ -105,6 +137,35 @@ floor & 0.143 & 0.143 & 0.143 & \\
 \end{table}
 
 \section{Paderborn}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccl}
+\toprule
+method & \multicolumn{3}{c}{label budget} & run \\
+ & 1\,\% & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.663 $\pm$ 0.136 & 0.662 $\pm$ 0.111 & 0.655 $\pm$ 0.148 & \texttt{\footnotesize 20261201\_143651} \\
+TS-TCC & 0.547 $\pm$ 0.121 & 0.528 $\pm$ 0.127 & 0.559 $\pm$ 0.132 & \texttt{\footnotesize 20261201\_153312} \\
+TF-C & 0.460 $\pm$ 0.172 & 0.485 $\pm$ 0.159 & 0.500 $\pm$ 0.168 & \texttt{\footnotesize 20261201\_155707} \\
+TF-JEPA & 0.582 $\pm$ 0.187 & 0.596 $\pm$ 0.163 & 0.598 $\pm$ 0.159 & \texttt{\footnotesize 20261207\_013443} \\
+FEI & 0.558 $\pm$ 0.176 & 0.611 $\pm$ 0.174 & 0.609 $\pm$ 0.194 & \texttt{\footnotesize 20261201\_183130} \\
+W-JEPA & 0.556 $\pm$ 0.213 & 0.530 $\pm$ 0.214 & 0.568 $\pm$ 0.200 & \texttt{\footnotesize 20261201\_192403} \\
+TS-MTM & 0.366 $\pm$ 0.131 & 0.413 $\pm$ 0.150 & 0.400 $\pm$ 0.147 & \texttt{\footnotesize 20261202\_015256} \\
+Series2Vec & 0.673 $\pm$ 0.144 & 0.754 $\pm$ 0.100 & 0.735 $\pm$ 0.138 & \texttt{\footnotesize 20261202\_044308} \\
+FA-NT-Xent & 0.578 $\pm$ 0.165 & 0.581 $\pm$ 0.171 & 0.585 $\pm$ 0.169 & \texttt{\footnotesize 20261202\_102349} \\
+SleepGPT & 0.540 $\pm$ 0.124 & 0.546 $\pm$ 0.120 & 0.563 $\pm$ 0.134 & \texttt{\footnotesize 20261202\_172328} \\
+\midrule
+$|$FFT$|$ & 0.442 $\pm$ 0.118 & 0.445 $\pm$ 0.114 & 0.461 $\pm$ 0.121 & \texttt{\footnotesize 20261207\_082408} \\
+MiniRocket & 0.467 $\pm$ 0.200 & 0.480 $\pm$ 0.171 & 0.477 $\pm$ 0.174 & \texttt{\footnotesize 20261207\_085341} \\
+\midrule
+floor & 0.333 $\pm$ 0.000 & 0.333 $\pm$ 0.000 & 0.333 $\pm$ 0.000 & \\
+\bottomrule
+\end{tabular}
+\caption{Paderborn at 32 kHz (D300; 2,560-sample windows): test accuracy of the \texttt{logreg} probe, seed 0. Mean $\pm$ SD over the 10 train/test combinations. CRT not run (D293). Run = date stamp of the combinations table.}
+\end{table}
+
+The earlier results at 64 kHz (D222) are kept below; D300 replaced them, and they are not comparable with the table above.
+
 \begin{table}[h]
 \centering
 \begin{tabular}{lcccl}
@@ -128,7 +189,7 @@ MiniRocket & 0.528 $\pm$ 0.144 & 0.532 $\pm$ 0.145 & 0.538 $\pm$ 0.134 & \texttt
 floor & 0.333 $\pm$ 0.000 & 0.333 $\pm$ 0.000 & 0.333 $\pm$ 0.000 & \\
 \bottomrule
 \end{tabular}
-\caption{Paderborn: test accuracy of the \texttt{logreg} probe, seed 0. Mean $\pm$ SD over the 10 train/test combinations.}
+\caption{Paderborn at 64 kHz (D222, replaced by D300; run folders deleted, combinations tables kept): test accuracy of the \texttt{logreg} probe, seed 0. Mean $\pm$ SD over the 10 train/test combinations.}
 \end{table}
 
 \section{XJTU-SY (stage)}
@@ -150,4 +211,1587 @@ floor & 0.450 & 0.450 & 0.450 & \\
 \caption{XJTU-SY (stage): test accuracy of the \texttt{logreg} probe, seed 0.}
 \end{table}
 
+\section{Further benchmark datasets}
 
+\subsection{ACSF1}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.860 & \texttt{\footnotesize 20261120\_112704} \\
+TS-TCC & 0.810 & \texttt{\footnotesize 20261120\_112756} \\
+TF-C & 0.720 & \texttt{\footnotesize 20261120\_112818} \\
+TF-JEPA & 0.740 & \texttt{\footnotesize 20261120\_112839} \\
+FEI & 0.860 & \texttt{\footnotesize 20261124\_154048} \\
+W-JEPA & 0.690 & \texttt{\footnotesize 20261124\_154442} \\
+TS-MTM & 0.710 & \texttt{\footnotesize 20261124\_155311} \\
+CRT & 0.700 & \texttt{\footnotesize 20261125\_120428} \\
+Series2Vec & 0.740 & \texttt{\footnotesize 20261125\_120549} \\
+FA-NT-Xent & 0.890 & \texttt{\footnotesize 20261125\_120713} \\
+SleepGPT & 0.750 & \texttt{\footnotesize 20261125\_120822} \\
+\midrule
+$|$FFT$|$ & 0.610 & \texttt{\footnotesize 20261120\_230355} \\
+MiniRocket & 0.900 & \texttt{\footnotesize 20261120\_230433} \\
+\midrule
+floor & 0.100 & \\
+\bottomrule
+\end{tabular}
+\caption{ACSF1: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{BasicMotions}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 1.000 & \texttt{\footnotesize 20261120\_112312} \\
+TS-TCC & 0.975 & \texttt{\footnotesize 20261120\_112349} \\
+TF-C & 1.000 & \texttt{\footnotesize 20261120\_112407} \\
+TF-JEPA & 0.950 & \texttt{\footnotesize 20261120\_112426} \\
+FEI & 0.825 & \texttt{\footnotesize 20261124\_153134} \\
+W-JEPA & 1.000 & \texttt{\footnotesize 20261124\_153231} \\
+TS-MTM & 0.725 & \texttt{\footnotesize 20261124\_153426} \\
+CRT & 0.900 & \texttt{\footnotesize 20261125\_115427} \\
+Series2Vec & 0.950 & \texttt{\footnotesize 20261125\_115531} \\
+FA-NT-Xent & 1.000 & \texttt{\footnotesize 20261125\_115633} \\
+SleepGPT & 1.000 & \texttt{\footnotesize 20261125\_112327} \\
+\midrule
+$|$FFT$|$ & 1.000 & \texttt{\footnotesize 20261120\_230220} \\
+MiniRocket & 1.000 & \texttt{\footnotesize 20261120\_230235} \\
+\midrule
+floor & 0.250 & \\
+\bottomrule
+\end{tabular}
+\caption{BasicMotions: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{CinC 2017}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccl}
+\toprule
+method & \multicolumn{3}{c}{label budget} & run \\
+ & 1\,\% & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.589 & 0.626 & 0.654 & \texttt{\footnotesize 20261130\_212421} \\
+TS-TCC & 0.583 & 0.613 & 0.631 & \texttt{\footnotesize 20261130\_212718} \\
+TF-C & 0.594 & 0.643 & 0.667 & \texttt{\footnotesize 20261130\_214549} \\
+TF-JEPA & 0.583 & 0.586 & 0.586 & \texttt{\footnotesize 20261130\_220349} \\
+FEI & 0.610 & 0.650 & 0.680 & \texttt{\footnotesize 20261130\_221923} \\
+W-JEPA & 0.583 & 0.587 & 0.590 & \texttt{\footnotesize 20261130\_234801} \\
+TS-MTM & 0.583 & 0.583 & 0.584 & \texttt{\footnotesize 20261201\_042901} \\
+CRT & 0.600 & 0.633 & 0.652 & \texttt{\footnotesize 20261201\_061716} \\
+Series2Vec & 0.583 & 0.587 & 0.619 & \texttt{\footnotesize 20261201\_085817} \\
+FA-NT-Xent & 0.583 & 0.611 & 0.627 & \texttt{\footnotesize 20261201\_103158} \\
+SleepGPT & 0.584 & 0.623 & 0.659 & \texttt{\footnotesize 20261201\_104328} \\
+\midrule
+$|$FFT$|$ & 0.585 & 0.597 & 0.613 & \texttt{\footnotesize 20261126\_163003} \\
+MiniRocket & 0.588 & 0.673 & 0.709 & \texttt{\footnotesize 20261130\_092807} \\
+\midrule
+floor & 0.583 & 0.583 & 0.583 & \\
+\bottomrule
+\end{tabular}
+\caption{CinC 2017: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Epilepsy}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.957 & \texttt{\footnotesize 20261120\_113027} \\
+TS-TCC & 0.899 & \texttt{\footnotesize 20261120\_113107} \\
+TF-C & 0.949 & \texttt{\footnotesize 20261120\_113126} \\
+TF-JEPA & 0.906 & \texttt{\footnotesize 20261120\_113145} \\
+FEI & 0.870 & \texttt{\footnotesize 20261124\_160007} \\
+W-JEPA & 0.964 & \texttt{\footnotesize 20261124\_160104} \\
+TS-MTM & 0.797 & \texttt{\footnotesize 20261124\_160219} \\
+CRT & 0.906 & \texttt{\footnotesize 20261125\_131318} \\
+Series2Vec & 0.942 & \texttt{\footnotesize 20261125\_131434} \\
+FA-NT-Xent & 0.957 & \texttt{\footnotesize 20261125\_131535} \\
+SleepGPT & 0.978 & \texttt{\footnotesize 20261125\_131645} \\
+\midrule
+$|$FFT$|$ & 0.978 & \texttt{\footnotesize 20261120\_230617} \\
+MiniRocket & 0.993 & \texttt{\footnotesize 20261120\_230632} \\
+\midrule
+floor & 0.268 & \\
+\bottomrule
+\end{tabular}
+\caption{Epilepsy: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Epilepsy (TF-C)}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.960 & \texttt{\footnotesize 20261120\_112444} \\
+TS-TCC & 0.948 & \texttt{\footnotesize 20261120\_112535} \\
+TF-C & 0.955 & \texttt{\footnotesize 20261120\_112606} \\
+TF-JEPA & 0.957 & \texttt{\footnotesize 20261120\_112635} \\
+FEI & 0.953 & \texttt{\footnotesize 20261124\_153526} \\
+W-JEPA & 0.954 & \texttt{\footnotesize 20261124\_153649} \\
+TS-MTM & 0.844 & \texttt{\footnotesize 20261124\_153809} \\
+CRT & 0.940 & \texttt{\footnotesize 20261125\_115742} \\
+Series2Vec & 0.950 & \texttt{\footnotesize 20261125\_115917} \\
+FA-NT-Xent & 0.949 & \texttt{\footnotesize 20261125\_120050} \\
+SleepGPT & 0.933 & \texttt{\footnotesize 20261125\_120212} \\
+\midrule
+$|$FFT$|$ & 0.940 & \texttt{\footnotesize 20261120\_230256} \\
+MiniRocket & 0.960 & \texttt{\footnotesize 20261120\_230325} \\
+\midrule
+floor & 0.198 & \\
+\bottomrule
+\end{tabular}
+\caption{Epilepsy (TF-C): test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{FordB}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccl}
+\toprule
+method & \multicolumn{3}{c}{label budget} & run \\
+ & 1\,\% & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.736 & 0.780 & 0.795 & \texttt{\footnotesize 20261120\_113836} \\
+TS-TCC & 0.733 & 0.777 & 0.795 & \texttt{\footnotesize 20261120\_113927} \\
+TF-C & 0.756 & 0.762 & 0.760 & \texttt{\footnotesize 20261120\_114042} \\
+TF-JEPA & 0.696 & 0.733 & 0.762 & \texttt{\footnotesize 20261120\_114152} \\
+FEI & 0.602 & 0.664 & 0.719 & \texttt{\footnotesize 20261124\_173116} \\
+W-JEPA & 0.579 & 0.658 & 0.702 & \texttt{\footnotesize 20261124\_173401} \\
+TS-MTM & 0.537 & 0.567 & 0.612 & \texttt{\footnotesize 20261124\_174337} \\
+CRT & 0.665 & 0.731 & 0.758 & \texttt{\footnotesize 20261125\_134529} \\
+Series2Vec & 0.593 & 0.658 & 0.704 & \texttt{\footnotesize 20261125\_135217} \\
+FA-NT-Xent & 0.657 & 0.696 & 0.753 & \texttt{\footnotesize 20261125\_140231} \\
+SleepGPT & 0.759 & 0.770 & 0.795 & \texttt{\footnotesize 20261125\_140441} \\
+\midrule
+$|$FFT$|$ & 0.749 & 0.767 & 0.795 & \texttt{\footnotesize 20261120\_231923} \\
+MiniRocket & 0.735 & 0.785 & 0.816 & \texttt{\footnotesize 20261120\_231952} \\
+\midrule
+floor & 0.495 & 0.495 & 0.495 & \\
+\bottomrule
+\end{tabular}
+\caption{FordB: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Phoneme}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.278 & \texttt{\footnotesize 20261120\_113204} \\
+TS-TCC & 0.244 & \texttt{\footnotesize 20261120\_113309} \\
+TF-C & 0.276 & \texttt{\footnotesize 20261120\_113354} \\
+TF-JEPA & 0.175 & \texttt{\footnotesize 20261120\_113419} \\
+FEI & 0.260 & \texttt{\footnotesize 20261124\_160349} \\
+W-JEPA & 0.267 & \texttt{\footnotesize 20261124\_160653} \\
+TS-MTM & 0.207 & \texttt{\footnotesize 20261124\_162719} \\
+CRT & 0.234 & \texttt{\footnotesize 20261125\_131954} \\
+Series2Vec & 0.245 & \texttt{\footnotesize 20261125\_132154} \\
+FA-NT-Xent & 0.263 & \texttt{\footnotesize 20261125\_132508} \\
+SleepGPT & 0.266 & \texttt{\footnotesize 20261125\_132639} \\
+\midrule
+$|$FFT$|$ & 0.193 & \texttt{\footnotesize 20261120\_230655} \\
+MiniRocket & 0.318 & \texttt{\footnotesize 20261120\_230738} \\
+\midrule
+floor & 0.113 & \\
+\bottomrule
+\end{tabular}
+\caption{Phoneme: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{RefrigerationDevices}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.565 & 0.616 & \texttt{\footnotesize 20261120\_113443} \\
+TS-TCC & 0.411 & 0.541 & \texttt{\footnotesize 20261120\_113529} \\
+TF-C & 0.376 & 0.517 & \texttt{\footnotesize 20261120\_113552} \\
+TF-JEPA & 0.299 & 0.427 & \texttt{\footnotesize 20261120\_113614} \\
+FEI & 0.411 & 0.523 & \texttt{\footnotesize 20261124\_162953} \\
+W-JEPA & 0.384 & 0.456 & \texttt{\footnotesize 20261124\_163054} \\
+TS-MTM & 0.496 & 0.520 & \texttt{\footnotesize 20261124\_164857} \\
+CRT & 0.501 & 0.544 & \texttt{\footnotesize 20261125\_133330} \\
+Series2Vec & 0.451 & 0.547 & \texttt{\footnotesize 20261125\_133515} \\
+FA-NT-Xent & 0.419 & 0.544 & \texttt{\footnotesize 20261125\_122403} \\
+SleepGPT & 0.376 & 0.493 & \texttt{\footnotesize 20261125\_133711} \\
+\midrule
+$|$FFT$|$ & 0.355 & 0.472 & \texttt{\footnotesize 20261120\_231441} \\
+MiniRocket & 0.440 & 0.509 & \texttt{\footnotesize 20261120\_231456} \\
+\midrule
+floor & 0.333 & 0.333 & \\
+\bottomrule
+\end{tabular}
+\caption{RefrigerationDevices: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{SleepEEG (TF-C)}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccl}
+\toprule
+method & \multicolumn{3}{c}{label budget} & run \\
+ & 1\,\% & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.541 & 0.552 & 0.555 & \texttt{\footnotesize 20261120\_130336} \\
+TS-TCC & 0.574 & 0.585 & 0.589 & \texttt{\footnotesize 20261120\_141703} \\
+TF-C & 0.554 & 0.556 & 0.558 & \texttt{\footnotesize 20261120\_165851} \\
+TF-JEPA & 0.558 & 0.572 & 0.574 & \texttt{\footnotesize 20261120\_201507} \\
+FEI & 0.608 & 0.618 & 0.622 & \texttt{\footnotesize 20261202\_172343} \\
+W-JEPA & 0.577 & 0.589 & 0.595 & \texttt{\footnotesize 20261202\_202633} \\
+TS-MTM & 0.504 & 0.509 & 0.508 & \texttt{\footnotesize 20261204\_090400} \\
+CRT & 0.599 & 0.608 & 0.609 & \texttt{\footnotesize 20261204\_220607} \\
+Series2Vec & 0.560 & 0.596 & 0.600 & \texttt{\footnotesize 20261205\_025323} \\
+FA-NT-Xent & 0.562 & 0.571 & 0.572 & \texttt{\footnotesize 20261205\_143349} \\
+SleepGPT & 0.582 & 0.596 & 0.605 & \texttt{\footnotesize 20261205\_173606} \\
+\midrule
+$|$FFT$|$ & 0.591 & 0.592 & 0.594 & \texttt{\footnotesize 20261121\_082212} \\
+\midrule
+floor & 0.489 & 0.489 & 0.489 & \\
+\bottomrule
+\end{tabular}
+\caption{SleepEEG (TF-C): test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{UCI-HAR}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccl}
+\toprule
+method & \multicolumn{3}{c}{label budget} & run \\
+ & 1\,\% & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.857 & 0.922 & 0.939 & \texttt{\footnotesize 20261120\_114241} \\
+TS-TCC & 0.858 & 0.912 & 0.917 & \texttt{\footnotesize 20261120\_114416} \\
+TF-C & 0.783 & 0.829 & 0.861 & \texttt{\footnotesize 20261120\_114707} \\
+TF-JEPA & 0.865 & 0.924 & 0.937 & \texttt{\footnotesize 20261120\_114938} \\
+FEI & 0.688 & 0.801 & 0.840 & \texttt{\footnotesize 20261126\_113033} \\
+W-JEPA & 0.793 & 0.908 & 0.910 & \texttt{\footnotesize 20261127\_115239} \\
+TS-MTM & 0.484 & 0.678 & 0.769 & \texttt{\footnotesize 20261127\_130542} \\
+CRT & 0.845 & 0.887 & 0.887 & \texttt{\footnotesize 20261127\_132425} \\
+Series2Vec & 0.757 & 0.894 & 0.922 & \texttt{\footnotesize 20261127\_132945} \\
+FA-NT-Xent & 0.791 & 0.848 & 0.881 & \texttt{\footnotesize 20261127\_133943} \\
+SleepGPT & 0.794 & 0.868 & 0.889 & \texttt{\footnotesize 20261130\_095814} \\
+\midrule
+$|$FFT$|$ & 0.752 & 0.878 & 0.934 & \texttt{\footnotesize 20261120\_232048} \\
+MiniRocket & 0.893 & 0.958 & 0.974 & \texttt{\footnotesize 20261120\_232310} \\
+\midrule
+floor & 0.182 & 0.182 & 0.182 & \\
+\bottomrule
+\end{tabular}
+\caption{UCI-HAR: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{UWaveGestureLibrary}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.897 & \texttt{\footnotesize 20261123\_094642} \\
+TS-TCC & 0.784 & \texttt{\footnotesize 20261123\_094722} \\
+TF-C & 0.891 & \texttt{\footnotesize 20261123\_094741} \\
+TF-JEPA & 0.866 & \texttt{\footnotesize 20261123\_094759} \\
+FEI & 0.647 & \texttt{\footnotesize 20261124\_155443} \\
+W-JEPA & 0.853 & \texttt{\footnotesize 20261124\_155543} \\
+TS-MTM & 0.806 & \texttt{\footnotesize 20261124\_155836} \\
+CRT & 0.566 & \texttt{\footnotesize 20261125\_121138} \\
+Series2Vec & 0.856 & \texttt{\footnotesize 20261125\_121229} \\
+FA-NT-Xent & 0.681 & \texttt{\footnotesize 20261125\_121344} \\
+SleepGPT & 0.694 & \texttt{\footnotesize 20261125\_130957} \\
+\midrule
+$|$FFT$|$ & 0.566 & \texttt{\footnotesize 20261120\_230528} \\
+MiniRocket & 0.900 & \texttt{\footnotesize 20261120\_230545} \\
+\midrule
+floor & 0.125 & \\
+\bottomrule
+\end{tabular}
+\caption{UWaveGestureLibrary: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\section{UCR/UEA datasets added in D299}
+
+\subsection{ArticularyWordRecognition}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.987 & \texttt{\footnotesize 20261126\_202643} \\
+TS-TCC & 0.957 & \texttt{\footnotesize 20261126\_202828} \\
+TF-C & 0.977 & \texttt{\footnotesize 20261126\_202956} \\
+TF-JEPA & 0.970 & \texttt{\footnotesize 20261126\_203058} \\
+FEI & 0.790 & \texttt{\footnotesize 20261126\_203248} \\
+W-JEPA & 0.960 & \texttt{\footnotesize 20261126\_203438} \\
+TS-MTM & 0.960 & \texttt{\footnotesize 20261126\_204925} \\
+CRT & 0.787 & \texttt{\footnotesize 20261126\_205311} \\
+Series2Vec & 0.990 & \texttt{\footnotesize 20261126\_205501} \\
+FA-NT-Xent & 0.880 & \texttt{\footnotesize 20261126\_205857} \\
+SleepGPT & 0.810 & \texttt{\footnotesize 20261126\_210112} \\
+\midrule
+$|$FFT$|$ & 0.873 & \texttt{\footnotesize 20261126\_153607} \\
+MiniRocket & 0.973 & \texttt{\footnotesize 20261126\_153637} \\
+\midrule
+floor & 0.040 & \\
+\bottomrule
+\end{tabular}
+\caption{ArticularyWordRecognition: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{AtrialFibrillation}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.400 & \texttt{\footnotesize 20261126\_133043} \\
+TS-TCC & 0.267 & \texttt{\footnotesize 20261126\_133136} \\
+TF-C & 0.133 & \texttt{\footnotesize 20261126\_133158} \\
+TF-JEPA & 0.200 & \texttt{\footnotesize 20261126\_133220} \\
+FEI & 0.400 & \texttt{\footnotesize 20261126\_133242} \\
+W-JEPA & 0.200 & \texttt{\footnotesize 20261126\_133306} \\
+TS-MTM & 0.400 & \texttt{\footnotesize 20261126\_133336} \\
+CRT & 0.200 & \texttt{\footnotesize 20261126\_133359} \\
+Series2Vec & 0.133 & \texttt{\footnotesize 20261126\_133425} \\
+SleepGPT & 0.267 & \texttt{\footnotesize 20261126\_133449} \\
+\midrule
+$|$FFT$|$ & 0.267 & \texttt{\footnotesize 20261126\_151146} \\
+MiniRocket & 0.200 & \texttt{\footnotesize 20261126\_151208} \\
+\midrule
+floor & 0.333 & \\
+\bottomrule
+\end{tabular}
+\caption{AtrialFibrillation: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{CinCECGTorso}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.768 & \texttt{\footnotesize 20261126\_142755} \\
+TS-TCC & 0.609 & \texttt{\footnotesize 20261126\_142905} \\
+TF-C & 0.895 & \texttt{\footnotesize 20261126\_142932} \\
+TF-JEPA & 0.877 & \texttt{\footnotesize 20261126\_142958} \\
+FEI & 0.569 & \texttt{\footnotesize 20261126\_143024} \\
+W-JEPA & 0.772 & \texttt{\footnotesize 20261126\_143054} \\
+TS-MTM & 0.606 & \texttt{\footnotesize 20261126\_143135} \\
+CRT & 0.642 & \texttt{\footnotesize 20261126\_143211} \\
+Series2Vec & 0.957 & \texttt{\footnotesize 20261126\_143247} \\
+FA-NT-Xent & 0.507 & \texttt{\footnotesize 20261126\_143319} \\
+SleepGPT & 0.985 & \texttt{\footnotesize 20261126\_143353} \\
+\midrule
+$|$FFT$|$ & 0.874 & \texttt{\footnotesize 20261126\_152003} \\
+MiniRocket & 0.804 & \texttt{\footnotesize 20261126\_152027} \\
+\midrule
+floor & 0.248 & \\
+\bottomrule
+\end{tabular}
+\caption{CinCECGTorso: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Computers}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.576 & 0.656 & \texttt{\footnotesize 20261126\_153217} \\
+TS-TCC & 0.664 & 0.692 & \texttt{\footnotesize 20261126\_153319} \\
+TF-C & 0.644 & 0.688 & \texttt{\footnotesize 20261126\_153346} \\
+TF-JEPA & 0.612 & 0.636 & \texttt{\footnotesize 20261126\_153413} \\
+FEI & 0.600 & 0.656 & \texttt{\footnotesize 20261126\_153439} \\
+W-JEPA & 0.572 & 0.644 & \texttt{\footnotesize 20261126\_153512} \\
+TS-MTM & 0.540 & 0.636 & \texttt{\footnotesize 20261126\_153633} \\
+CRT & 0.628 & 0.668 & \texttt{\footnotesize 20261126\_153731} \\
+Series2Vec & 0.616 & 0.684 & \texttt{\footnotesize 20261126\_153818} \\
+FA-NT-Xent & 0.604 & 0.692 & \texttt{\footnotesize 20261126\_153902} \\
+SleepGPT & 0.640 & 0.680 & \texttt{\footnotesize 20261126\_153941} \\
+\midrule
+$|$FFT$|$ & 0.600 & 0.604 & \texttt{\footnotesize 20261126\_152718} \\
+MiniRocket & 0.620 & 0.732 & \texttt{\footnotesize 20261126\_152742} \\
+\midrule
+floor & 0.500 & 0.500 & \\
+\bottomrule
+\end{tabular}
+\caption{Computers: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Cricket}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.958 & \texttt{\footnotesize 20261127\_052525} \\
+TS-TCC & 0.944 & \texttt{\footnotesize 20261127\_052719} \\
+TF-C & 0.972 & \texttt{\footnotesize 20261127\_052813} \\
+TF-JEPA & 0.972 & \texttt{\footnotesize 20261127\_052912} \\
+FEI & 0.931 & \texttt{\footnotesize 20261127\_053009} \\
+W-JEPA & 0.958 & \texttt{\footnotesize 20261127\_053118} \\
+TS-MTM & 0.958 & \texttt{\footnotesize 20261127\_053401} \\
+CRT & 0.667 & \texttt{\footnotesize 20261127\_053533} \\
+Series2Vec & 0.986 & \texttt{\footnotesize 20261127\_053638} \\
+FA-NT-Xent & 0.958 & \texttt{\footnotesize 20261127\_053813} \\
+SleepGPT & 0.889 & \texttt{\footnotesize 20261127\_053909} \\
+\midrule
+$|$FFT$|$ & 0.958 & \texttt{\footnotesize 20261126\_154157} \\
+MiniRocket & 0.986 & \texttt{\footnotesize 20261126\_154241} \\
+\midrule
+floor & 0.083 & \\
+\bottomrule
+\end{tabular}
+\caption{Cricket: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Earthquakes}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.727 & 0.748 & \texttt{\footnotesize 20261126\_150836} \\
+TS-TCC & 0.748 & 0.748 & \texttt{\footnotesize 20261126\_150933} \\
+TF-C & 0.748 & 0.748 & \texttt{\footnotesize 20261126\_151002} \\
+TF-JEPA & 0.748 & 0.748 & \texttt{\footnotesize 20261126\_151032} \\
+FEI & 0.748 & 0.748 & \texttt{\footnotesize 20261126\_151059} \\
+W-JEPA & 0.748 & 0.748 & \texttt{\footnotesize 20261126\_151131} \\
+TS-MTM & 0.662 & 0.748 & \texttt{\footnotesize 20261126\_151253} \\
+CRT & 0.748 & 0.748 & \texttt{\footnotesize 20261126\_151401} \\
+Series2Vec & 0.748 & 0.748 & \texttt{\footnotesize 20261126\_151449} \\
+FA-NT-Xent & 0.748 & 0.748 & \texttt{\footnotesize 20261126\_151541} \\
+SleepGPT & 0.727 & 0.748 & \texttt{\footnotesize 20261126\_151619} \\
+\midrule
+$|$FFT$|$ & 0.748 & 0.748 & \texttt{\footnotesize 20261126\_152506} \\
+MiniRocket & 0.748 & 0.748 & \texttt{\footnotesize 20261126\_152530} \\
+\midrule
+floor & 0.748 & 0.748 & \\
+\bottomrule
+\end{tabular}
+\caption{Earthquakes: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{ECG200}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.870 & \texttt{\footnotesize 20261126\_130317} \\
+TS-TCC & 0.850 & \texttt{\footnotesize 20261126\_130358} \\
+TF-C & 0.900 & \texttt{\footnotesize 20261126\_130420} \\
+TF-JEPA & 0.890 & \texttt{\footnotesize 20261126\_130442} \\
+FEI & 0.900 & \texttt{\footnotesize 20261126\_130503} \\
+W-JEPA & 0.830 & \texttt{\footnotesize 20261126\_130526} \\
+TS-MTM & 0.700 & \texttt{\footnotesize 20261126\_130551} \\
+CRT & 0.800 & \texttt{\footnotesize 20261126\_130622} \\
+Series2Vec & 0.900 & \texttt{\footnotesize 20261126\_130648} \\
+FA-NT-Xent & 0.810 & \texttt{\footnotesize 20261126\_130715} \\
+SleepGPT & 0.730 & \texttt{\footnotesize 20261126\_130743} \\
+\midrule
+$|$FFT$|$ & 0.830 & \texttt{\footnotesize 20261126\_150726} \\
+MiniRocket & 0.910 & \texttt{\footnotesize 20261126\_150752} \\
+\midrule
+floor & 0.640 & \\
+\bottomrule
+\end{tabular}
+\caption{ECG200: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{ECGFiveDays}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.993 & \texttt{\footnotesize 20261126\_124710} \\
+TS-TCC & 0.830 & \texttt{\footnotesize 20261126\_124756} \\
+TF-C & 0.997 & \texttt{\footnotesize 20261126\_124820} \\
+TF-JEPA & 1.000 & \texttt{\footnotesize 20261126\_124843} \\
+FEI & 0.810 & \texttt{\footnotesize 20261126\_124906} \\
+W-JEPA & 0.649 & \texttt{\footnotesize 20261126\_124931} \\
+TS-MTM & 0.641 & \texttt{\footnotesize 20261126\_124956} \\
+CRT & 0.789 & \texttt{\footnotesize 20261126\_125023} \\
+Series2Vec & 0.889 & \texttt{\footnotesize 20261126\_125051} \\
+FA-NT-Xent & 0.649 & \texttt{\footnotesize 20261126\_125118} \\
+SleepGPT & 0.692 & \texttt{\footnotesize 20261126\_125146} \\
+\midrule
+$|$FFT$|$ & 0.998 & \texttt{\footnotesize 20261126\_150500} \\
+MiniRocket & 1.000 & \texttt{\footnotesize 20261126\_150522} \\
+\midrule
+floor & 0.497 & \\
+\bottomrule
+\end{tabular}
+\caption{ECGFiveDays: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{ElectricDevices}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccl}
+\toprule
+method & \multicolumn{3}{c}{label budget} & run \\
+ & 1\,\% & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.583 & 0.651 & 0.683 & \texttt{\footnotesize 20261127\_054439} \\
+TS-TCC & 0.553 & 0.615 & 0.657 & \texttt{\footnotesize 20261127\_055313} \\
+TF-C & 0.508 & 0.558 & 0.622 & \texttt{\footnotesize 20261127\_060106} \\
+TF-JEPA & 0.518 & 0.597 & 0.610 & \texttt{\footnotesize 20261127\_061318} \\
+FEI & 0.530 & 0.565 & 0.617 & \texttt{\footnotesize 20261127\_061628} \\
+W-JEPA & 0.559 & 0.560 & 0.611 & \texttt{\footnotesize 20261127\_062843} \\
+TS-MTM & 0.501 & 0.535 & 0.556 & \texttt{\footnotesize 20261127\_081714} \\
+CRT & 0.505 & 0.583 & 0.628 & \texttt{\footnotesize 20261127\_083407} \\
+Series2Vec & 0.474 & 0.610 & 0.668 & \texttt{\footnotesize 20261127\_084145} \\
+FA-NT-Xent & 0.500 & 0.634 & 0.692 & \texttt{\footnotesize 20261127\_085236} \\
+SleepGPT & 0.427 & 0.564 & 0.660 & \texttt{\footnotesize 20261127\_085640} \\
+\midrule
+$|$FFT$|$ & 0.437 & 0.503 & 0.536 & \texttt{\footnotesize 20261126\_154322} \\
+MiniRocket & 0.571 & 0.652 & 0.708 & \texttt{\footnotesize 20261126\_154410} \\
+\midrule
+floor & 0.242 & 0.242 & 0.242 & \\
+\bottomrule
+\end{tabular}
+\caption{ElectricDevices: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{EOGHorizontalSignal}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.561 & \texttt{\footnotesize 20261127\_040929} \\
+TS-TCC & 0.492 & \texttt{\footnotesize 20261127\_041119} \\
+TF-C & 0.472 & \texttt{\footnotesize 20261127\_041232} \\
+TF-JEPA & 0.445 & \texttt{\footnotesize 20261127\_041330} \\
+FEI & 0.483 & \texttt{\footnotesize 20261127\_041405} \\
+W-JEPA & 0.403 & \texttt{\footnotesize 20261127\_041638} \\
+TS-MTM & 0.425 & \texttt{\footnotesize 20261127\_044708} \\
+CRT & 0.423 & \texttt{\footnotesize 20261127\_044907} \\
+Series2Vec & 0.550 & \texttt{\footnotesize 20261127\_045113} \\
+FA-NT-Xent & 0.533 & \texttt{\footnotesize 20261127\_045336} \\
+SleepGPT & 0.378 & \texttt{\footnotesize 20261127\_045551} \\
+\midrule
+$|$FFT$|$ & 0.232 & \texttt{\footnotesize 20261126\_153829} \\
+MiniRocket & 0.599 & \texttt{\footnotesize 20261126\_153859} \\
+\midrule
+floor & 0.083 & \\
+\bottomrule
+\end{tabular}
+\caption{EOGHorizontalSignal: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{ERing}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.896 & \texttt{\footnotesize 20261126\_125739} \\
+TS-TCC & 0.848 & \texttt{\footnotesize 20261126\_125821} \\
+TF-C & 0.922 & \texttt{\footnotesize 20261126\_125845} \\
+TF-JEPA & 0.926 & \texttt{\footnotesize 20261126\_125907} \\
+FEI & 0.644 & \texttt{\footnotesize 20261126\_125930} \\
+W-JEPA & 0.837 & \texttt{\footnotesize 20261126\_125954} \\
+TS-MTM & 0.807 & \texttt{\footnotesize 20261126\_130038} \\
+CRT & 0.611 & \texttt{\footnotesize 20261126\_130102} \\
+Series2Vec & 0.933 & \texttt{\footnotesize 20261126\_130130} \\
+FA-NT-Xent & 0.863 & \texttt{\footnotesize 20261126\_130156} \\
+SleepGPT & 0.319 & \texttt{\footnotesize 20261126\_130225} \\
+\midrule
+$|$FFT$|$ & 0.685 & \texttt{\footnotesize 20261126\_150632} \\
+MiniRocket & 0.974 & \texttt{\footnotesize 20261126\_150655} \\
+\midrule
+floor & 0.167 & \\
+\bottomrule
+\end{tabular}
+\caption{ERing: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{FingerMovements}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.490 & 0.390 & \texttt{\footnotesize 20261126\_211752} \\
+TS-TCC & 0.590 & 0.500 & \texttt{\footnotesize 20261126\_212036} \\
+TF-C & 0.530 & 0.540 & \texttt{\footnotesize 20261126\_212235} \\
+TF-JEPA & 0.590 & 0.500 & \texttt{\footnotesize 20261126\_212414} \\
+FEI & 0.510 & 0.450 & \texttt{\footnotesize 20261126\_212821} \\
+W-JEPA & 0.480 & 0.630 & \texttt{\footnotesize 20261126\_213001} \\
+TS-MTM & 0.490 & 0.520 & \texttt{\footnotesize 20261126\_214132} \\
+Series2Vec & 0.530 & 0.460 & \texttt{\footnotesize 20261126\_214421} \\
+FA-NT-Xent & 0.580 & 0.570 & \texttt{\footnotesize 20261126\_214653} \\
+SleepGPT & 0.580 & 0.620 & \texttt{\footnotesize 20261126\_214833} \\
+\midrule
+$|$FFT$|$ & 0.490 & 0.520 & \texttt{\footnotesize 20261126\_153735} \\
+MiniRocket & 0.580 & 0.560 & \texttt{\footnotesize 20261126\_153800} \\
+\midrule
+floor & 0.490 & 0.490 & \\
+\bottomrule
+\end{tabular}
+\caption{FingerMovements: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{FreezerRegularTrain}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.745 & 0.982 & \texttt{\footnotesize 20261126\_142024} \\
+TS-TCC & 0.940 & 0.994 & \texttt{\footnotesize 20261126\_142121} \\
+TF-C & 0.500 & 0.815 & \texttt{\footnotesize 20261126\_142150} \\
+TF-JEPA & 0.707 & 0.942 & \texttt{\footnotesize 20261126\_142219} \\
+FEI & 0.780 & 0.964 & \texttt{\footnotesize 20261126\_142246} \\
+W-JEPA & 0.776 & 0.977 & \texttt{\footnotesize 20261126\_142316} \\
+TS-MTM & 0.761 & 0.930 & \texttt{\footnotesize 20261126\_142349} \\
+CRT & 0.749 & 0.870 & \texttt{\footnotesize 20261126\_142434} \\
+Series2Vec & 0.753 & 0.967 & \texttt{\footnotesize 20261126\_142515} \\
+FA-NT-Xent & 0.751 & 0.947 & \texttt{\footnotesize 20261126\_142554} \\
+SleepGPT & 0.762 & 0.887 & \texttt{\footnotesize 20261126\_142630} \\
+\midrule
+$|$FFT$|$ & 0.677 & 0.801 & \texttt{\footnotesize 20261126\_151910} \\
+MiniRocket & 0.988 & 0.993 & \texttt{\footnotesize 20261126\_151936} \\
+\midrule
+floor & 0.500 & 0.500 & \\
+\bottomrule
+\end{tabular}
+\caption{FreezerRegularTrain: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{GunPoint}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.993 & \texttt{\footnotesize 20261126\_125229} \\
+TS-TCC & 0.993 & \texttt{\footnotesize 20261126\_125312} \\
+TF-C & 0.987 & \texttt{\footnotesize 20261126\_125334} \\
+TF-JEPA & 0.960 & \texttt{\footnotesize 20261126\_125356} \\
+FEI & 0.880 & \texttt{\footnotesize 20261126\_125417} \\
+W-JEPA & 0.880 & \texttt{\footnotesize 20261126\_125440} \\
+TS-MTM & 0.953 & \texttt{\footnotesize 20261126\_125503} \\
+CRT & 0.713 & \texttt{\footnotesize 20261126\_125528} \\
+Series2Vec & 0.980 & \texttt{\footnotesize 20261126\_125555} \\
+FA-NT-Xent & 0.980 & \texttt{\footnotesize 20261126\_125621} \\
+SleepGPT & 0.933 & \texttt{\footnotesize 20261126\_125650} \\
+\midrule
+$|$FFT$|$ & 0.853 & \texttt{\footnotesize 20261126\_150546} \\
+MiniRocket & 0.987 & \texttt{\footnotesize 20261126\_150609} \\
+\midrule
+floor & 0.493 & \\
+\bottomrule
+\end{tabular}
+\caption{GunPoint: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{GunPointAgeSpan}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.940 & 0.984 & \texttt{\footnotesize 20261126\_133540} \\
+TS-TCC & 0.899 & 0.991 & \texttt{\footnotesize 20261126\_133622} \\
+TF-C & 0.506 & 0.981 & \texttt{\footnotesize 20261126\_133645} \\
+TF-JEPA & 0.870 & 0.956 & \texttt{\footnotesize 20261126\_133709} \\
+FEI & 0.930 & 0.987 & \texttt{\footnotesize 20261126\_133732} \\
+W-JEPA & 0.649 & 0.937 & \texttt{\footnotesize 20261126\_133758} \\
+TS-MTM & 0.826 & 0.905 & \texttt{\footnotesize 20261126\_133827} \\
+CRT & 0.557 & 0.899 & \texttt{\footnotesize 20261126\_133901} \\
+Series2Vec & 0.829 & 0.949 & \texttt{\footnotesize 20261126\_133932} \\
+FA-NT-Xent & 0.896 & 0.984 & \texttt{\footnotesize 20261126\_134004} \\
+SleepGPT & 0.892 & 0.978 & \texttt{\footnotesize 20261126\_134034} \\
+\midrule
+$|$FFT$|$ & 0.750 & 0.829 & \texttt{\footnotesize 20261126\_151237} \\
+MiniRocket & 0.911 & 0.975 & \texttt{\footnotesize 20261126\_151300} \\
+\midrule
+floor & 0.506 & 0.506 & \\
+\bottomrule
+\end{tabular}
+\caption{GunPointAgeSpan: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{HandMovementDirection}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.324 & \texttt{\footnotesize 20261127\_050314} \\
+TS-TCC & 0.284 & \texttt{\footnotesize 20261127\_050425} \\
+TF-C & 0.324 & \texttt{\footnotesize 20261127\_050454} \\
+TF-JEPA & 0.446 & \texttt{\footnotesize 20261127\_050523} \\
+FEI & 0.203 & \texttt{\footnotesize 20261127\_050623} \\
+W-JEPA & 0.243 & \texttt{\footnotesize 20261127\_050713} \\
+TS-MTM & 0.311 & \texttt{\footnotesize 20261127\_051136} \\
+CRT & 0.203 & \texttt{\footnotesize 20261127\_051326} \\
+Series2Vec & 0.284 & \texttt{\footnotesize 20261127\_051439} \\
+FA-NT-Xent & 0.203 & \texttt{\footnotesize 20261127\_051616} \\
+SleepGPT & 0.297 & \texttt{\footnotesize 20261127\_051720} \\
+\midrule
+$|$FFT$|$ & 0.311 & \texttt{\footnotesize 20261126\_154102} \\
+MiniRocket & 0.378 & \texttt{\footnotesize 20261126\_154126} \\
+\midrule
+floor & 0.203 & \\
+\bottomrule
+\end{tabular}
+\caption{HandMovementDirection: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Haptics}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.506 & \texttt{\footnotesize 20261126\_151836} \\
+TS-TCC & 0.429 & \texttt{\footnotesize 20261126\_151938} \\
+TF-C & 0.490 & \texttt{\footnotesize 20261126\_152005} \\
+TF-JEPA & 0.464 & \texttt{\footnotesize 20261126\_152031} \\
+FEI & 0.474 & \texttt{\footnotesize 20261126\_152057} \\
+W-JEPA & 0.438 & \texttt{\footnotesize 20261126\_152129} \\
+TS-MTM & 0.412 & \texttt{\footnotesize 20261126\_152759} \\
+CRT & 0.364 & \texttt{\footnotesize 20261126\_152847} \\
+Series2Vec & 0.448 & \texttt{\footnotesize 20261126\_152934} \\
+FA-NT-Xent & 0.386 & \texttt{\footnotesize 20261126\_153014} \\
+SleepGPT & 0.383 & \texttt{\footnotesize 20261126\_153050} \\
+\midrule
+$|$FFT$|$ & 0.445 & \texttt{\footnotesize 20261126\_152603} \\
+MiniRocket & 0.519 & \texttt{\footnotesize 20261126\_152631} \\
+\midrule
+floor & 0.208 & \\
+\bottomrule
+\end{tabular}
+\caption{Haptics: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{HouseTwenty}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.882 & \texttt{\footnotesize 20261126\_143443} \\
+TS-TCC & 0.824 & \texttt{\footnotesize 20261126\_143558} \\
+TF-C & 0.899 & \texttt{\footnotesize 20261126\_143624} \\
+TF-JEPA & 0.790 & \texttt{\footnotesize 20261126\_143649} \\
+FEI & 0.874 & \texttt{\footnotesize 20261126\_143715} \\
+W-JEPA & 0.891 & \texttt{\footnotesize 20261126\_143741} \\
+TS-MTM & 0.857 & \texttt{\footnotesize 20261126\_143808} \\
+CRT & 0.874 & \texttt{\footnotesize 20261126\_143839} \\
+Series2Vec & 0.882 & \texttt{\footnotesize 20261126\_143916} \\
+FA-NT-Xent & 0.857 & \texttt{\footnotesize 20261126\_143946} \\
+SleepGPT & 0.899 & \texttt{\footnotesize 20261126\_144017} \\
+\midrule
+$|$FFT$|$ & 0.840 & \texttt{\footnotesize 20261126\_152108} \\
+MiniRocket & 0.958 & \texttt{\footnotesize 20261126\_152130} \\
+\midrule
+floor & 0.580 & \\
+\bottomrule
+\end{tabular}
+\caption{HouseTwenty: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{InlineSkate}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.387 & \texttt{\footnotesize 20261126\_154135} \\
+TS-TCC & 0.322 & \texttt{\footnotesize 20261126\_154245} \\
+TF-C & 0.327 & \texttt{\footnotesize 20261126\_154312} \\
+TF-JEPA & 0.316 & \texttt{\footnotesize 20261126\_154338} \\
+FEI & 0.351 & \texttt{\footnotesize 20261126\_154405} \\
+W-JEPA & 0.360 & \texttt{\footnotesize 20261126\_154441} \\
+TS-MTM & 0.260 & \texttt{\footnotesize 20261126\_154915} \\
+CRT & 0.322 & \texttt{\footnotesize 20261126\_155017} \\
+Series2Vec & 0.335 & \texttt{\footnotesize 20261126\_155129} \\
+FA-NT-Xent & 0.273 & \texttt{\footnotesize 20261126\_155225} \\
+SleepGPT & 0.320 & \texttt{\footnotesize 20261126\_155318} \\
+\midrule
+$|$FFT$|$ & 0.364 & \texttt{\footnotesize 20261126\_152811} \\
+MiniRocket & 0.500 & \texttt{\footnotesize 20261126\_152836} \\
+\midrule
+floor & 0.155 & \\
+\bottomrule
+\end{tabular}
+\caption{InlineSkate: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{InsectEPGRegularTrain}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 1.000 & \texttt{\footnotesize 20261126\_140853} \\
+TS-TCC & 1.000 & \texttt{\footnotesize 20261126\_140945} \\
+TF-C & 1.000 & \texttt{\footnotesize 20261126\_141008} \\
+TF-JEPA & 0.960 & \texttt{\footnotesize 20261126\_141031} \\
+FEI & 1.000 & \texttt{\footnotesize 20261126\_141053} \\
+W-JEPA & 1.000 & \texttt{\footnotesize 20261126\_141118} \\
+TS-MTM & 0.735 & \texttt{\footnotesize 20261126\_141145} \\
+CRT & 0.988 & \texttt{\footnotesize 20261126\_141214} \\
+Series2Vec & 1.000 & \texttt{\footnotesize 20261126\_141241} \\
+FA-NT-Xent & 1.000 & \texttt{\footnotesize 20261126\_141308} \\
+SleepGPT & 1.000 & \texttt{\footnotesize 20261126\_141337} \\
+\midrule
+$|$FFT$|$ & 0.904 & \texttt{\footnotesize 20261126\_151727} \\
+MiniRocket & 1.000 & \texttt{\footnotesize 20261126\_151751} \\
+\midrule
+floor & 0.474 & \\
+\bottomrule
+\end{tabular}
+\caption{InsectEPGRegularTrain: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{LargeKitchenAppliances}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.680 & 0.853 & \texttt{\footnotesize 20261126\_173510} \\
+TS-TCC & 0.741 & 0.827 & \texttt{\footnotesize 20261126\_173729} \\
+TF-C & 0.677 & 0.707 & \texttt{\footnotesize 20261126\_173849} \\
+TF-JEPA & 0.637 & 0.672 & \texttt{\footnotesize 20261126\_174033} \\
+FEI & 0.555 & 0.699 & \texttt{\footnotesize 20261126\_174124} \\
+W-JEPA & 0.605 & 0.611 & \texttt{\footnotesize 20261126\_174235} \\
+TS-MTM & 0.568 & 0.568 & \texttt{\footnotesize 20261126\_180257} \\
+CRT & 0.640 & 0.749 & \texttt{\footnotesize 20261126\_180531} \\
+Series2Vec & 0.728 & 0.776 & \texttt{\footnotesize 20261126\_180729} \\
+FA-NT-Xent & 0.768 & 0.835 & \texttt{\footnotesize 20261126\_181034} \\
+SleepGPT & 0.611 & 0.669 & \texttt{\footnotesize 20261126\_181358} \\
+\midrule
+$|$FFT$|$ & 0.600 & 0.629 & \texttt{\footnotesize 20261126\_153047} \\
+MiniRocket & 0.637 & 0.827 & \texttt{\footnotesize 20261126\_153115} \\
+\midrule
+floor & 0.333 & 0.333 & \\
+\bottomrule
+\end{tabular}
+\caption{LargeKitchenAppliances: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Libras}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.872 & \texttt{\footnotesize 20261126\_131857} \\
+TS-TCC & 0.800 & \texttt{\footnotesize 20261126\_131939} \\
+TF-C & 0.800 & \texttt{\footnotesize 20261126\_132002} \\
+TF-JEPA & 0.778 & \texttt{\footnotesize 20261126\_132025} \\
+FEI & 0.767 & \texttt{\footnotesize 20261126\_132049} \\
+W-JEPA & 0.794 & \texttt{\footnotesize 20261126\_132123} \\
+TS-MTM & 0.683 & \texttt{\footnotesize 20261126\_132329} \\
+Series2Vec & 0.856 & \texttt{\footnotesize 20261126\_132407} \\
+FA-NT-Xent & 0.706 & \texttt{\footnotesize 20261126\_132441} \\
+SleepGPT & 0.711 & \texttt{\footnotesize 20261126\_132512} \\
+\midrule
+$|$FFT$|$ & 0.678 & \texttt{\footnotesize 20261126\_150955} \\
+MiniRocket & 0.933 & \texttt{\footnotesize 20261126\_151020} \\
+\midrule
+floor & 0.067 & \\
+\bottomrule
+\end{tabular}
+\caption{Libras: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Lightning2}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.803 & \texttt{\footnotesize 20261126\_141430} \\
+TS-TCC & 0.754 & \texttt{\footnotesize 20261126\_141522} \\
+TF-C & 0.705 & \texttt{\footnotesize 20261126\_141546} \\
+TF-JEPA & 0.738 & \texttt{\footnotesize 20261126\_141609} \\
+FEI & 0.623 & \texttt{\footnotesize 20261126\_141633} \\
+W-JEPA & 0.738 & \texttt{\footnotesize 20261126\_141659} \\
+TS-MTM & 0.705 & \texttt{\footnotesize 20261126\_141727} \\
+CRT & 0.705 & \texttt{\footnotesize 20261126\_141757} \\
+Series2Vec & 0.607 & \texttt{\footnotesize 20261126\_141827} \\
+FA-NT-Xent & 0.623 & \texttt{\footnotesize 20261126\_141857} \\
+SleepGPT & 0.623 & \texttt{\footnotesize 20261126\_141928} \\
+\midrule
+$|$FFT$|$ & 0.475 & \texttt{\footnotesize 20261126\_151823} \\
+MiniRocket & 0.770 & \texttt{\footnotesize 20261126\_151845} \\
+\midrule
+floor & 0.541 & \\
+\bottomrule
+\end{tabular}
+\caption{Lightning2: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Lightning7}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.822 & \texttt{\footnotesize 20261126\_134140} \\
+TS-TCC & 0.781 & \texttt{\footnotesize 20261126\_134226} \\
+TF-C & 0.726 & \texttt{\footnotesize 20261126\_134249} \\
+TF-JEPA & 0.699 & \texttt{\footnotesize 20261126\_134312} \\
+FEI & 0.575 & \texttt{\footnotesize 20261126\_134334} \\
+W-JEPA & 0.671 & \texttt{\footnotesize 20261126\_134358} \\
+TS-MTM & 0.685 & \texttt{\footnotesize 20261126\_134452} \\
+CRT & 0.575 & \texttt{\footnotesize 20261126\_134521} \\
+Series2Vec & 0.740 & \texttt{\footnotesize 20261126\_134548} \\
+FA-NT-Xent & 0.644 & \texttt{\footnotesize 20261126\_134617} \\
+SleepGPT & 0.479 & \texttt{\footnotesize 20261126\_134645} \\
+\midrule
+$|$FFT$|$ & 0.534 & \texttt{\footnotesize 20261126\_151327} \\
+MiniRocket & 0.849 & \texttt{\footnotesize 20261126\_151350} \\
+\midrule
+floor & 0.260 & \\
+\bottomrule
+\end{tabular}
+\caption{Lightning7: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{MoteStrain}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.891 & \texttt{\footnotesize 20261126\_123147} \\
+TS-TCC & 0.842 & \texttt{\footnotesize 20261126\_123229} \\
+TF-C & 0.787 & \texttt{\footnotesize 20261126\_123253} \\
+TF-JEPA & 0.853 & \texttt{\footnotesize 20261126\_123316} \\
+FEI & 0.692 & \texttt{\footnotesize 20261126\_123338} \\
+W-JEPA & 0.724 & \texttt{\footnotesize 20261126\_123402} \\
+TS-MTM & 0.711 & \texttt{\footnotesize 20261126\_123427} \\
+CRT & 0.686 & \texttt{\footnotesize 20261126\_123454} \\
+Series2Vec & 0.845 & \texttt{\footnotesize 20261126\_123523} \\
+SleepGPT & 0.769 & \texttt{\footnotesize 20261126\_123548} \\
+\midrule
+$|$FFT$|$ & 0.688 & \texttt{\footnotesize 20261126\_150233} \\
+MiniRocket & 0.918 & \texttt{\footnotesize 20261126\_150258} \\
+\midrule
+floor & 0.539 & \\
+\bottomrule
+\end{tabular}
+\caption{MoteStrain: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{NATOPS}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.906 & \texttt{\footnotesize 20261126\_155521} \\
+TS-TCC & 0.772 & \texttt{\footnotesize 20261126\_155629} \\
+TF-C & 0.844 & \texttt{\footnotesize 20261126\_155711} \\
+TF-JEPA & 0.856 & \texttt{\footnotesize 20261126\_155753} \\
+FEI & 0.694 & \texttt{\footnotesize 20261126\_155919} \\
+W-JEPA & 0.900 & \texttt{\footnotesize 20261126\_160002} \\
+TS-MTM & 0.778 & \texttt{\footnotesize 20261126\_160642} \\
+Series2Vec & 0.872 & \texttt{\footnotesize 20261126\_160752} \\
+FA-NT-Xent & 0.817 & \texttt{\footnotesize 20261126\_160859} \\
+SleepGPT & 0.817 & \texttt{\footnotesize 20261126\_160948} \\
+\midrule
+$|$FFT$|$ & 0.772 & \texttt{\footnotesize 20261126\_152941} \\
+MiniRocket & 0.928 & \texttt{\footnotesize 20261126\_153007} \\
+\midrule
+floor & 0.167 & \\
+\bottomrule
+\end{tabular}
+\caption{NATOPS: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{NonInvasiveFetalECGThorax1}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.918 & \texttt{\footnotesize 20261127\_101620} \\
+TS-TCC & 0.904 & \texttt{\footnotesize 20261127\_101736} \\
+TF-C & 0.855 & \texttt{\footnotesize 20261127\_101905} \\
+TF-JEPA & 0.872 & \texttt{\footnotesize 20261127\_102033} \\
+FEI & 0.917 & \texttt{\footnotesize 20261127\_102238} \\
+W-JEPA & 0.813 & \texttt{\footnotesize 20261127\_102450} \\
+TS-MTM & 0.817 & \texttt{\footnotesize 20261127\_105930} \\
+CRT & 0.751 & \texttt{\footnotesize 20261127\_110254} \\
+Series2Vec & 0.938 & \texttt{\footnotesize 20261127\_110613} \\
+FA-NT-Xent & 0.807 & \texttt{\footnotesize 20261127\_110906} \\
+SleepGPT & 0.880 & \texttt{\footnotesize 20261127\_111142} \\
+\midrule
+$|$FFT$|$ & 0.801 & \texttt{\footnotesize 20261126\_161918} \\
+MiniRocket & 0.950 & \texttt{\footnotesize 20261126\_162015} \\
+\midrule
+floor & 0.018 & \\
+\bottomrule
+\end{tabular}
+\caption{NonInvasiveFetalECGThorax1: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{PowerCons}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.889 & 0.961 & \texttt{\footnotesize 20261126\_134753} \\
+TS-TCC & 0.828 & 0.967 & \texttt{\footnotesize 20261126\_134836} \\
+TF-C & 0.867 & 0.950 & \texttt{\footnotesize 20261126\_134859} \\
+TF-JEPA & 0.883 & 0.983 & \texttt{\footnotesize 20261126\_134921} \\
+FEI & 0.839 & 0.944 & \texttt{\footnotesize 20261126\_134943} \\
+W-JEPA & 0.833 & 0.889 & \texttt{\footnotesize 20261126\_135007} \\
+TS-MTM & 0.772 & 0.828 & \texttt{\footnotesize 20261126\_135036} \\
+CRT & 0.894 & 0.944 & \texttt{\footnotesize 20261126\_135117} \\
+Series2Vec & 0.872 & 0.939 & \texttt{\footnotesize 20261126\_135150} \\
+FA-NT-Xent & 0.894 & 0.867 & \texttt{\footnotesize 20261126\_135223} \\
+SleepGPT & 0.872 & 0.922 & \texttt{\footnotesize 20261126\_135252} \\
+\midrule
+$|$FFT$|$ & 0.711 & 0.833 & \texttt{\footnotesize 20261126\_151446} \\
+MiniRocket & 0.867 & 0.994 & \texttt{\footnotesize 20261126\_151509} \\
+\midrule
+floor & 0.500 & 0.500 & \\
+\bottomrule
+\end{tabular}
+\caption{PowerCons: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{RacketSports}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.855 & \texttt{\footnotesize 20261126\_135415} \\
+TF-C & 0.763 & \texttt{\footnotesize 20261126\_135513} \\
+TF-JEPA & 0.750 & \texttt{\footnotesize 20261126\_135537} \\
+FEI & 0.645 & \texttt{\footnotesize 20261126\_135604} \\
+W-JEPA & 0.816 & \texttt{\footnotesize 20261126\_135628} \\
+TS-MTM & 0.796 & \texttt{\footnotesize 20261126\_135721} \\
+Series2Vec & 0.770 & \texttt{\footnotesize 20261126\_135759} \\
+FA-NT-Xent & 0.796 & \texttt{\footnotesize 20261126\_135831} \\
+SleepGPT & 0.651 & \texttt{\footnotesize 20261126\_135901} \\
+\midrule
+$|$FFT$|$ & 0.783 & \texttt{\footnotesize 20261126\_151537} \\
+MiniRocket & 0.875 & \texttt{\footnotesize 20261126\_151600} \\
+\midrule
+floor & 0.283 & \\
+\bottomrule
+\end{tabular}
+\caption{RacketSports: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{ScreenType}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.341 & 0.411 & \texttt{\footnotesize 20261126\_182145} \\
+TS-TCC & 0.323 & 0.419 & \texttt{\footnotesize 20261126\_182505} \\
+TF-C & 0.392 & 0.464 & \texttt{\footnotesize 20261126\_182735} \\
+TF-JEPA & 0.336 & 0.416 & \texttt{\footnotesize 20261126\_182912} \\
+FEI & 0.368 & 0.416 & \texttt{\footnotesize 20261126\_183054} \\
+W-JEPA & 0.416 & 0.440 & \texttt{\footnotesize 20261126\_183309} \\
+TS-MTM & 0.363 & 0.400 & \texttt{\footnotesize 20261126\_191210} \\
+CRT & 0.349 & 0.405 & \texttt{\footnotesize 20261126\_191609} \\
+Series2Vec & 0.403 & 0.515 & \texttt{\footnotesize 20261126\_192023} \\
+FA-NT-Xent & 0.432 & 0.549 & \texttt{\footnotesize 20261126\_192259} \\
+SleepGPT & 0.429 & 0.429 & \texttt{\footnotesize 20261126\_192504} \\
+\midrule
+$|$FFT$|$ & 0.432 & 0.437 & \texttt{\footnotesize 20261126\_153212} \\
+MiniRocket & 0.432 & 0.501 & \texttt{\footnotesize 20261126\_153236} \\
+\midrule
+floor & 0.333 & 0.333 & \\
+\bottomrule
+\end{tabular}
+\caption{ScreenType: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{SelfRegulationSCP1}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.727 & 0.768 & \texttt{\footnotesize 20261127\_112107} \\
+TS-TCC & 0.775 & 0.833 & \texttt{\footnotesize 20261127\_112156} \\
+TF-C & 0.775 & 0.812 & \texttt{\footnotesize 20261127\_112221} \\
+TF-JEPA & 0.754 & 0.741 & \texttt{\footnotesize 20261127\_112245} \\
+FEI & 0.788 & 0.771 & \texttt{\footnotesize 20261127\_112315} \\
+W-JEPA & 0.778 & 0.785 & \texttt{\footnotesize 20261127\_112345} \\
+TS-MTM & 0.754 & 0.761 & \texttt{\footnotesize 20261127\_112617} \\
+CRT & 0.785 & 0.679 & \texttt{\footnotesize 20261127\_112808} \\
+Series2Vec & 0.881 & 0.918 & \texttt{\footnotesize 20261127\_112903} \\
+FA-NT-Xent & 0.771 & 0.809 & \texttt{\footnotesize 20261127\_112958} \\
+SleepGPT & 0.775 & 0.741 & \texttt{\footnotesize 20261127\_113032} \\
+\midrule
+$|$FFT$|$ & 0.478 & 0.618 & \texttt{\footnotesize 20261126\_162742} \\
+MiniRocket & 0.877 & 0.932 & \texttt{\footnotesize 20261126\_162817} \\
+\midrule
+floor & 0.502 & 0.502 & \\
+\bottomrule
+\end{tabular}
+\caption{SelfRegulationSCP1: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{SelfRegulationSCP2}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.561 & 0.544 & \texttt{\footnotesize 20261127\_113632} \\
+TS-TCC & 0.567 & 0.533 & \texttt{\footnotesize 20261127\_113722} \\
+TF-C & 0.556 & 0.472 & \texttt{\footnotesize 20261127\_113745} \\
+TF-JEPA & 0.478 & 0.550 & \texttt{\footnotesize 20261127\_113807} \\
+FEI & 0.544 & 0.511 & \texttt{\footnotesize 20261127\_113837} \\
+W-JEPA & 0.594 & 0.517 & \texttt{\footnotesize 20261127\_113907} \\
+TS-MTM & 0.517 & 0.456 & \texttt{\footnotesize 20261127\_114258} \\
+CRT & 0.489 & 0.517 & \texttt{\footnotesize 20261127\_114458} \\
+Series2Vec & 0.567 & 0.533 & \texttt{\footnotesize 20261127\_114552} \\
+FA-NT-Xent & 0.539 & 0.494 & \texttt{\footnotesize 20261127\_114649} \\
+SleepGPT & 0.528 & 0.550 & \texttt{\footnotesize 20261127\_114719} \\
+\midrule
+$|$FFT$|$ & 0.528 & 0.483 & \texttt{\footnotesize 20261126\_162855} \\
+MiniRocket & 0.533 & 0.511 & \texttt{\footnotesize 20261126\_162927} \\
+\midrule
+floor & 0.500 & 0.500 & \\
+\bottomrule
+\end{tabular}
+\caption{SelfRegulationSCP2: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{SmallKitchenAppliances}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.720 & 0.747 & \texttt{\footnotesize 20261126\_193054} \\
+TS-TCC & 0.629 & 0.669 & \texttt{\footnotesize 20261126\_193327} \\
+TF-C & 0.680 & 0.701 & \texttt{\footnotesize 20261126\_193430} \\
+TF-JEPA & 0.499 & 0.592 & \texttt{\footnotesize 20261126\_193546} \\
+FEI & 0.589 & 0.661 & \texttt{\footnotesize 20261126\_193750} \\
+W-JEPA & 0.680 & 0.701 & \texttt{\footnotesize 20261126\_193926} \\
+TS-MTM & 0.629 & 0.688 & \texttt{\footnotesize 20261126\_201116} \\
+CRT & 0.624 & 0.731 & \texttt{\footnotesize 20261126\_201451} \\
+Series2Vec & 0.688 & 0.739 & \texttt{\footnotesize 20261126\_201706} \\
+FA-NT-Xent & 0.667 & 0.768 & \texttt{\footnotesize 20261126\_201918} \\
+SleepGPT & 0.773 & 0.813 & \texttt{\footnotesize 20261126\_202059} \\
+\midrule
+$|$FFT$|$ & 0.395 & 0.587 & \texttt{\footnotesize 20261126\_153349} \\
+MiniRocket & 0.744 & 0.808 & \texttt{\footnotesize 20261126\_153417} \\
+\midrule
+floor & 0.333 & 0.333 & \\
+\bottomrule
+\end{tabular}
+\caption{SmallKitchenAppliances: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{SonyAIBORobotSurface1}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.887 & \texttt{\footnotesize 20261126\_122715} \\
+TS-TCC & 0.947 & \texttt{\footnotesize 20261126\_122758} \\
+TF-C & 0.927 & \texttt{\footnotesize 20261126\_122821} \\
+TF-JEPA & 0.877 & \texttt{\footnotesize 20261126\_122843} \\
+FEI & 0.449 & \texttt{\footnotesize 20261126\_122905} \\
+W-JEPA & 0.799 & \texttt{\footnotesize 20261126\_122928} \\
+TS-MTM & 0.804 & \texttt{\footnotesize 20261126\_122953} \\
+CRT & 0.637 & \texttt{\footnotesize 20261126\_123016} \\
+Series2Vec & 0.802 & \texttt{\footnotesize 20261126\_123042} \\
+SleepGPT & 0.436 & \texttt{\footnotesize 20261126\_123106} \\
+\midrule
+$|$FFT$|$ & 0.930 & \texttt{\footnotesize 20261126\_150144} \\
+MiniRocket & 0.855 & \texttt{\footnotesize 20261126\_150208} \\
+\midrule
+floor & 0.429 & \\
+\bottomrule
+\end{tabular}
+\caption{SonyAIBORobotSurface1: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{SonyAIBORobotSurface2}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.899 & \texttt{\footnotesize 20261126\_123631} \\
+TS-TCC & 0.866 & \texttt{\footnotesize 20261126\_123711} \\
+TF-C & 0.887 & \texttt{\footnotesize 20261126\_123734} \\
+TF-JEPA & 0.837 & \texttt{\footnotesize 20261126\_123757} \\
+FEI & 0.736 & \texttt{\footnotesize 20261126\_123819} \\
+W-JEPA & 0.827 & \texttt{\footnotesize 20261126\_123844} \\
+TS-MTM & 0.839 & \texttt{\footnotesize 20261126\_123910} \\
+CRT & 0.740 & \texttt{\footnotesize 20261126\_123936} \\
+Series2Vec & 0.895 & \texttt{\footnotesize 20261126\_124003} \\
+FA-NT-Xent & 0.911 & \texttt{\footnotesize 20261126\_124030} \\
+SleepGPT & 0.692 & \texttt{\footnotesize 20261126\_124100} \\
+\midrule
+$|$FFT$|$ & 0.942 & \texttt{\footnotesize 20261126\_150324} \\
+MiniRocket & 0.891 & \texttt{\footnotesize 20261126\_150348} \\
+\midrule
+floor & 0.617 & \\
+\bottomrule
+\end{tabular}
+\caption{SonyAIBORobotSurface2: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{StarLightCurves}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.947 & 0.969 & \texttt{\footnotesize 20261127\_095141} \\
+TS-TCC & 0.953 & 0.965 & \texttt{\footnotesize 20261127\_095300} \\
+TF-C & 0.962 & 0.969 & \texttt{\footnotesize 20261127\_095350} \\
+TF-JEPA & 0.926 & 0.965 & \texttt{\footnotesize 20261127\_095437} \\
+FEI & 0.945 & 0.970 & \texttt{\footnotesize 20261127\_095522} \\
+W-JEPA & 0.931 & 0.960 & \texttt{\footnotesize 20261127\_095637} \\
+TS-MTM & 0.906 & 0.938 & \texttt{\footnotesize 20261127\_100125} \\
+CRT & 0.914 & 0.955 & \texttt{\footnotesize 20261127\_100512} \\
+Series2Vec & 0.958 & 0.969 & \texttt{\footnotesize 20261127\_100759} \\
+FA-NT-Xent & 0.842 & 0.946 & \texttt{\footnotesize 20261127\_100948} \\
+SleepGPT & 0.883 & 0.943 & \texttt{\footnotesize 20261127\_101044} \\
+\midrule
+$|$FFT$|$ & 0.945 & 0.962 & \texttt{\footnotesize 20261126\_161714} \\
+MiniRocket & 0.979 & 0.981 & \texttt{\footnotesize 20261126\_161759} \\
+\midrule
+floor & 0.577 & 0.577 & \\
+\bottomrule
+\end{tabular}
+\caption{StarLightCurves: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{ToeSegmentation1}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.934 & \texttt{\footnotesize 20261126\_130842} \\
+TS-TCC & 0.842 & \texttt{\footnotesize 20261126\_130928} \\
+TF-C & 0.833 & \texttt{\footnotesize 20261126\_130950} \\
+TF-JEPA & 0.667 & \texttt{\footnotesize 20261126\_131012} \\
+FEI & 0.811 & \texttt{\footnotesize 20261126\_131033} \\
+W-JEPA & 0.689 & \texttt{\footnotesize 20261126\_131057} \\
+TS-MTM & 0.636 & \texttt{\footnotesize 20261126\_131122} \\
+CRT & 0.575 & \texttt{\footnotesize 20261126\_131148} \\
+Series2Vec & 0.763 & \texttt{\footnotesize 20261126\_131215} \\
+FA-NT-Xent & 0.759 & \texttt{\footnotesize 20261126\_131241} \\
+SleepGPT & 0.662 & \texttt{\footnotesize 20261126\_131309} \\
+\midrule
+$|$FFT$|$ & 0.649 & \texttt{\footnotesize 20261126\_150822} \\
+MiniRocket & 0.974 & \texttt{\footnotesize 20261126\_150844} \\
+\midrule
+floor & 0.526 & \\
+\bottomrule
+\end{tabular}
+\caption{ToeSegmentation1: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{ToeSegmentation2}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.808 & \texttt{\footnotesize 20261126\_131351} \\
+TS-TCC & 0.831 & \texttt{\footnotesize 20261126\_131439} \\
+TF-C & 0.754 & \texttt{\footnotesize 20261126\_131501} \\
+TF-JEPA & 0.792 & \texttt{\footnotesize 20261126\_131523} \\
+FEI & 0.738 & \texttt{\footnotesize 20261126\_131544} \\
+W-JEPA & 0.792 & \texttt{\footnotesize 20261126\_131607} \\
+TS-MTM & 0.669 & \texttt{\footnotesize 20261126\_131631} \\
+CRT & 0.554 & \texttt{\footnotesize 20261126\_131656} \\
+Series2Vec & 0.738 & \texttt{\footnotesize 20261126\_131722} \\
+FA-NT-Xent & 0.746 & \texttt{\footnotesize 20261126\_131748} \\
+SleepGPT & 0.792 & \texttt{\footnotesize 20261126\_131815} \\
+\midrule
+$|$FFT$|$ & 0.762 & \texttt{\footnotesize 20261126\_150908} \\
+MiniRocket & 0.885 & \texttt{\footnotesize 20261126\_150930} \\
+\midrule
+floor & 0.815 & \\
+\bottomrule
+\end{tabular}
+\caption{ToeSegmentation2: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Trace}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 1.000 & \texttt{\footnotesize 20261126\_140256} \\
+TS-TCC & 1.000 & \texttt{\footnotesize 20261126\_140343} \\
+TF-C & 0.970 & \texttt{\footnotesize 20261126\_140408} \\
+TF-JEPA & 0.840 & \texttt{\footnotesize 20261126\_140432} \\
+FEI & 0.980 & \texttt{\footnotesize 20261126\_140454} \\
+W-JEPA & 1.000 & \texttt{\footnotesize 20261126\_140520} \\
+TS-MTM & 0.870 & \texttt{\footnotesize 20261126\_140550} \\
+CRT & 0.870 & \texttt{\footnotesize 20261126\_140622} \\
+Series2Vec & 1.000 & \texttt{\footnotesize 20261126\_140651} \\
+FA-NT-Xent & 0.990 & \texttt{\footnotesize 20261126\_140721} \\
+SleepGPT & 0.880 & \texttt{\footnotesize 20261126\_140751} \\
+\midrule
+$|$FFT$|$ & 0.730 & \texttt{\footnotesize 20261126\_151632} \\
+MiniRocket & 1.000 & \texttt{\footnotesize 20261126\_151656} \\
+\midrule
+floor & 0.190 & \\
+\bottomrule
+\end{tabular}
+\caption{Trace: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{TwoLeadECG}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.970 & \texttt{\footnotesize 20261126\_124146} \\
+TS-TCC & 0.981 & \texttt{\footnotesize 20261126\_124230} \\
+TF-C & 0.888 & \texttt{\footnotesize 20261126\_124254} \\
+TF-JEPA & 0.928 & \texttt{\footnotesize 20261126\_124318} \\
+FEI & 0.804 & \texttt{\footnotesize 20261126\_124341} \\
+W-JEPA & 0.715 & \texttt{\footnotesize 20261126\_124407} \\
+TS-MTM & 0.867 & \texttt{\footnotesize 20261126\_124433} \\
+CRT & 0.587 & \texttt{\footnotesize 20261126\_124459} \\
+Series2Vec & 0.995 & \texttt{\footnotesize 20261126\_124528} \\
+FA-NT-Xent & 0.983 & \texttt{\footnotesize 20261126\_124555} \\
+SleepGPT & 0.642 & \texttt{\footnotesize 20261126\_124624} \\
+\midrule
+$|$FFT$|$ & 0.957 & \texttt{\footnotesize 20261126\_150412} \\
+MiniRocket & 0.986 & \texttt{\footnotesize 20261126\_150436} \\
+\midrule
+floor & 0.500 & \\
+\bottomrule
+\end{tabular}
+\caption{TwoLeadECG: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Wafer}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+method & \multicolumn{2}{c}{label budget} & run \\
+ & 10\,\% & 100\,\% & \\
+\midrule
+TS2Vec & 0.987 & 0.997 & \texttt{\footnotesize 20261126\_144103} \\
+TS-TCC & 0.981 & 0.995 & \texttt{\footnotesize 20261126\_144204} \\
+TF-C & 0.981 & 0.985 & \texttt{\footnotesize 20261126\_144248} \\
+TF-JEPA & 0.989 & 0.996 & \texttt{\footnotesize 20261126\_144332} \\
+FEI & 0.961 & 0.990 & \texttt{\footnotesize 20261126\_144407} \\
+W-JEPA & 0.955 & 0.978 & \texttt{\footnotesize 20261126\_144448} \\
+TS-MTM & 0.978 & 0.977 & \texttt{\footnotesize 20261126\_144547} \\
+CRT & 0.936 & 0.972 & \texttt{\footnotesize 20261126\_144815} \\
+Series2Vec & 0.961 & 0.991 & \texttt{\footnotesize 20261126\_144931} \\
+FA-NT-Xent & 0.947 & 0.964 & \texttt{\footnotesize 20261126\_145109} \\
+SleepGPT & 0.927 & 0.983 & \texttt{\footnotesize 20261126\_145155} \\
+\midrule
+$|$FFT$|$ & 0.991 & 0.995 & \texttt{\footnotesize 20261126\_152154} \\
+MiniRocket & 0.991 & 1.000 & \texttt{\footnotesize 20261126\_152224} \\
+\midrule
+floor & 0.892 & 0.892 & \\
+\bottomrule
+\end{tabular}
+\caption{Wafer: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
+
+\subsection{Worms}
+\begin{table}[h]
+\centering
+\begin{tabular}{lcl}
+\toprule
+method & \multicolumn{1}{c}{label budget} & run \\
+ & 100\,\% & \\
+\midrule
+TS2Vec & 0.675 & \texttt{\footnotesize 20261126\_145736} \\
+TS-TCC & 0.701 & \texttt{\footnotesize 20261126\_145834} \\
+TF-C & 0.688 & \texttt{\footnotesize 20261126\_145901} \\
+TF-JEPA & 0.636 & \texttt{\footnotesize 20261126\_145926} \\
+FEI & 0.701 & \texttt{\footnotesize 20261126\_145951} \\
+W-JEPA & 0.584 & \texttt{\footnotesize 20261126\_150025} \\
+TS-MTM & 0.494 & \texttt{\footnotesize 20261126\_150358} \\
+CRT & 0.597 & \texttt{\footnotesize 20261126\_150448} \\
+Series2Vec & 0.636 & \texttt{\footnotesize 20261126\_150536} \\
+FA-NT-Xent & 0.675 & \texttt{\footnotesize 20261126\_150617} \\
+SleepGPT & 0.649 & \texttt{\footnotesize 20261126\_150653} \\
+\midrule
+$|$FFT$|$ & 0.688 & \texttt{\footnotesize 20261126\_152312} \\
+MiniRocket & 0.740 & \texttt{\footnotesize 20261126\_152336} \\
+\midrule
+floor & 0.429 & \\
+\bottomrule
+\end{tabular}
+\caption{Worms: test accuracy of the \texttt{logreg} probe, seed 0.}
+\end{table}
+\FloatBarrier
