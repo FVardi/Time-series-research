@@ -1,7 +1,7 @@
 # Spectral probe (D244) on Paderborn (Lessmeier 7.3, D220) at 32 kHz (D300): the benchmark subset's standard runs
 # (D276, D291-D294; CRT not run on Paderborn, D293) x 10 combinations. Listed by combination, so the windows of each
 # combination are rebuilt once. The 64 kHz runs probed before (TF-C variants, T-Loss, PatchTST, SimMTM, TS-JEPA)
-# no longer exist (D300). MiniRocket as reference row (D268): add its 32 kHz runs here when they have finished.
+# no longer exist (D300). MiniRocket (32 kHz) as reference row (D268).
 name: paderborn
 targets: [relative]  # D304: relative band energy only (was D244's four kinds)
 bands: data_driven  # D302: from the pooled spectrum of each run's training windows (data_bands.py); was n_bands: 16 (D244)
@@ -24,6 +24,7 @@ runs:
   - runs/20261202_015314_series2vec_paderborn_c0
   - runs/20261202_100728_fantxent_paderborn_c0
   - runs/20261202_102409_sleepgpt_paderborn_c0
+  - runs/20261207_082426_minirocket_paderborn_c0
   # combination 1
   - runs/20261201_142245_ts2vec_paderborn_c1
   - runs/20261201_144248_tstcc_paderborn_c1
@@ -35,6 +36,7 @@ runs:
   - runs/20261202_021015_series2vec_paderborn_c1
   - runs/20261202_100859_fantxent_paderborn_c1
   - runs/20261202_110816_sleepgpt_paderborn_c1
+  - runs/20261207_082720_minirocket_paderborn_c1
   # combination 2
   - runs/20261201_142415_ts2vec_paderborn_c2
   - runs/20261201_144827_tstcc_paderborn_c2
@@ -46,6 +48,7 @@ runs:
   - runs/20261202_022712_series2vec_paderborn_c2
   - runs/20261202_101036_fantxent_paderborn_c2
   - runs/20261202_115222_sleepgpt_paderborn_c2
+  - runs/20261207_083022_minirocket_paderborn_c2
   # combination 3
   - runs/20261201_142545_ts2vec_paderborn_c3
   - runs/20261201_145409_tstcc_paderborn_c3
@@ -57,6 +60,7 @@ runs:
   - runs/20261202_024420_series2vec_paderborn_c3
   - runs/20261202_101225_fantxent_paderborn_c3
   - runs/20261202_123607_sleepgpt_paderborn_c3
+  - runs/20261207_083332_minirocket_paderborn_c3
   # combination 4
   - runs/20261201_142715_ts2vec_paderborn_c4
   - runs/20261201_145939_tstcc_paderborn_c4
@@ -68,6 +72,7 @@ runs:
   - runs/20261202_030127_series2vec_paderborn_c4
   - runs/20261202_101358_fantxent_paderborn_c4
   - runs/20261202_131854_sleepgpt_paderborn_c4
+  - runs/20261207_083614_minirocket_paderborn_c4
   # combination 5
   - runs/20261201_142843_ts2vec_paderborn_c5
   - runs/20261201_150516_tstcc_paderborn_c5
@@ -79,6 +84,7 @@ runs:
   - runs/20261202_031824_series2vec_paderborn_c5
   - runs/20261202_101544_fantxent_paderborn_c5
   - runs/20261202_135844_sleepgpt_paderborn_c5
+  - runs/20261207_083845_minirocket_paderborn_c5
   # combination 6
   - runs/20261201_143014_ts2vec_paderborn_c6
   - runs/20261201_151050_tstcc_paderborn_c6
@@ -90,6 +96,7 @@ runs:
   - runs/20261202_033523_series2vec_paderborn_c6
   - runs/20261202_101742_fantxent_paderborn_c6
   - runs/20261202_143834_sleepgpt_paderborn_c6
+  - runs/20261207_084149_minirocket_paderborn_c6
   # combination 7
   - runs/20261201_143151_ts2vec_paderborn_c7
   - runs/20261201_151621_tstcc_paderborn_c7
@@ -101,6 +108,7 @@ runs:
   - runs/20261202_035225_series2vec_paderborn_c7
   - runs/20261202_101916_fantxent_paderborn_c7
   - runs/20261202_151855_sleepgpt_paderborn_c7
+  - runs/20261207_084443_minirocket_paderborn_c7
   # combination 8
   - runs/20261201_143359_ts2vec_paderborn_c8
   - runs/20261201_152221_tstcc_paderborn_c8
@@ -112,6 +120,7 @@ runs:
   - runs/20261202_040925_series2vec_paderborn_c8
   - runs/20261202_102053_fantxent_paderborn_c8
   - runs/20261202_160103_sleepgpt_paderborn_c8
+  - runs/20261207_084755_minirocket_paderborn_c8
   # combination 9
   - runs/20261201_143534_ts2vec_paderborn_c9
   - runs/20261201_152757_tstcc_paderborn_c9
@@ -123,3 +132,4 @@ runs:
   - runs/20261202_042624_series2vec_paderborn_c9
   - runs/20261202_102229_fantxent_paderborn_c9
   - runs/20261202_164251_sleepgpt_paderborn_c9
+  - runs/20261207_085044_minirocket_paderborn_c9

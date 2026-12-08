@@ -1,6 +1,6 @@
 # Shared-private JEPA (Paper 2; D331)
 
-Status: steps 1 (synthetic data, linear reference) and 2 (two-sensor JEPA, shared block: EMA, VICReg, W-MSE, SIGReg) run on seed 0; W-MSE and SIGReg match the linear reference, EMA and VICReg collapse dimensionally within 100 epochs. Herning test (D335-D337: W-MSE, broadband log energy in 0.5 ms windows) run on 4 Dec: the blocks do not separate and the probes are no better than the untrained encoder; next input step open.
+Status: steps 1 (synthetic data, linear reference) and 2 (two-sensor JEPA, shared block: EMA, VICReg, W-MSE, SIGReg) run on seed 0; W-MSE and SIGReg match the linear reference, EMA and VICReg collapse dimensionally within 100 epochs. Herning test (D335-D337: W-MSE, broadband log energy in 0.5 ms windows) run on 4 Dec: the blocks do not separate and the probes are no better than the untrained encoder; next input step open. Stage 1 Herning check without SSL, part A (D348), built 8 Dec, not run yet.
 
 Can a non-contrastive (JEPA) method split two synchronous sensors into a block both share and a private block per
 sensor, and does that split match the information split measured in `studies/sensor_complementarity` (D319)?
@@ -265,3 +265,27 @@ Seeds 0-4 (D343, layout "many"): condition 1 of the rule holds in every seed, co
   neighbours 0.12 and 0.19, and c still holds s (0.95-0.97). The front end learns a combination that cancels the
   private bands rather than one narrow filter on the shared band, so filter positions alone are not a reliable
   read-out of where the shared information lies. Separation stays clean in all seeds (s in p <= 0.013).
+
+## Herning check without SSL, stage 1: `stage1_features.py`, `stage1_probe.py` (D346, D348)
+
+Which bands, window lengths and statistics carry film-thickness information, before the JEPA input is fixed (D346).
+Part A (D348): per-sweep summaries of fixed band grids, ridge only.
+
+    uv run python studies/shared_private/stage1_features.py   # about 0.5 s per sweep (~30 min); needs shared_private_subset.npz
+    uv run python studies/shared_private/stage1_probe.py      # writes results/stage1_ridge.csv, prints R² tables
+
+Same 3,300 sweeps and split as the Herning test (D335). Per sensor: octave (Paper 1's bands) and 1/3-octave grids over
+Paper 1's ranges; windows 0.1, 0.25, 0.5, 1, 2, 5 ms; log power per window, kurtosis from 0.5 ms; mean and SD over
+the windows of a sweep (720 features in all). Harness ridge on h_rel, test R² over all test sweeps and within each oil
+(one fit, as Paper 1's `per_oil.py`); Paper 1's 154 statistics of the same sweeps as reference.
+
+Caveat: a window shorter than a few periods of a band's centre frequency carries little of that band (time-bandwidth
+product BT below 1: e.g. 0.5 ms in UL's lowest 1/3 octave, 0.63-0.79 kHz, gives BT of about 0.08), and the kurtosis
+there is biased low (Gaussian noise gives about 1.6 instead of 3 in the smoke test). Such features are kept, as
+designed; the per-band window rule (T_k = nu/(2 B_k)) is the proposed fix if they matter.
+
+Smoke test (container, synthetic sweeps whose level follows the label): runs end to end, 720 features, no NaN.
+
+Next (D263), settings asked after looking at part A: relational features (autocorrelation at lags, modulation spectrum
+of band energy, burst inter-arrival); within-sensor autocorrelation and cross-sensor coupling against a within-sweep
+shuffle.

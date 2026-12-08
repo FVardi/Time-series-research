@@ -1,0 +1,81 @@
+\chapter{Hamrock-Dowson labels}
+
+\section{Film thickness in a ball bearing contact}
+
+The lubricant film thickness in each ball-race contact is estimated with the
+Hamrock-Dowson equations for elastohydrodynamic (EHL) point contacts
+(Hamrock and Dowson, \emph{Isothermal elastohydrodynamic lubrication of point
+contacts,   Part III}, J.\ Lubr.\ Technol.\ 99(2), 1977). The central and
+minimum film thicknesses are
+\begin{align}
+  \frac{h_c}{R_x} &= 2.69\, U^{0.67}\, G^{0.53}\, W^{-0.067}
+                     \left(1 - 0.61\, e^{-0.73 k}\right), \label{eq:hd_central}\\
+  \frac{h_{\min}}{R_x} &= 3.63\, U^{0.68}\, G^{0.49}\, W^{-0.073}
+                     \left(1 - e^{-0.68 k}\right), \label{eq:hd_min}
+\end{align}
+with the dimensionless speed, material and load parameters
+\begin{equation}
+  U = \frac{\eta_0\, u}{E' R_x}, \qquad
+  G = \alpha\, E', \qquad
+  W = \frac{w}{E' R_x^2}.
+\end{equation}
+Here $\eta_0$ is the dynamic viscosity of the lubricant at atmospheric
+pressure and the operating temperature, $\alpha$ is its pressure-viscosity
+coefficient, $u$ is the mean entrainment velocity of the surfaces and $w$ is
+the normal load on the contact.
+
+\paragraph{Effective modulus.} For ball (a) and race (b),
+\begin{equation}
+  E' = \frac{2}{\dfrac{1-\nu_a^2}{E_a} + \dfrac{1-\nu_b^2}{E_b}},
+\end{equation}
+where $E$ and $\nu$ are Young's modulus and Poisson's ratio.
+
+\paragraph{Contact geometry.} For a ball of diameter $d$, pitch diameter
+$d_e$, contact angle $\beta$ and race conformity $f = r/d$ (race groove
+radius $r$), the effective radii in the rolling ($x$) and transverse ($y$)
+directions are
+\begin{align}
+  R_{x,i} &= \frac{d\,(d_e - d\cos\beta)}{2 d_e}, &
+  R_{y,i} &= \frac{f_i\, d}{2 f_i - 1}, \\
+  R_{x,o} &= \frac{d\,(d_e + d\cos\beta)}{2 d_e}, &
+  R_{y,o} &= \frac{f_o\, d}{2 f_o - 1},
+\end{align}
+for the inner (i) and outer (o) race contact. The ellipticity parameter is
+approximated by
+\begin{equation}
+  k = 1.0339 \left(\frac{R_y}{R_x}\right)^{0.636}.
+\end{equation}
+
+\paragraph{Entrainment velocity.} With inner and outer ring angular speeds
+$\omega_i$ and $\omega_o$ (rad/s), the mean surface velocity in both contacts
+is
+\begin{equation}
+  u = \frac{\left|\omega_o - \omega_i\right|\left(d_e^2 - d^2\cos^2\beta\right)}{4 d_e}.
+\end{equation}
+
+The inner race contact has the smaller $R_x$ and therefore normally the
+thinner film, so it is the one usually used to judge the lubrication
+condition.
+
+\section{Lubricants}
+
+\begin{itemize}
+\item Keratech 22
+\item Foodlube H1 power 22
+\item Foodlube high torq 150
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    Lubricant & Oil/Grease & Visc. @ 40 & Visc. @ 100 \\
+    Keratech 22 & Oil & 22 & \\
+    Foodlube H1 power 22 & 22 Oil & & \\
+    Foodlube high torq 150 & Oil & 150 & \\
+    \bottomrule
+  \end{tabular}
+  \caption{Lubricants}
+  \label{tab:luricants}
+\end{table}
+

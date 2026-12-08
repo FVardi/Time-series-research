@@ -103,6 +103,8 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D344 | 2026-12-07 | Spectral probe: a ridge fit whose exact solution does not fit in memory (sklearn's SVD fallback at a tiny alpha) is solved with solver 'lsqr' instead, printed; Paderborn config on the 32 kHz runs (D300) | Accepted |
 | D345 | 2026-12-07 | Sensor complementarity: oil as a fourth condition, Kruskal-Wallis ε² of each statistic across the oils within strata of fixed speed, temperature and load; runs assumed not to degrade the bearing | Accepted |
 | D346 | 2026-12-07 | Paper 2 direction: performance over front-end interpretability; learnable filters dropped from the method (ablation at most); fixed physics-based front end in physical units with dataset metadata (constant-Q bands, a few fixed window lengths, log power + kurtosis per band and window); method = shared-private JEPA with identity private predictor and HSIC; next a Herning check without SSL | Accepted |
+| D347 | 2026-12-08 | Sensor complementarity: statistics clustered (Ward) and projected by PCA on their signed conditional profile, ρ for speed, temperature, load and √ε² for oil | Accepted |
+| D348 | 2026-12-08 | Shared-private study: stage 1 Herning check without SSL, part A: D335 sweeps; octave and 1/3-octave bands over Paper 1's ranges; windows 0.1-5 ms; log power (+ kurtosis from 0.5 ms), mean and SD over windows; ridge only on h_rel, overall and within oil; relational and coupling parts after A | Accepted |
 
 ## Entries
 
@@ -1088,3 +1090,31 @@ Next: a Herning check without SSL of which bands, window lengths and statistics 
 **Alternatives:** learnable filter bank (D338-D343); learnable partition or time scales; full spectrum with sparse
 gates.
 **Consequences:** Project brief updated; check design (band grid, window lengths, statistics) asked one at a time.
+
+## D347 — Signed condition profile for clustering and PCA of the statistics (2026-12-08)
+**Status:** Accepted
+**Context:** `correlations.ipynb` groups the 154 statistics by how they follow the conditions (dendrogram heatmap) and
+projects them to 2 dimensions (PCA); this needs one profile per statistic.
+**Decision (user):** profile = signed conditional ρ (D323) for speed, temperature and load, and √ε² (D345) for oil
+(no sign; on the scale of |ρ|). Ward linkage on Euclidean distances; PCA to 2 components, columns not standardised (all
+on the scale of ρ, own choice); the conditions' loadings drawn as arrows.
+**Alternatives:** unsigned profile (ρ², ε²): mirrored statistics together; correlation among the statistics over the
+sweeps (redundancy rather than response); oil left out or ε² unchanged.
+**Consequences:** `correlations.ipynb` (clustering and PCA cells); no runs.
+
+## D348 — Shared-private study: stage 1 Herning check without SSL, part A (2026-12-08)
+**Status:** Accepted
+**Context:** D346: before fixing the JEPA input, check which bands, window lengths and statistics carry film-thickness
+information (within oils), without SSL.
+**Decision (user):** D335 sweeps and Paper 1's split; band grids over Paper 1's ranges (D316), octave (AE 4, UL 5) and
+1/3 octave (AE 12, UL 15); windows 0.5, 1, 2, 5 ms with log power and kurtosis, 0.1 and 0.25 ms log power only; per
+sweep the mean and SD over windows; ridge only (no LightGBM), h_rel, test R² overall and within each oil; compare
+power vs + kurtosis, octave vs 1/3 octave, AE vs UL vs both, window lengths; Paper 1's statistics as reference.
+Own choices: 1/3 octaves by the ratio 2^(1/3) halving from the top (each Paper 1 octave split in three); 0.25 ms =
+312 samples; kurtosis per window as Paper 1's (D49); SD with ddof 1. Planned after part A has been looked at (D263),
+settings asked then: relational features (autocorrelation at lags, modulation spectrum of band energy, burst
+inter-arrival), within-sensor autocorrelation and cross-sensor coupling (lagged cross-correlation of short-window
+energies, AE-burst-triggered UL averages), each against a within-sweep shuffle.
+**Alternatives:** LightGBM (excluded by the user); base-10 (ANSI/IEC) third-octave centres; per-band window lengths
+T_k = nu/(2 B_k) (proposed rule, not chosen yet).
+**Consequences:** `studies/shared_private/stage1_features.py`, `stage1_probe.py`; README section; no card changes.
