@@ -1,0 +1,155 @@
+,cluster
+AE broadband 31.2-500 kHz rms,2
+AE broadband 31.2-500 kHz skewness,6
+AE broadband 31.2-500 kHz kurtosis,1
+AE broadband 31.2-500 kHz crest_factor,1
+AE broadband 31.2-500 kHz shape_factor,1
+AE broadband 31.2-500 kHz margin_factor,1
+AE broadband 31.2-500 kHz mobility,6
+AE broadband 31.2-500 kHz complexity,5
+AE broadband 31.2-500 kHz dominant_frequency,5
+AE broadband 31.2-500 kHz center_frequency,6
+AE broadband 31.2-500 kHz spectral_bandwidth,6
+AE broadband 31.2-500 kHz spectral_skewness,2
+AE broadband 31.2-500 kHz spectral_kurtosis,2
+AE broadband 31.2-500 kHz spectral_flatness,6
+AE 31.2-62.5 kHz rms,2
+AE 31.2-62.5 kHz skewness,5
+AE 31.2-62.5 kHz kurtosis,1
+AE 31.2-62.5 kHz crest_factor,1
+AE 31.2-62.5 kHz shape_factor,1
+AE 31.2-62.5 kHz margin_factor,1
+AE 31.2-62.5 kHz mobility,5
+AE 31.2-62.5 kHz complexity,1
+AE 31.2-62.5 kHz dominant_frequency,5
+AE 31.2-62.5 kHz center_frequency,5
+AE 31.2-62.5 kHz spectral_bandwidth,5
+AE 31.2-62.5 kHz spectral_skewness,5
+AE 31.2-62.5 kHz spectral_kurtosis,5
+AE 31.2-62.5 kHz spectral_flatness,5
+AE 62.5-125 kHz rms,2
+AE 62.5-125 kHz skewness,6
+AE 62.5-125 kHz kurtosis,1
+AE 62.5-125 kHz crest_factor,1
+AE 62.5-125 kHz shape_factor,1
+AE 62.5-125 kHz margin_factor,1
+AE 62.5-125 kHz mobility,3
+AE 62.5-125 kHz complexity,6
+AE 62.5-125 kHz dominant_frequency,5
+AE 62.5-125 kHz center_frequency,3
+AE 62.5-125 kHz spectral_bandwidth,6
+AE 62.5-125 kHz spectral_skewness,5
+AE 62.5-125 kHz spectral_kurtosis,5
+AE 62.5-125 kHz spectral_flatness,5
+AE 125-250 kHz rms,2
+AE 125-250 kHz skewness,5
+AE 125-250 kHz kurtosis,1
+AE 125-250 kHz crest_factor,1
+AE 125-250 kHz shape_factor,1
+AE 125-250 kHz margin_factor,1
+AE 125-250 kHz mobility,6
+AE 125-250 kHz complexity,4
+AE 125-250 kHz dominant_frequency,6
+AE 125-250 kHz center_frequency,6
+AE 125-250 kHz spectral_bandwidth,5
+AE 125-250 kHz spectral_skewness,5
+AE 125-250 kHz spectral_kurtosis,5
+AE 125-250 kHz spectral_flatness,5
+AE 250-500 kHz rms,2
+AE 250-500 kHz skewness,5
+AE 250-500 kHz kurtosis,1
+AE 250-500 kHz crest_factor,1
+AE 250-500 kHz shape_factor,1
+AE 250-500 kHz margin_factor,1
+AE 250-500 kHz mobility,6
+AE 250-500 kHz complexity,2
+AE 250-500 kHz dominant_frequency,6
+AE 250-500 kHz center_frequency,6
+AE 250-500 kHz spectral_bandwidth,1
+AE 250-500 kHz spectral_skewness,2
+AE 250-500 kHz spectral_kurtosis,5
+AE 250-500 kHz spectral_flatness,5
+UL broadband 0-20 kHz rms,4
+UL broadband 0-20 kHz skewness,5
+UL broadband 0-20 kHz kurtosis,1
+UL broadband 0-20 kHz crest_factor,1
+UL broadband 0-20 kHz shape_factor,1
+UL broadband 0-20 kHz margin_factor,1
+UL broadband 0-20 kHz mobility,3
+UL broadband 0-20 kHz complexity,1
+UL broadband 0-20 kHz dominant_frequency,4
+UL broadband 0-20 kHz center_frequency,5
+UL broadband 0-20 kHz spectral_bandwidth,5
+UL broadband 0-20 kHz spectral_skewness,5
+UL broadband 0-20 kHz spectral_kurtosis,5
+UL broadband 0-20 kHz spectral_flatness,5
+UL 0.625-1.25 kHz rms,4
+UL 0.625-1.25 kHz skewness,5
+UL 0.625-1.25 kHz kurtosis,5
+UL 0.625-1.25 kHz crest_factor,5
+UL 0.625-1.25 kHz shape_factor,1
+UL 0.625-1.25 kHz margin_factor,5
+UL 0.625-1.25 kHz mobility,5
+UL 0.625-1.25 kHz complexity,1
+UL 0.625-1.25 kHz dominant_frequency,5
+UL 0.625-1.25 kHz center_frequency,5
+UL 0.625-1.25 kHz spectral_bandwidth,5
+UL 0.625-1.25 kHz spectral_skewness,5
+UL 0.625-1.25 kHz spectral_kurtosis,5
+UL 0.625-1.25 kHz spectral_flatness,5
+UL 1.25-2.5 kHz rms,2
+UL 1.25-2.5 kHz skewness,5
+UL 1.25-2.5 kHz kurtosis,5
+UL 1.25-2.5 kHz crest_factor,5
+UL 1.25-2.5 kHz shape_factor,1
+UL 1.25-2.5 kHz margin_factor,5
+UL 1.25-2.5 kHz mobility,6
+UL 1.25-2.5 kHz complexity,1
+UL 1.25-2.5 kHz dominant_frequency,5
+UL 1.25-2.5 kHz center_frequency,5
+UL 1.25-2.5 kHz spectral_bandwidth,5
+UL 1.25-2.5 kHz spectral_skewness,5
+UL 1.25-2.5 kHz spectral_kurtosis,5
+UL 1.25-2.5 kHz spectral_flatness,5
+UL 2.5-5 kHz rms,4
+UL 2.5-5 kHz skewness,5
+UL 2.5-5 kHz kurtosis,1
+UL 2.5-5 kHz crest_factor,1
+UL 2.5-5 kHz shape_factor,1
+UL 2.5-5 kHz margin_factor,1
+UL 2.5-5 kHz mobility,4
+UL 2.5-5 kHz complexity,6
+UL 2.5-5 kHz dominant_frequency,5
+UL 2.5-5 kHz center_frequency,5
+UL 2.5-5 kHz spectral_bandwidth,5
+UL 2.5-5 kHz spectral_skewness,5
+UL 2.5-5 kHz spectral_kurtosis,5
+UL 2.5-5 kHz spectral_flatness,5
+UL 5-10 kHz rms,4
+UL 5-10 kHz skewness,5
+UL 5-10 kHz kurtosis,1
+UL 5-10 kHz crest_factor,1
+UL 5-10 kHz shape_factor,1
+UL 5-10 kHz margin_factor,1
+UL 5-10 kHz mobility,3
+UL 5-10 kHz complexity,1
+UL 5-10 kHz dominant_frequency,3
+UL 5-10 kHz center_frequency,5
+UL 5-10 kHz spectral_bandwidth,5
+UL 5-10 kHz spectral_skewness,5
+UL 5-10 kHz spectral_kurtosis,5
+UL 5-10 kHz spectral_flatness,5
+UL 10-20 kHz rms,2
+UL 10-20 kHz skewness,5
+UL 10-20 kHz kurtosis,1
+UL 10-20 kHz crest_factor,1
+UL 10-20 kHz shape_factor,1
+UL 10-20 kHz margin_factor,1
+UL 10-20 kHz mobility,6
+UL 10-20 kHz complexity,1
+UL 10-20 kHz dominant_frequency,5
+UL 10-20 kHz center_frequency,5
+UL 10-20 kHz spectral_bandwidth,5
+UL 10-20 kHz spectral_skewness,5
+UL 10-20 kHz spectral_kurtosis,5
+UL 10-20 kHz spectral_flatness,5

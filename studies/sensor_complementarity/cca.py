@@ -86,14 +86,14 @@ def conditions(cfg):
     """Speed, temperature and load of every sweep of the study's runs, as correlations.ipynb (D317)."""
     from harness import windows
     from harness.data import canonical
-    from harness.labels import HERNING
+    from harness.labels import herning_rpm
 
     meta = canonical.load_metadata(cfg["data_root"], cfg["dataset"])
     caps = windows.select(meta, cfg["split"]["captures"])
     return pd.DataFrame({
         "run_id": caps.run_id,
         "capture_id": caps.capture_id,
-        "speed": caps.telem_vfd_cmd_hz * HERNING["rpm_per_cmd_hz"],  # rpm, as the label (D55)
+        "speed": herning_rpm(caps, cfg["dataset"]),  # rpm, as the label (measured, D366)
         "temperature": caps.telem_omron_pv_c,  # C, housing
         "load": [json.loads(e)["test_parameters"]["expected_load_g"] / 1000 for e in caps.run_extras],  # kg, nominal
     })

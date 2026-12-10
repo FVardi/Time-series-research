@@ -1,0 +1,341 @@
+split_seed,target,features,group,sensor,n_statistics,importance
+0,h_rel,both,sensor,AE,70,0.6234307340144629
+0,h_rel,both,sensor,UL,84,0.7574560401444903
+0,h_rel,both,cluster 1,all,45,0.35583280011606194
+0,h_rel,both,cluster 1,AE,22,0.2942049770071065
+0,h_rel,both,cluster 1,UL,23,0.12401787944076872
+0,h_rel,both,cluster 2,all,11,0.30805266241209317
+0,h_rel,both,cluster 2,AE,9,0.1894106864473455
+0,h_rel,both,cluster 2,UL,2,0.38486139662014734
+0,h_rel,both,cluster 3,all,5,0.08941214630524953
+0,h_rel,both,cluster 3,AE,2,0.08527022180855907
+0,h_rel,both,cluster 3,UL,3,0.06766915432705851
+0,h_rel,both,cluster 4,all,7,0.13525988809279768
+0,h_rel,both,cluster 4,AE,1,0.015449061836708872
+0,h_rel,both,cluster 4,UL,6,0.13090843697718654
+0,h_rel,both,cluster 5,all,69,0.16507979904217085
+0,h_rel,both,cluster 5,AE,22,0.15860405608043485
+0,h_rel,both,cluster 5,UL,47,0.03134859324642507
+0,h_rel,both,cluster 6,all,17,0.2992354772508232
+0,h_rel,both,cluster 6,AE,14,0.1752931686995215
+0,h_rel,both,cluster 6,UL,3,0.2678236670153872
+0,h_rel,ae,sensor,AE,70,0.8581719357594485
+0,h_rel,ae,cluster 1,all,22,0.4638198607170922
+0,h_rel,ae,cluster 2,all,9,0.18080060613728985
+0,h_rel,ae,cluster 3,all,2,0.12719409178936728
+0,h_rel,ae,cluster 4,all,1,0.18245860306604877
+0,h_rel,ae,cluster 5,all,22,0.34060469659077436
+0,h_rel,ae,cluster 6,all,14,0.27260421411988756
+0,h_rel,ul,sensor,UL,84,0.8361994825734217
+0,h_rel,ul,cluster 1,all,23,0.24403483898931916
+0,h_rel,ul,cluster 2,all,2,0.36595893857614104
+0,h_rel,ul,cluster 3,all,3,0.14824218099709396
+0,h_rel,ul,cluster 4,all,6,0.16270102104837725
+0,h_rel,ul,cluster 5,all,47,0.07698438441086633
+0,h_rel,ul,cluster 6,all,3,0.3247685108937342
+0,log_h_rel,both,sensor,AE,70,0.3691525524255514
+0,log_h_rel,both,sensor,UL,84,0.5902113499502152
+0,log_h_rel,both,cluster 1,all,45,0.22036513422066778
+0,log_h_rel,both,cluster 1,AE,22,0.17823628613399803
+0,log_h_rel,both,cluster 1,UL,23,0.07225970915649016
+0,log_h_rel,both,cluster 2,all,11,0.3392508737223833
+0,log_h_rel,both,cluster 2,AE,9,0.10277508257293762
+0,log_h_rel,both,cluster 2,UL,2,0.37162780569629905
+0,log_h_rel,both,cluster 3,all,5,0.060036744611004715
+0,log_h_rel,both,cluster 3,AE,2,0.053162207597832106
+0,log_h_rel,both,cluster 3,UL,3,0.060888433134148205
+0,log_h_rel,both,cluster 4,all,7,0.1363075904132308
+0,log_h_rel,both,cluster 4,AE,1,0.009510780385840054
+0,log_h_rel,both,cluster 4,UL,6,0.13034588485498647
+0,log_h_rel,both,cluster 5,all,69,0.12150606451340494
+0,log_h_rel,both,cluster 5,AE,22,0.11564622048951034
+0,log_h_rel,both,cluster 5,UL,47,0.026596097584130392
+0,log_h_rel,both,cluster 6,all,17,0.1880308040908545
+0,log_h_rel,both,cluster 6,AE,14,0.11233415502159856
+0,log_h_rel,both,cluster 6,UL,3,0.13950951014026391
+0,log_h_rel,ae,sensor,AE,70,0.6910948637637566
+0,log_h_rel,ae,cluster 1,all,22,0.24582716734085566
+0,log_h_rel,ae,cluster 2,all,9,0.2568163543062123
+0,log_h_rel,ae,cluster 3,all,2,0.08528271164988177
+0,log_h_rel,ae,cluster 4,all,1,0.15468337981788327
+0,log_h_rel,ae,cluster 5,all,22,0.21799615640601136
+0,log_h_rel,ae,cluster 6,all,14,0.23060103421031738
+0,log_h_rel,ul,sensor,UL,84,0.6756195825769491
+0,log_h_rel,ul,cluster 1,all,23,0.16009494817499814
+0,log_h_rel,ul,cluster 2,all,2,0.29487206550319495
+0,log_h_rel,ul,cluster 3,all,3,0.10864104554023386
+0,log_h_rel,ul,cluster 4,all,6,0.149239842143062
+0,log_h_rel,ul,cluster 5,all,47,0.06073019807744185
+0,log_h_rel,ul,cluster 6,all,3,0.19631938830982146
+1,h_rel,both,sensor,AE,70,0.6349005364530884
+1,h_rel,both,sensor,UL,84,0.7674851685967272
+1,h_rel,both,cluster 1,all,45,0.34787404782515136
+1,h_rel,both,cluster 1,AE,22,0.2904080097057921
+1,h_rel,both,cluster 1,UL,23,0.13307515747702664
+1,h_rel,both,cluster 2,all,11,0.3068953199592341
+1,h_rel,both,cluster 2,AE,9,0.1810203662625177
+1,h_rel,both,cluster 2,UL,2,0.37871295091569446
+1,h_rel,both,cluster 3,all,5,0.08582764832970083
+1,h_rel,both,cluster 3,AE,2,0.08165447840157178
+1,h_rel,both,cluster 3,UL,3,0.07248237693583923
+1,h_rel,both,cluster 4,all,7,0.13006174716054655
+1,h_rel,both,cluster 4,AE,1,0.016467654411774675
+1,h_rel,both,cluster 4,UL,6,0.12813198375483875
+1,h_rel,both,cluster 5,all,69,0.16073800791147413
+1,h_rel,both,cluster 5,AE,22,0.1537540514729071
+1,h_rel,both,cluster 5,UL,47,0.031079314579631052
+1,h_rel,both,cluster 6,all,17,0.3051517274782413
+1,h_rel,both,cluster 6,AE,14,0.1919368267569585
+1,h_rel,both,cluster 6,UL,3,0.2713937337291446
+1,h_rel,ae,sensor,AE,70,0.8630045672270538
+1,h_rel,ae,cluster 1,all,22,0.4701189253123987
+1,h_rel,ae,cluster 2,all,9,0.18429491485770236
+1,h_rel,ae,cluster 3,all,2,0.12051419007960124
+1,h_rel,ae,cluster 4,all,1,0.18056306689972235
+1,h_rel,ae,cluster 5,all,22,0.3501919625824275
+1,h_rel,ae,cluster 6,all,14,0.27712150501330246
+1,h_rel,ul,sensor,UL,84,0.8378135007434674
+1,h_rel,ul,cluster 1,all,23,0.24219648065806854
+1,h_rel,ul,cluster 2,all,2,0.3579425138657648
+1,h_rel,ul,cluster 3,all,3,0.14348749185310758
+1,h_rel,ul,cluster 4,all,6,0.18166826229559246
+1,h_rel,ul,cluster 5,all,47,0.07542176778858202
+1,h_rel,ul,cluster 6,all,3,0.3221954001324269
+1,log_h_rel,both,sensor,AE,70,0.37229345614002984
+1,log_h_rel,both,sensor,UL,84,0.5877125491622158
+1,log_h_rel,both,cluster 1,all,45,0.22076609056815596
+1,log_h_rel,both,cluster 1,AE,22,0.17670023794658965
+1,log_h_rel,both,cluster 1,UL,23,0.07272086111622647
+1,log_h_rel,both,cluster 2,all,11,0.33616821263076163
+1,log_h_rel,both,cluster 2,AE,9,0.10569393555616695
+1,log_h_rel,both,cluster 2,UL,2,0.3690862385272936
+1,log_h_rel,both,cluster 3,all,5,0.060768949572695005
+1,log_h_rel,both,cluster 3,AE,2,0.050401680402682246
+1,log_h_rel,both,cluster 3,UL,3,0.060956409208211354
+1,log_h_rel,both,cluster 4,all,7,0.13732212821562453
+1,log_h_rel,both,cluster 4,AE,1,0.00905026891991171
+1,log_h_rel,both,cluster 4,UL,6,0.1319410053185684
+1,log_h_rel,both,cluster 5,all,69,0.11954748957908896
+1,log_h_rel,both,cluster 5,AE,22,0.11331736324929247
+1,log_h_rel,both,cluster 5,UL,47,0.026308345993996528
+1,log_h_rel,both,cluster 6,all,17,0.18603954330953004
+1,log_h_rel,both,cluster 6,AE,14,0.1101916533473234
+1,log_h_rel,both,cluster 6,UL,3,0.13965200972960357
+1,log_h_rel,ae,sensor,AE,70,0.6801613170083144
+1,log_h_rel,ae,cluster 1,all,22,0.24309074242946985
+1,log_h_rel,ae,cluster 2,all,9,0.2396955924764866
+1,log_h_rel,ae,cluster 3,all,2,0.07045880738396301
+1,log_h_rel,ae,cluster 4,all,1,0.17414873575287368
+1,log_h_rel,ae,cluster 5,all,22,0.2140544475230694
+1,log_h_rel,ae,cluster 6,all,14,0.2072250561321183
+1,log_h_rel,ul,sensor,UL,84,0.6718115994200314
+1,log_h_rel,ul,cluster 1,all,23,0.16495494721622886
+1,log_h_rel,ul,cluster 2,all,2,0.29365673497064243
+1,log_h_rel,ul,cluster 3,all,3,0.11046385577988482
+1,log_h_rel,ul,cluster 4,all,6,0.1478091459524249
+1,log_h_rel,ul,cluster 5,all,47,0.059897814182020656
+1,log_h_rel,ul,cluster 6,all,3,0.1964896147138243
+2,h_rel,both,sensor,AE,70,0.6343046332006657
+2,h_rel,both,sensor,UL,84,0.7560372407841903
+2,h_rel,both,cluster 1,all,45,0.3696685464195806
+2,h_rel,both,cluster 1,AE,22,0.30690440169754984
+2,h_rel,both,cluster 1,UL,23,0.12775544706702513
+2,h_rel,both,cluster 2,all,11,0.305735620267199
+2,h_rel,both,cluster 2,AE,9,0.1927579037843133
+2,h_rel,both,cluster 2,UL,2,0.3821417715691162
+2,h_rel,both,cluster 3,all,5,0.0896385354374128
+2,h_rel,both,cluster 3,AE,2,0.08441418656692205
+2,h_rel,both,cluster 3,UL,3,0.07014570888071182
+2,h_rel,both,cluster 4,all,7,0.137781104649728
+2,h_rel,both,cluster 4,AE,1,0.014897995446833293
+2,h_rel,both,cluster 4,UL,6,0.13337433403006932
+2,h_rel,both,cluster 5,all,69,0.1599229637774566
+2,h_rel,both,cluster 5,AE,22,0.15249043912550167
+2,h_rel,both,cluster 5,UL,47,0.03194802864408148
+2,h_rel,both,cluster 6,all,17,0.2962826296751875
+2,h_rel,both,cluster 6,AE,14,0.16856260862561254
+2,h_rel,both,cluster 6,UL,3,0.26946743866853984
+2,h_rel,ae,sensor,AE,70,0.8397129213735448
+2,h_rel,ae,cluster 1,all,22,0.4675045636858543
+2,h_rel,ae,cluster 2,all,9,0.1741899380788659
+2,h_rel,ae,cluster 3,all,2,0.12677518054398082
+2,h_rel,ae,cluster 4,all,1,0.19871603826289616
+2,h_rel,ae,cluster 5,all,22,0.3417659894617646
+2,h_rel,ae,cluster 6,all,14,0.26208233950041315
+2,h_rel,ul,sensor,UL,84,0.8370176622317731
+2,h_rel,ul,cluster 1,all,23,0.23898772406667343
+2,h_rel,ul,cluster 2,all,2,0.36247268202784166
+2,h_rel,ul,cluster 3,all,3,0.14661196349264516
+2,h_rel,ul,cluster 4,all,6,0.16601121628492085
+2,h_rel,ul,cluster 5,all,47,0.07834042721190065
+2,h_rel,ul,cluster 6,all,3,0.31907468182507703
+2,log_h_rel,both,sensor,AE,70,0.3714525243631424
+2,log_h_rel,both,sensor,UL,84,0.5825836935651073
+2,log_h_rel,both,cluster 1,all,45,0.22144954898001817
+2,log_h_rel,both,cluster 1,AE,22,0.17704847055965087
+2,log_h_rel,both,cluster 1,UL,23,0.07535464048644121
+2,log_h_rel,both,cluster 2,all,11,0.334288959086427
+2,log_h_rel,both,cluster 2,AE,9,0.10188606356480519
+2,log_h_rel,both,cluster 2,UL,2,0.36363667557341683
+2,log_h_rel,both,cluster 3,all,5,0.06293114078231953
+2,log_h_rel,both,cluster 3,AE,2,0.052748102420164054
+2,log_h_rel,both,cluster 3,UL,3,0.06236531072801903
+2,log_h_rel,both,cluster 4,all,7,0.13353941231602465
+2,log_h_rel,both,cluster 4,AE,1,0.01087387386399512
+2,log_h_rel,both,cluster 4,UL,6,0.12677388349559834
+2,log_h_rel,both,cluster 5,all,69,0.12254317508483144
+2,log_h_rel,both,cluster 5,AE,22,0.11662470958565774
+2,log_h_rel,both,cluster 5,UL,47,0.026279149432056493
+2,log_h_rel,both,cluster 6,all,17,0.18850297842295916
+2,log_h_rel,both,cluster 6,AE,14,0.1101795983871929
+2,log_h_rel,both,cluster 6,UL,3,0.141855342702673
+2,log_h_rel,ae,sensor,AE,70,0.6749932241335846
+2,log_h_rel,ae,cluster 1,all,22,0.24362486075499443
+2,log_h_rel,ae,cluster 2,all,9,0.24417624522237244
+2,log_h_rel,ae,cluster 3,all,2,0.08331522723387705
+2,log_h_rel,ae,cluster 4,all,1,0.15199689636302202
+2,log_h_rel,ae,cluster 5,all,22,0.21823796435864715
+2,log_h_rel,ae,cluster 6,all,14,0.22834619397798434
+2,log_h_rel,ul,sensor,UL,84,0.6734050237518072
+2,log_h_rel,ul,cluster 1,all,23,0.16487812907314248
+2,log_h_rel,ul,cluster 2,all,2,0.2901578308152872
+2,log_h_rel,ul,cluster 3,all,3,0.1114171219059843
+2,log_h_rel,ul,cluster 4,all,6,0.14618042677591106
+2,log_h_rel,ul,cluster 5,all,47,0.05899336694961075
+2,log_h_rel,ul,cluster 6,all,3,0.1976987659630062
+3,h_rel,both,sensor,AE,70,0.6309487138511325
+3,h_rel,both,sensor,UL,84,0.7630067601558523
+3,h_rel,both,cluster 1,all,45,0.36763511286480816
+3,h_rel,both,cluster 1,AE,22,0.3070507653670891
+3,h_rel,both,cluster 1,UL,23,0.12988804516108465
+3,h_rel,both,cluster 2,all,11,0.3158116084970158
+3,h_rel,both,cluster 2,AE,9,0.17984279517072826
+3,h_rel,both,cluster 2,UL,2,0.38445864475580066
+3,h_rel,both,cluster 3,all,5,0.0900869419872739
+3,h_rel,both,cluster 3,AE,2,0.08343935537266833
+3,h_rel,both,cluster 3,UL,3,0.06551073568877026
+3,h_rel,both,cluster 4,all,7,0.13987941506719465
+3,h_rel,both,cluster 4,AE,1,0.014283472103079755
+3,h_rel,both,cluster 4,UL,6,0.13835866581831374
+3,h_rel,both,cluster 5,all,69,0.15805578506033524
+3,h_rel,both,cluster 5,AE,22,0.15091941629307665
+3,h_rel,both,cluster 5,UL,47,0.030727617839789948
+3,h_rel,both,cluster 6,all,17,0.28817547156110124
+3,h_rel,both,cluster 6,AE,14,0.18051207771425515
+3,h_rel,both,cluster 6,UL,3,0.2638345270956727
+3,h_rel,ae,sensor,AE,70,0.8369004174874388
+3,h_rel,ae,cluster 1,all,22,0.4708210724358085
+3,h_rel,ae,cluster 2,all,9,0.18248200790908536
+3,h_rel,ae,cluster 3,all,2,0.11419396310475419
+3,h_rel,ae,cluster 4,all,1,0.16348611231391952
+3,h_rel,ae,cluster 5,all,22,0.3486063928748685
+3,h_rel,ae,cluster 6,all,14,0.2601330425813562
+3,h_rel,ul,sensor,UL,84,0.8194689590899085
+3,h_rel,ul,cluster 1,all,23,0.23268486119102566
+3,h_rel,ul,cluster 2,all,2,0.3453930610942662
+3,h_rel,ul,cluster 3,all,3,0.14283716431443633
+3,h_rel,ul,cluster 4,all,6,0.15972550480155054
+3,h_rel,ul,cluster 5,all,47,0.07744313800180579
+3,h_rel,ul,cluster 6,all,3,0.32142941604921244
+3,log_h_rel,both,sensor,AE,70,0.3714158032172404
+3,log_h_rel,both,sensor,UL,84,0.5881363348700288
+3,log_h_rel,both,cluster 1,all,45,0.22066763852353602
+3,log_h_rel,both,cluster 1,AE,22,0.17891594065312422
+3,log_h_rel,both,cluster 1,UL,23,0.07256383051598664
+3,log_h_rel,both,cluster 2,all,11,0.3308273143037358
+3,log_h_rel,both,cluster 2,AE,9,0.10991884763997638
+3,log_h_rel,both,cluster 2,UL,2,0.36192554508096203
+3,log_h_rel,both,cluster 3,all,5,0.06201266701857426
+3,log_h_rel,both,cluster 3,AE,2,0.05230126765601308
+3,log_h_rel,both,cluster 3,UL,3,0.062374779299513426
+3,log_h_rel,both,cluster 4,all,7,0.14098152724564833
+3,log_h_rel,both,cluster 4,AE,1,0.008525427898237016
+3,log_h_rel,both,cluster 4,UL,6,0.13667438854975913
+3,log_h_rel,both,cluster 5,all,69,0.12435057150450239
+3,log_h_rel,both,cluster 5,AE,22,0.11865690123506939
+3,log_h_rel,both,cluster 5,UL,47,0.02505911016024328
+3,log_h_rel,both,cluster 6,all,17,0.18118906680927951
+3,log_h_rel,both,cluster 6,AE,14,0.10409267223228152
+3,log_h_rel,both,cluster 6,UL,3,0.1380432756918364
+3,log_h_rel,ae,sensor,AE,70,0.6769190365793709
+3,log_h_rel,ae,cluster 1,all,22,0.24694567861058583
+3,log_h_rel,ae,cluster 2,all,9,0.2437242425177494
+3,log_h_rel,ae,cluster 3,all,2,0.07209869608461618
+3,log_h_rel,ae,cluster 4,all,1,0.1637352883406763
+3,log_h_rel,ae,cluster 5,all,22,0.20768401024593897
+3,log_h_rel,ae,cluster 6,all,14,0.21288208125955954
+3,log_h_rel,ul,sensor,UL,84,0.6762661057496521
+3,log_h_rel,ul,cluster 1,all,23,0.16290322932990112
+3,log_h_rel,ul,cluster 2,all,2,0.2893585621809566
+3,log_h_rel,ul,cluster 3,all,3,0.1111849315444756
+3,log_h_rel,ul,cluster 4,all,6,0.14673110985783555
+3,log_h_rel,ul,cluster 5,all,47,0.06242872545627662
+3,log_h_rel,ul,cluster 6,all,3,0.2005102515828599
+4,h_rel,both,sensor,AE,70,0.607834206281388
+4,h_rel,both,sensor,UL,84,0.7430548560217725
+4,h_rel,both,cluster 1,all,45,0.3584325822286506
+4,h_rel,both,cluster 1,AE,22,0.2995734067118999
+4,h_rel,both,cluster 1,UL,23,0.1314076541422376
+4,h_rel,both,cluster 2,all,11,0.287350037519317
+4,h_rel,both,cluster 2,AE,9,0.17260222412222037
+4,h_rel,both,cluster 2,UL,2,0.3544327913418372
+4,h_rel,both,cluster 3,all,5,0.08912695937511295
+4,h_rel,both,cluster 3,AE,2,0.08221758437912917
+4,h_rel,both,cluster 3,UL,3,0.06974605565830773
+4,h_rel,both,cluster 4,all,7,0.13723021045868353
+4,h_rel,both,cluster 4,AE,1,0.014362083812417636
+4,h_rel,both,cluster 4,UL,6,0.13303817362493
+4,h_rel,both,cluster 5,all,69,0.15930540694536183
+4,h_rel,both,cluster 5,AE,22,0.15084730732488646
+4,h_rel,both,cluster 5,UL,47,0.03354607933223991
+4,h_rel,both,cluster 6,all,17,0.3036619927371326
+4,h_rel,both,cluster 6,AE,14,0.16903568240156266
+4,h_rel,both,cluster 6,UL,3,0.26937181007776345
+4,h_rel,ae,sensor,AE,70,0.8472701418532005
+4,h_rel,ae,cluster 1,all,22,0.4730110738936947
+4,h_rel,ae,cluster 2,all,9,0.18474235990927743
+4,h_rel,ae,cluster 3,all,2,0.1191675409326661
+4,h_rel,ae,cluster 4,all,1,0.18642583334617416
+4,h_rel,ae,cluster 5,all,22,0.33719134981992593
+4,h_rel,ae,cluster 6,all,14,0.2689062159860277
+4,h_rel,ul,sensor,UL,84,0.8422040677110928
+4,h_rel,ul,cluster 1,all,23,0.2385230350382664
+4,h_rel,ul,cluster 2,all,2,0.3617447326829506
+4,h_rel,ul,cluster 3,all,3,0.141461278430438
+4,h_rel,ul,cluster 4,all,6,0.17292986855674156
+4,h_rel,ul,cluster 5,all,47,0.07640128559142509
+4,h_rel,ul,cluster 6,all,3,0.32840236036978643
+4,log_h_rel,both,sensor,AE,70,0.3667294510313393
+4,log_h_rel,both,sensor,UL,84,0.584488869611375
+4,log_h_rel,both,cluster 1,all,45,0.21507903715900858
+4,log_h_rel,both,cluster 1,AE,22,0.17412408525115589
+4,log_h_rel,both,cluster 1,UL,23,0.07153080413643526
+4,log_h_rel,both,cluster 2,all,11,0.321154121955867
+4,log_h_rel,both,cluster 2,AE,9,0.10536455494652358
+4,log_h_rel,both,cluster 2,UL,2,0.35628644419018224
+4,log_h_rel,both,cluster 3,all,5,0.061410899803803244
+4,log_h_rel,both,cluster 3,AE,2,0.05373044989382093
+4,log_h_rel,both,cluster 3,UL,3,0.06005059098236738
+4,log_h_rel,both,cluster 4,all,7,0.1409961980332916
+4,log_h_rel,both,cluster 4,AE,1,0.009213079469728986
+4,log_h_rel,both,cluster 4,UL,6,0.13599494101913664
+4,log_h_rel,both,cluster 5,all,69,0.12202611232197816
+4,log_h_rel,both,cluster 5,AE,22,0.11492232779494187
+4,log_h_rel,both,cluster 5,UL,47,0.027279228783423027
+4,log_h_rel,both,cluster 6,all,17,0.18849176964610503
+4,log_h_rel,both,cluster 6,AE,14,0.11062113762147971
+4,log_h_rel,both,cluster 6,UL,3,0.14246495201634204
+4,log_h_rel,ae,sensor,AE,70,0.6711780099776151
+4,log_h_rel,ae,cluster 1,all,22,0.24949020082505996
+4,log_h_rel,ae,cluster 2,all,9,0.23060783585024547
+4,log_h_rel,ae,cluster 3,all,2,0.07522455544012926
+4,log_h_rel,ae,cluster 4,all,1,0.16978723855199632
+4,log_h_rel,ae,cluster 5,all,22,0.21198628671659023
+4,log_h_rel,ae,cluster 6,all,14,0.2149802888600534
+4,log_h_rel,ul,sensor,UL,84,0.6753043504732666
+4,log_h_rel,ul,cluster 1,all,23,0.15862611191978723
+4,log_h_rel,ul,cluster 2,all,2,0.2893045613978909
+4,log_h_rel,ul,cluster 3,all,3,0.10639743106680315
+4,log_h_rel,ul,cluster 4,all,6,0.14692327058293655
+4,log_h_rel,ul,cluster 5,all,47,0.06149895359679304
+4,log_h_rel,ul,cluster 6,all,3,0.2034511409436364

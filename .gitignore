@@ -5,3 +5,4 @@
 __pycache__/
 .pytest_cache/
 /studies/*/cache/
+/papers/*/cache/

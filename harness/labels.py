@@ -61,17 +61,30 @@ EXCLUSIONS = {
 }
 
 
-def herning_operating_point(c):
-    """(rpm, temperature in C) of one capture, or None if the sweep is excluded (D55, D312).
+# Shaft speed per Herning dataset. 'command': frequency-converter command x 59.5 (D55: the measured rpm was unreliable
+# on the September rig). 'measured': telem_rpm_meas (D366, as D360 for Paper 1: reliable on the November rig).
+SPEED = {"herning": "command", "herning_lubricant": "measured"}
 
-    rpm = frequency-converter command x 59.5 (the measured rpm is unreliable); temperature = the
-    Omron process value (measured on the housing). Excluded in every Herning dataset: cool-down tail
-    (temperature target 25) and rpm outside 50-3600 (this includes rpm target 0, VFD off). Excluded
-    where EXCLUSIONS says so: bearing not rotating (rpm target 100) and temperature below a minimum.
-    Needs the telemetry columns and run_dataset, which windows.select joins onto the captures.
+
+def herning_rpm(c, dataset):
+    """Shaft speed in rpm of one capture, or of a table of captures, of a Herning dataset (SPEED)."""
+    if SPEED[dataset] == "measured":  # stops on a dataset without a rule
+        return c.telem_rpm_meas
+    return c.telem_vfd_cmd_hz * HERNING["rpm_per_cmd_hz"]
+
+
+def herning_operating_point(c):
+    """(rpm, temperature in C) of one capture, or None if the sweep is excluded (D55, D312, D366).
+
+    rpm = the dataset's speed (SPEED: VFD command x 59.5 for the September run, measured for the
+    lubricant campaign); temperature = the Omron process value (measured on the housing). Excluded in
+    every Herning dataset: cool-down tail (temperature target 25) and rpm outside 50-3600 (this
+    includes VFD off). Excluded where EXCLUSIONS says so: bearing not rotating (rpm target 100) and
+    temperature below a minimum. Needs the telemetry columns and run_dataset, which windows.select
+    joins onto the captures.
     """
     h, rules = HERNING, EXCLUSIONS[c.run_dataset]  # stops on a dataset without rules
-    rpm = c.telem_vfd_cmd_hz * h["rpm_per_cmd_hz"]
+    rpm = herning_rpm(c, c.run_dataset)
     temp = c.telem_omron_pv_c
     excluded = (c.telem_temp_target == h["cooldown_temp_target"] or not h["rpm_min"] <= rpm <= h["rpm_max"]
                 or c.telem_rpm_target == rules["not_rotating_rpm_target"]
@@ -94,7 +107,7 @@ def herning_film(captures):
     """Herning (D309): label = relative Hamrock-Dowson minimum film thickness of the sweep's operating
     point (harness/film.py; regression); group = None (random split, as D169).
 
-    Operating point and exclusions as the kappa label (D55; per dataset, D312). Oil = the run's lubricant (runs table);
+    Operating point and exclusions as the kappa label (D55; per dataset, D312, D366). Oil = the run's lubricant (runs table);
     load = the run's nominal clamp load, test_parameters.expected_load_g in the file metadata (the
     load cell is not in the sweep telemetry; loads above 74 kg are estimates, +/-30 %). Needs the run
     columns, which windows.select joins onto the captures.

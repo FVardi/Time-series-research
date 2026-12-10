@@ -5,8 +5,10 @@ Usage (from the repository root, after stage1_features.py; seconds to minutes):
     uv run python studies/shared_private/stage1_probe.py
 
 Probe: the harness ridge (evaluate.ridge: standardised, alpha by 5-fold CV over 1e-4..1e4, seed 0; D58/D59/D170) on
-all training sweeps (100 % labels), target h_rel (D309); ridge only (user, D348). Test R² and MAE over all test sweeps
-and within each oil against the oil's own mean (one fit, as Paper 1's per_oil.py, D320).
+all training sweeps (100 % labels); ridge only (user, D348). Two targets, as Paper 1 (user, D350): h_rel (D309) and
+ln(h_rel) (D320). Test R² and MAE on the target's own scale over all test sweeps and within each oil against the oil's
+own mean (one fit, as Paper 1's per_oil.py, D320), and the MAE in h_rel units (log predictions exponentiated) so the
+two targets compare on one scale.
 Feature sets (D348): sensors AE / UL / both x grid octave / third x window 0.1 ... 5 ms, or all windows together x
 statistics log power / log power + kurtosis (kurtosis only from 0.5 ms); always the mean and SD over windows.
 Reference: Paper 1's 154 statistics of the same sweeps (stored, in shared_private_subset.npz), per sensor set.
@@ -25,6 +27,7 @@ SUBSET = "data/derived/herning_lubricant/shared_private_subset.npz"  # labels, s
 OUT = "studies/shared_private/results/stage1_ridge.csv"
 SEED = 0  # probe seed, as the harness runs (D239)
 SENSORS = {"AE": ["AE"], "UL": ["UL"], "both": ["AE", "UL"]}
+TARGETS = ["h_rel", "log_h_rel"]  # Paper 1's two targets (D320, D350)
 
 
 def feature_sets(desc):
@@ -41,18 +44,22 @@ def feature_sets(desc):
     return sets
 
 
-def score(key, Z, y, split, oil):
-    """Fit the ridge on the training sweeps; one row per oil (and 'all') with test R², MAE and the chosen alpha."""
+def score(key, Z, h, split, oil, target):
+    """Fit the ridge on the training sweeps for the target (h_rel h, or its log); one row per oil (and 'all') with test
+    R² and MAE on the target's scale, MAE in h_rel units and the chosen alpha."""
     from harness import evaluate
 
+    y = np.log(h) if target == "log_h_rel" else h
     tr, te = split == "train", split == "test"
     model = evaluate.ridge(Z[tr], y[tr], SEED)
     pred, y_te, oil_te = model.predict(Z[te]), y[te], oil[te]
+    pred_h = np.exp(pred) if target == "log_h_rel" else pred  # prediction in h_rel units
     rows = []
     for o, m in [("all", np.ones(len(y_te), bool))] + [(o, oil_te == o) for o in np.unique(oil_te)]:
-        rows.append(dict(zip(("sensors", "grid", "window_ms", "stats"), key), oil=o, n_features=Z.shape[1],
-                         n=int(m.sum()), r2=r2_score(y_te[m], pred[m]), mae=mean_absolute_error(y_te[m], pred[m]),
-                         alpha=model[-1].alpha))
+        rows.append(dict(target=target, **dict(zip(("sensors", "grid", "window_ms", "stats"), key)), oil=o,
+                         n_features=Z.shape[1], n=int(m.sum()), r2=r2_score(y_te[m], pred[m]),
+                         mae=mean_absolute_error(y_te[m], pred[m]),
+                         mae_h_rel=mean_absolute_error(h[te][m], pred_h[m]), alpha=model[-1].alpha))
     return rows
 
 
@@ -65,24 +72,27 @@ def main():
     F = f["F"].astype(float)
 
     rows = []
-    for key, cols in feature_sets(desc).items():
-        rows += score(key, F[:, cols], y, split, oil)
     sensor_of = np.array([n.split()[0] for n in sub["mssp_names"]])  # 'AE ...' or 'UL ...'
-    for name, chs in SENSORS.items():  # reference: Paper 1's statistics
-        rows += score((name, "paper1", "sweep", "154 statistics"), sub["mssp"][:, np.isin(sensor_of, chs)].astype(float),
-                      y, split, oil)
+    for target in TARGETS:
+        for key, cols in feature_sets(desc).items():
+            rows += score(key, F[:, cols], y, split, oil, target)
+        for name, chs in SENSORS.items():  # reference: Paper 1's statistics
+            rows += score((name, "paper1", "sweep", "154 statistics"),
+                          sub["mssp"][:, np.isin(sensor_of, chs)].astype(float), y, split, oil, target)
     table = pd.DataFrame(rows)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     table.to_csv(OUT, index=False)
 
-    # R² over all test sweeps, and the mean of the three within-oil R²
+    # per target: R² over all test sweeps, and the mean of the three within-oil R²
     table["within"] = table.oil != "all"
     keys = ["grid", "window_ms", "stats", "sensors"]
-    overall = table[~table.within].pivot_table(index=keys[:3], columns="sensors", values="r2")
-    within = table[table.within].groupby(keys).r2.mean().unstack("sensors")
-    with pd.option_context("display.width", 160, "display.precision", 3, "display.max_rows", 200):
-        print("Test R² of h_rel, all test sweeps:\n", overall[["AE", "UL", "both"]], "\n")
-        print("Test R² of h_rel within each oil, mean over the three oils:\n", within[["AE", "UL", "both"]])
+    for target in TARGETS:
+        t = table[table.target == target]
+        overall = t[~t.within].pivot_table(index=keys[:3], columns="sensors", values="r2")
+        within = t[t.within].groupby(keys).r2.mean().unstack("sensors")
+        with pd.option_context("display.width", 160, "display.precision", 3, "display.max_rows", 200):
+            print(f"Test R² of {target}, all test sweeps:\n", overall[["AE", "UL", "both"]], "\n")
+            print(f"Test R² of {target} within each oil, mean over the three oils:\n", within[["AE", "UL", "both"]], "\n")
     print(f"wrote {OUT}")
 
 

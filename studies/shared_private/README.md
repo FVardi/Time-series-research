@@ -1,6 +1,6 @@
 # Shared-private JEPA (Paper 2; D331)
 
-Status: steps 1 (synthetic data, linear reference) and 2 (two-sensor JEPA, shared block: EMA, VICReg, W-MSE, SIGReg) run on seed 0; W-MSE and SIGReg match the linear reference, EMA and VICReg collapse dimensionally within 100 epochs. Herning test (D335-D337: W-MSE, broadband log energy in 0.5 ms windows) run on 4 Dec: the blocks do not separate and the probes are no better than the untrained encoder; next input step open. Stage 1 Herning check without SSL, part A (D348), built 8 Dec, not run yet.
+Status: steps 1 (synthetic data, linear reference) and 2 (two-sensor JEPA, shared block: EMA, VICReg, W-MSE, SIGReg) run on seed 0; W-MSE and SIGReg match the linear reference, EMA and VICReg collapse dimensionally within 100 epochs. Herning test (D335-D337: W-MSE, broadband log energy in 0.5 ms windows) run on 4 Dec: the blocks do not separate and the probes are no better than the untrained encoder; next input step open. Stage 1 Herning check without SSL, part A (D348, D350) run 8-9 Dec: 1/3-octave log power, linear probe, R² 0.855 on ln(h_rel) (Paper 1's statistics 0.774); coupling test (D349) next.
 
 Can a non-contrastive (JEPA) method split two synchronous sensors into a block both share and a private block per
 sensor, and does that split match the information split measured in `studies/sensor_complementarity` (D319)?
@@ -286,6 +286,98 @@ designed; the per-band window rule (T_k = nu/(2 B_k)) is the proposed fix if the
 
 Smoke test (container, synthetic sweeps whose level follows the label): runs end to end, 720 features, no NaN.
 
+Part A result (8 Dec, run by the user; seed 0, one split; `results/stage1_ridge.csv`): test R² of h_rel, all test
+sweeps, both sensors: 1/3 octave, all windows, power 0.73 (AE 0.63, UL 0.53); octave, all windows, power + kurtosis
+0.65; Paper 1's 154 statistics on the same sweeps 0.61 (AE 0.38, UL 0.54). 1/3 octave beats octave, mostly for AE;
+window length matters little; kurtosis helps the octave grid (+0.03 to +0.07), not the 1/3-octave grid once all
+windows are in (multi-scale power carries much of it: kurt = 1 + Var(x²)/E[x²]²). Within-oil R² is negative for
+Foodlube H1 Power and near zero for Keratech 22, as for Paper 1's statistics with ridge on h_rel (per-oil offsets);
+with log h_rel Paper 1's ridge is positive within those oils, so the probe now also fits ln(h_rel) (D350).
+
+Log target (9 Dec, D350; seed 0, one split): test R² of ln(h_rel), both sensors, all test sweeps / within Foodlube H1
+Power 22, Foodlube High Torq 150, Keratech 22; MAE in h_rel units:
+- 1/3 octave, all windows, power: 0.855 / 0.80, 0.70, 0.83; MAE 0.377 (h_rel target: 0.535);
+- + kurtosis: 0.856 / 0.80, 0.71, 0.83; MAE 0.372;
+- octave, all windows, power + kurtosis: 0.789 / 0.75, 0.50, 0.79; MAE 0.447;
+- Paper 1's 154 statistics: 0.774 / 0.76, 0.45, 0.77; MAE 0.532.
+Per sensor (1/3 octave, all windows, power): AE 0.71, UL 0.75 (Paper 1: 0.62, 0.67). A single window length gives
+0.81-0.84 (both, 1/3 octave, power). With the log target the within-oil R² are positive for all three oils; the 1/3-
+octave power features beat Paper 1's statistics in every oil, most in Foodlube High Torq 150 (0.70 vs 0.45), and
+kurtosis adds nothing at 1/3 octave. Reference for step 2: a linear probe on per-sweep means and SDs of 1/3-octave
+log power reaches 0.855 (ln h_rel).
+
+User's expectation (8 Dec): AE-UL coupling is not only rotational; some transient bursts start at the same time in
+both sensors but last differently long (modulation differs). Coupling test (D349): energy cross-correlation at lags and burst-onset coincidence with
+onset-triggered averages, both against a circular time shift of one sensor against the other (keeps each sensor's bursts and
+durations, breaks only the alignment); settings asked later. Suggested for the method, not decided: onset timing as candidate shared information and burst duration/decay as candidate
+private information.
+
+Options, not built (D263): further within-window statistics (kurtosis in longer windows, spectral kurtosis,
+cross-band coupling); an encoder over all windows (bands x windows; 1-D temporal conv or transformer with bands as
+channels; needs input masking so context and target windows are encoded separately).
+
+Coupling test part 1 (D351): `uv run python studies/shared_private/stage1_coupling.py` (seconds; needs
+shared_private_subset.npz). Per sweep the correlation of AE and UL broadband 0.5 ms log energies at lags +-10 ms,
+r(0) against all circular shifts of >= 10 ms. Smoke test (synthetic: bursts with common onsets, UL four windows
+long, AE one): coupled sweeps p < 0.05 in 100 %, independent in 5.5 %; mean r(tau) raised at tau = 0..3 windows only
+(UL after AE), so a duration difference shows as an asymmetric curve.
+
+Result (9 Dec, 3,300 sweeps): p < 0.05 in 23 % of sweeps (5 % expected without coupling); median r(0) 0.055 (10-90 %:
+-0.15 to 0.29), median null -0.005. Strongest at 150 kg (44 %, median r(0) 0.15; 14 and 60 kg 18 % and 15 %) and
+rising with temperature (quartiles 17, 20, 24, 32 %); little difference between oils (20-28 %) or speed quartiles
+(20-27 %). Mean r(tau): peak at 0 (0.059) and +0.5 ms (0.046), slightly higher after than before (-0.5 ms: 0.038), but
+also side lobes at -2 to -3 ms (0.06) and +5 to +7 ms (0.04) with dips at +2.5 ms and +-10 ms, which survive the
+average over all speeds (so not tied to rotation; electrical or other speed-independent origin not excluded).
+Coupling is real but weak on average (r(0)^2 about 0.003) and concentrated in part of the conditions; one-sided test,
+so negative r(0) (10 % of sweeps below -0.15) is not tested.
+Side-lobe diagnostic (D353): the same script also writes mean cross and auto curves (+-20 ms) per speed quartile
+(results/stage1_coupling_curves.csv) and prints the lags of their maxima. Smoke test (a 100 Hz component common to
+both, UL 2.5 ms later): auto maxima at 10 ms in both sensors and cross maxima at 2.5 + k x 10 ms in every quartile.
+
+Result (9 Dec): the side lobes are speed-dependent, not a fixed-frequency source. First autocorrelation maximum, AE /
+UL, per speed quartile: 100-800 rpm none clear within 20 ms; 800-1500 rpm 13.5 / 12.5 ms (weak, r 0.14 / 0.09);
+1500-2300 rpm 8 / 8.5 ms (r 0.20 / 0.17; second at 16.5-17 ms); 2300-3000 rpm 6 / 6 ms (r 0.30 / 0.26; further at
+12.5, 18.5 ms). Period x rpm is roughly constant: about 3.7-4.0 x the shaft frequency at the quartile midpoints (rough:
+wide bins, 0.5 ms lag steps), the range of an outer-race ball-pass frequency (BPFO = (n/2)(1 - d/D) f_r, d_pw 38 mm;
+ball count and diameter not checked). Both sensors' energies carry this modulation, and so does the cross curve at
+the same period (1500-2300 rpm: maxima -2, +6, +14.5 ms, r up to 0.13), with an AE-UL phase offset (cross maximum at
+-2 ms there, i.e. UL modulation about 2 ms ahead); at 2300-3000 rpm the cross curve is weak (<= 0.05). At 100-800 rpm
+the cross curve has only a narrow peak at 0 to +0.5 ms (0.07, 0.05): the transient-type coupling. The lobes of the
+all-speed average (D351) are these periodicities partly surviving the average (periods 6-13 ms overlap), so the
+earlier reading "not tied to rotation" was wrong. No evidence of mains pickup at this resolution. Bearing: 9 balls,
+so BPFO = 4.5 (1 - d/D) f_r = 3.4-3.7 f_r for d = 7-9 mm. Geometry-dependent inputs are left out of the method
+(D354: geometry not available for all data).
+
 Next (D263), settings asked after looking at part A: relational features (autocorrelation at lags, modulation spectrum
 of band energy, burst inter-arrival); within-sensor autocorrelation and cross-sensor coupling against a within-sweep
 shuffle.
+
+## Step 2 on Herning: `stage2_features.py`, `jepa_herning.py` (D355)
+
+    uv run python studies/shared_private/stage2_features.py   # ~20-30 min; 1/3-octave log power per 0.5 ms window
+    uv run python studies/shared_private/jepa_herning.py      # W-MSE; results/jepa_herning_third_wmse*.csv
+
+Input: per sweep 200 windows x (AE 12 + UL 15) 1/3-octave log powers. Method as the 4 Dec test, with the identity
+private predictor (D340; context and target whitened with one matrix) and normalised HSIC (D341). Encoder order-free
+(per-window MLP, mean over windows). Probes on h_rel, ln h_rel, speed, temperature, load at 1, 10, 100 % labels;
+baselines: ridge on the input's per-sweep mean + SD (the bar for this input), Paper 1's statistics, untrained encoder.
+
+Smoke test (container, synthetic: one shared and one private factor per sensor at sweep level, window noise): runs
+end to end (VICReg switch too). With blocks 1 + 1 the split is clean: shared block -> shared factor R² 0.996,
+private AE -> its factor 0.98, private UL -> 0.95, the other sensor's factor in a private block <= 0.04, test
+canonical correlations c~p within a sensor <= 0.11. With blocks 4 + 4 on this 1 + 1 truth, the surplus whitened
+dimensions of c fill with private factors (c -> each private factor 0.90): the shared block size must not exceed
+the shared dimension. Herning keeps 4 + 4 (Paper 1's CCA: 4 AE-UL pairs with test rho > 0.7); the block diagnostics
+show whether that holds.
+
+Result on Herning (9 Dec, W-MSE, seed 0; 2,640 training, 660 test sweeps), test R² at 100 % labels:
+- ln h_rel: all blocks 0.52 (shared 0.33, private AE 0.15, private UL 0.33); untrained encoder 0.57; ridge on the
+  input's mean + SD 0.84 (AE 0.64, UL 0.75); Paper 1's statistics 0.77. At 1 % labels (26 sweeps): all blocks 0.24,
+  untrained 0.35, input mean + SD 0.27, Paper 1 0.14.
+- speed / temperature / load from all blocks 0.89 / 0.63 / 0.73 (input mean + SD 0.97 / 0.89 / 0.90); the shared
+  block is mostly speed (0.83).
+- Blocks: shared aligned (test canonical correlations c_AE ~ c_UL 0.99, 0.98, 0.96, 0.92), but low effective rank
+  (RankMe c_AE 1.6, c_UL 2.3, p 1.7 of 4), and not separated: c ~ p within a sensor 0.97, 0.84 (AE) and 0.98, 0.83
+  (UL), p_AE ~ p_UL 0.77, 0.51, although the HSIC term is small (0.04 at the end).
+So the trained representation is below the untrained encoder and far below the simple summary of the same input;
+the shared/private split is not achieved on Herning.

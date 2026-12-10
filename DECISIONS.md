@@ -65,7 +65,7 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D306 | 2026-11-30 | Quick tests of ideas in `studies/ideas/`, scored on a held-out 20 % of the training data; the test set is not used until an idea becomes a method | Accepted |
 | D307 | 2026-11-30 | Spectral probe at each dataset's benchmark label budgets (1/10/100 %, 10/100 % or 100 %), unstratified subsets (D170); supersedes D246's all-training-windows-only | Accepted |
 | D308 | 2026-11-30 | Speech Commands v2 dropped from the benchmark (about 3 GPU days left for FEI, W-JEPA, Series2Vec and SleepGPT); existing runs kept, not compared | Accepted |
-| D309 | 2026-12-01 | Herning: relative Hamrock-Dowson minimum film thickness as a second label (`labels: herning_film`, `harness/film.py`) for the lubricant/load campaign; λ (roughness) later; oil properties partly estimated | Accepted |
+| D309 | 2026-12-01 | Herning: relative Hamrock-Dowson minimum film thickness as a second label (`labels: herning_film`, `harness/film.py`) for the lubricant/load campaign; λ (roughness) later; oil properties partly estimated | Accepted; oil properties superseded by D352 |
 | D310 | 2026-12-01 | Herning AE-UL coherence (EDA): envelopes only, per setpoint, modulation up to 2 kHz; UL 3–8 kHz, AE 36–44 and 50–560 kHz, because UL is heterodyned | Accepted |
 | D311 | 2026-12-01 | The November Herning lubricant campaign is its own dataset `herning_lubricant` (5 MHz, 0.1-s sweeps, hybrid bearing); the September run stays `herning`; slip-ring twins converted as separate runs; SP channel not converted (broken) | Accepted |
 | D312 | 2026-12-01 | `herning_lubricant`: sweeps at the 100 rpm target and below 38 °C keep their labels (bearing turns, 30 °C is a real step); cool-down and VFD off stay excluded; exclusion rules per dataset in `labels.EXCLUSIONS` | Accepted |
@@ -104,7 +104,25 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D345 | 2026-12-07 | Sensor complementarity: oil as a fourth condition, Kruskal-Wallis ε² of each statistic across the oils within strata of fixed speed, temperature and load; runs assumed not to degrade the bearing | Accepted |
 | D346 | 2026-12-07 | Paper 2 direction: performance over front-end interpretability; learnable filters dropped from the method (ablation at most); fixed physics-based front end in physical units with dataset metadata (constant-Q bands, a few fixed window lengths, log power + kurtosis per band and window); method = shared-private JEPA with identity private predictor and HSIC; next a Herning check without SSL | Accepted |
 | D347 | 2026-12-08 | Sensor complementarity: statistics clustered (Ward) and projected by PCA on their signed conditional profile, ρ for speed, temperature, load and √ε² for oil | Accepted |
-| D348 | 2026-12-08 | Shared-private study: stage 1 Herning check without SSL, part A: D335 sweeps; octave and 1/3-octave bands over Paper 1's ranges; windows 0.1-5 ms; log power (+ kurtosis from 0.5 ms), mean and SD over windows; ridge only on h_rel, overall and within oil; relational and coupling parts after A | Accepted |
+| D348 | 2026-12-08 | Shared-private study: stage 1 Herning check without SSL, part A: D335 sweeps; octave and 1/3-octave bands over Paper 1's ranges; windows 0.1-5 ms; log power (+ kurtosis from 0.5 ms), mean and SD over windows; ridge only on h_rel, overall and within oil; relational and coupling parts after A | Accepted; coupling part superseded by D349 |
+| D349 | 2026-12-08 | Shared-private study, stage 1 coupling test: both energy cross-correlation at lags and burst-onset coincidence with onset-triggered averages (AE->UL and UL->AE), each against a circular time shift of one sensor (replaces D348's within-sweep window shuffle); settings asked later | Accepted |
+| D350 | 2026-12-09 | Shared-private study, stage 1 probe: ln(h_rel) as a second target next to h_rel (Paper 1's two targets, D320), all feature sets and the Paper 1 reference; MAE also in h_rel units | Accepted |
+| D351 | 2026-12-09 | Shared-private study, stage 1 coupling test part 1: broadband 0.5 ms log energies (D337); per sweep r(tau) for +-10 ms, r(0) against all 161 circular shifts of >= 10 ms, one-sided p; share of sweeps with p < 0.05 overall and per oil, load, speed and temperature quartile; onset part (burst detection) after this | Accepted |
+| D352 | 2026-12-09 | Herning film label: α_film (Villamayor Table 8) with Roelands' temperature shape on the proxy's own viscosity; Keratech ν₁₀₀ = 4.29 (VI 100); densities from the SDS (proxy PAO4 for Hi-Power); expansion per proxy from Villamayor Table 1 | Accepted |
+| D353 | 2026-12-09 | Shared-private study, coupling test: diagnostic of the side lobes in the mean r(tau): mean cross curve and each sensor's autocorrelation of the 0.5 ms broadband energies, lags +-20 ms, overall and per speed quartile, with the lags of their local maxima (fixed-frequency vs speed-dependent source) | Accepted |
+| D354 | 2026-12-09 | Shared-private study: no bearing-geometry-dependent inputs (ball-pass or other structural frequencies) in the front end, as the geometry is not available for all data; the ball-pass-like modulation (D353) stays a finding; generic, geometry-free temporal structure only as a later option | Accepted |
+| D355 | 2026-12-09 | Shared-private study, step 2 on Herning: input 1/3-octave log power per 0.5 ms window (AE 12, UL 15 bands; no kurtosis, departing from D346); identity private predictor (D340) with context and target whitened by one matrix; normalised HSIC separation (D341); probes also on ln h_rel; baseline ridge on the input's per-sweep mean + SD; encoder, blocks 4 + 4 and training unchanged | Accepted |
+| D356 | 2026-12-09 | Paper 1 in `papers/paper1_ae_ul/`: one exported sweep table (only harness user), label, correlations, random splits and hold-outs as plain scripts; reproduces the study exactly; 9 runs (High Torq 150 kg added) | Accepted |
+| D357 | 2026-12-09 | Paper 1 analysis plan: iso-film test (within runs tested, across runs descriptive), permutation tests with whole setpoints shuffled + BH + bootstrap intervals, LightGBM SHAP summed by sensor, band and statistic family | Accepted |
+| D358 | 2026-12-09 | Paper 1 correlation tests: stratified permutation test of the weighted mean ρ with setpoints shuffled (9,999), BH over 154 statistics, bootstrap intervals over strata (9,999); load: sign share | Accepted; statistic superseded by D359 |
+| D359 | 2026-12-09 | Paper 1 correlation tests with the measured operating point: setpoints' mean values shuffled, each sweep keeps its deviation | Accepted |
+| D360 | 2026-12-09 | Paper 1: h_rel from measured speed and temperature, nominal load; strata by the setpoint nearest to the measured values; measured speed < 50 rpm excluded | Accepted |
+| D361 | 2026-12-09 | Paper 1 iso-film test: bins of 0.1 in ln h_rel within runs, ρ with measured speed and temperature inside bins, tests as D358/D359, the label as reference | Accepted; temperature dropped by D362 |
+| D362 | 2026-12-09 | Paper 1 iso-film test: speed only (ρ, test, interval), no ratios to the conditional ρ | Accepted |
+| D363 | 2026-12-09 | Paper 1: LightGBM tuned per split, target and feature set (random search, 20 candidates, inner folds grouped by setpoint), 100 % labels, random splits | Accepted |
+| D364 | 2026-12-09 | Paper 1 SHAP: tuned LightGBM, TreeSHAP on test sweeps, summed per D347 cluster (and its AE/UL members) and per sensor | Accepted |
+| D365 | 2026-12-09 | Paper 1 SHAP also for the AE-only and UL-only tuned models | Accepted |
+| D366 | 2026-12-10 | Measured speed for the whole `herning_lubricant` dataset (harness label, study speed covariates); the September run keeps D55's command speed | Accepted |
 
 ## Entries
 
@@ -624,7 +642,7 @@ in `runs/` but are not part of benchmark comparisons, so every method is compare
 **Consequences:** `scripts/queue_subset.ps1`, P23, Speech Commands card.
 
 ## D309 — Relative film-thickness label for Herning (2026-12-01)
-**Status:** Accepted
+**Status:** Accepted; oil properties superseded by D352
 **Context:** The new Herning campaign varies oil (Keratech 22, Foodlube Hi-Power 22, Foodlube Hi-Torque 150), load
 (14/60/150 kg), rpm and temperature; κ (D55) ignores load and the pressure-viscosity coefficient α.
 **Decision (user):** a second label, h_min at the operating point relative to a reference, from Hamrock & Dowson's
@@ -1103,7 +1121,7 @@ sweeps (redundancy rather than response); oil left out or ε² unchanged.
 **Consequences:** `correlations.ipynb` (clustering and PCA cells); no runs.
 
 ## D348 — Shared-private study: stage 1 Herning check without SSL, part A (2026-12-08)
-**Status:** Accepted
+**Status:** Accepted; coupling part superseded by D349
 **Context:** D346: before fixing the JEPA input, check which bands, window lengths and statistics carry film-thickness
 information (within oils), without SSL.
 **Decision (user):** D335 sweeps and Paper 1's split; band grids over Paper 1's ranges (D316), octave (AE 4, UL 5) and
@@ -1118,3 +1136,237 @@ energies, AE-burst-triggered UL averages), each against a within-sweep shuffle.
 **Alternatives:** LightGBM (excluded by the user); base-10 (ANSI/IEC) third-octave centres; per-band window lengths
 T_k = nu/(2 B_k) (proposed rule, not chosen yet).
 **Consequences:** `studies/shared_private/stage1_features.py`, `stage1_probe.py`; README section; no card changes.
+
+## D349 — Shared-private study: stage 1 AE-UL coupling test (2026-12-08)
+**Status:** Accepted
+**Context:** User's expectation: AE-UL coupling is not only rotational; some transient bursts start at the same time
+in both sensors but last differently long (modulation differs). D348's energy cross-correlation alone mixes onset and
+duration, and a within-sweep window shuffle breaks the bursts' own autocorrelation (null too narrow).
+**Decision (user):** both measures, from the same short-window energies: (1) lagged cross-correlation of the
+sensors' window energies; (2) burst-onset coincidence (share of onsets in one sensor with an onset in the other
+within +-Delta) and onset-triggered averages of the other sensor's energy, AE->UL and UL->AE. Null for both: circular
+time shift of one sensor's sweep against the other's (keeps each sensor's bursts and durations, breaks the
+alignment). Settings (onset rule, Delta, window length, lags, number of shifts) asked one at a time later.
+**Alternatives:** cross-correlation only; window shuffle as null (D348).
+**Consequences:** replaces D348's planned coupling part; built after the log-h_rel probe step; README updated.
+
+## D350 — Shared-private study: log target in the stage 1 probe (2026-12-09)
+**Status:** Accepted
+**Context:** Stage 1 part A (D348): within-oil R² of h_rel negative or near zero for two oils, for the stage 1
+features and Paper 1's statistics alike; Paper 1's ridge on ln(h_rel) is positive within those oils (D320).
+**Decision (user):** `stage1_probe.py` probes both h_rel and ln(h_rel) (Paper 1's two targets, D320) for every feature
+set and the Paper 1 reference; R² and MAE on each target's scale, and MAE in h_rel units (log predictions
+exponentiated).
+**Alternatives:** h_rel only (D348); a nonlinear probe (LightGBM excluded by the user).
+**Consequences:** `results/stage1_ridge.csv` gets a target column (h_rel rows unchanged); rerun of the probe only.
+
+## D351 — Shared-private study: coupling test part 1, energy cross-correlation (2026-12-09)
+**Status:** Accepted
+**Context:** D349 (both measures, circular-shift null; settings open). Part 1 needs no burst detector, so it is built
+first (user); the onset part follows after looking at it.
+**Decision (user: input; own choices, accepted: the rest):** input = the existing broadband log energy in 0.5 ms
+windows (D337), all 3,300 D335 sweeps (no split). Per sweep r(tau), Pearson correlation of e_AE(t) and e_UL(t + tau)
+on the overlap, tau = -20..20 windows (+-10 ms); null = r(0) after every circular shift of e_UL by 20..180 windows
+(161 shifts, >= 10 ms); p = (1 + #null >= r(0)) / 162, one-sided. Summary: share of sweeps with p < 0.05, median
+r(0) vs median null, overall and per oil, load, speed quartile, temperature quartile; mean r(tau) over sweeps.
+**Alternatives:** new 0.1 ms energies (finer timing, new extraction); random shifts; two-sided test.
+**Consequences:** `studies/shared_private/stage1_coupling.py`; results/stage1_coupling_{sweeps,lags}.csv.
+
+## D352 — Herning film label: oil properties revised (2026-12-09)
+**Status:** Accepted
+**Context:** D309's oil properties were partly unsourced: α\* instead of the film coefficient, an exponential α(T)
+(own choice), Keratech ν₁₀₀ = 4.1 (implies VI 74, low for a white mineral oil), estimated densities and expansion.
+**Decision (user):** α = α_film (Villamayor et al. 2023, Table 8; defined by Bair, Liu & Wang 2006 for film formulas)
+of the same proxies (PARA#1, PAO4, PAO16); temperature shape from Roelands, α(T) = k(ln η_proxy(T) + 9.67), with the
+proxy's own viscosity (ASTM D341 through its Table 1 ν₄₀, ν₁₀₀; within 1 % of Table 1 at 30-100 °C) and k fitted to
+α_film at 50 and 80 °C (within 1.4 %). Not carried over to the oils' viscosity: Roelands overstates the grade effect
+(PARA#1 → PARA#2 +11 %, PAO4 → PAO16 +22 %), so α of the somewhat thicker oils is 1-2 % low (h ≤ 1 %).
+Keratech ν₁₀₀ = 4.29 (ASTM D2270 inverted at VI 100; mineral oils 95-105, PARA#1 has 99). Hi-Power: current TDS
+(21.8/4.8 cSt, VI 147). ρ₁₅: SDS midpoint (Keratech 845, Hi-Torque 855 kg/m³), Hi-Power PAO4 819 (its SDS gives only
+≈ 0.9); expansion per proxy from Table 1 (7.4/7.7/7.2·10⁻⁴ /K).
+**Alternatives:** α\* (D309); AGMA 925 α = k·η^s (4-17 % below α_film for these oils); exponential α(T);
+interpolation between grades at fixed T (Gold's power law; +0.4-1 % in h); proxy densities (PARA#1 863, PAO16 838 lie
+outside the products' SDS ranges); measuring the oils' density (best, not available).
+**Consequences:** `harness/film.py`, `tests/test_herning_film.py`, Herning cards. h_rel changes by −1 to +3 %; every
+result on `herning_film` needs a rerun (`run_all.ps1`), best together with the High Torq 150 kg run.
+
+## D353 — Shared-private study: origin of the side lobes in the coupling curve (2026-12-09)
+**Status:** Accepted
+**Context:** D351 result: besides the peak at lag 0, the mean r(tau) over all sweeps has side lobes (about -2.5 and
++6.5 ms, dips at +2.5 and +10 ms) that survive the average over 100-3000 rpm, so possibly a fixed-frequency source
+(e.g. mains at 50 Hz and harmonics) common to both sensors, which would be a nuisance, not bearing information.
+**Decision (user; settings own choices):** `stage1_coupling.py` also writes the mean cross curve and each sensor's
+autocorrelation (same 0.5 ms energies), lags +-40 windows (+-20 ms), overall and per speed quartile, and prints the
+lags of their local maxima. Same lags in every quartile -> fixed-frequency source; lags moving with speed ->
+mechanical. D351's test (r(0), p, +-10 ms) unchanged.
+**Alternatives:** periodogram of the energy sequences (same information); band-wise cross-correlation (needs new
+band energies; later).
+**Consequences:** results/stage1_coupling_curves.csv; README.
+
+## D354 — Shared-private study: no geometry-dependent inputs (2026-12-09)
+**Status:** Accepted
+**Context:** D353: both sensors' energies are modulated at about 3.7-4.0 x the shaft frequency, consistent with an
+outer-race ball-pass frequency (9 balls, d_pw 38 mm). Using it needs the bearing geometry.
+**Decision (user):** no inputs that need the bearing geometry (ball-pass, cage, spin frequencies; modulation at those
+frequencies) in the front end: the geometry is not available for all data, so a method built on it would not
+transfer. The modulation stays a finding about the data. Temporal structure only geometry-free, as a later option
+(a temporal encoder, or a generic modulation spectrum of band energy).
+**Alternatives:** modulation amplitude at BPFO and harmonics per band (needs geometry and speed); order tracking
+(needs speed; angle-domain windows).
+**Consequences:** next is step 2 (order-free JEPA on 1/3-octave power); README.
+
+## D355 — Shared-private study: step 2 on Herning with the stage 1 input (2026-12-09)
+**Status:** Accepted
+**Context:** Stage 1 (D348, D350): 1/3-octave log power is the best input under a linear probe; window length
+matters little; kurtosis adds nothing at 1/3 octave. D340/D341 were tested only on synthetic data so far.
+**Decision (user: window, statistics; the rest from earlier decisions):** input = log power per 1/3-octave band
+(AE 12, UL 15) in 0.5 ms windows, 200 per sweep (`stage2_features.py`); power only, no kurtosis (departs from D346).
+`jepa_herning.py`: identity private predictor (D340); with W-MSE the context and target means are whitened with one
+matrix, mean and Cholesky factor from both stacked (own choice); separation = normalised HSIC (D341). Probes also on
+ln h_rel (D350); new baseline: ridge on the input's per-sweep mean and SD over windows (stage 1's bar for this
+input); Paper 1's statistics and the untrained encoder as before. Encoder (per-window MLP, mean pooling, no window
+interaction), blocks 4 + 4, W-MSE, AdamW, 100 epochs, seed 0 unchanged. Results in jepa_herning_third_<variant>*.
+**Alternatives:** 1 or 2 ms windows; log power + kurtosis (D346); separate whitening of context and target.
+**Consequences:** new `stage2_features.py`; `jepa_herning.py` updated (old input's results kept under
+jepa_herning_<variant>*); README.
+
+## D356 — Paper 1 in its own folder, from one exported sweep table (2026-12-09)
+**Status:** Accepted
+**Context:** Paper 1's analyses ran through the SSL harness (30 configs, pretrain.py and evaluate.py, runs/ folders)
+and imported it everywhere, so harness changes (e.g. D352) silently changed the paper's inputs.
+**Decision (user):** `papers/paper1_ae_ul/`: `export_sweeps.py` (the only harness user) writes one table per sweep
+(operating point, 154 statistics; `data/derived/herning_lubricant/paper1_sweeps.parquet`, with the git commit); the
+label (`film.py`, a copy of D352), correlations, random splits and hold-outs are plain scripts on that table. Ridge
+fitted directly as the harness's evaluate.ridge; inputs standardised with the training sweeps (LightGBM depends on
+it). Checked: on the study's 8 runs with the D309 label every number of the study is reproduced (to 1e-11). Runs:
+the 9 slip-ring-connected runs, now with High Torq 150 kg (2026-12-08).
+**Alternatives:** move the study folder only (still harness-dependent); a separate repository.
+**Consequences:** new folder and README; `/papers/*/cache/` in .gitignore; `studies/sensor_complementarity/` is kept
+as it was (no longer updated).
+
+## D357 — Paper 1 analysis plan: iso-film test, permutation tests, grouped SHAP (2026-12-09)
+**Status:** Accepted
+**Context:** h_rel is a function of speed, temperature, load and oil, so a conditional ρ with h_rel is undefined and
+a probe's R² cannot tell film sensing from condition sensing; the conditional ρ have no significance tests yet.
+**Decision (user):** (1) iso-film test: within each run, sweeps binned by ln h_rel, ρ of each statistic with speed
+inside a bin (speed and temperature move together at constant film), weighted mean over bins and runs; film-like =
+large conditional ρ with speed and temperature, iso-film ρ near 0. Within runs as the tested result; across runs
+(load, oil) descriptive only (one run per oil and load). (2) Permutation tests for the conditional ρ with speed,
+temperature and the iso-film ρ: whole setpoints shuffled within strata, Benjamini-Hochberg over the 154 statistics;
+bootstrap intervals over strata as the main result; load and oil not tested (unit = run). (3) SHAP of LightGBM
+(its TreeSHAP, predict with pred_contrib) summed by sensor, band and statistic family. Comparison with the D347
+clusters: not decided yet. Settings (bin width, permutations, bootstrap draws) asked when built.
+**Alternatives:** conditional ρ with h_rel; p-values only; SHAP per statistic or by redundancy clusters.
+**Consequences:** new scripts in `papers/paper1_ae_ul/` (to build).
+
+## D358 — Paper 1: settings of the conditional-correlation tests (2026-12-09)
+**Status:** Accepted; test statistic superseded by D359
+**Context:** D357 asked for the test settings when built (`papers/paper1_ae_ul/correlation_tests.py`).
+**Decision (user: counts and load; own choice, stated: the setpoint statistic):** speed and temperature: stratified
+permutation test of the weighted mean Spearman ρ, two-sided, setpoint values shuffled among the setpoints of each
+stratum (strata as D323), 9,999 permutations, p = (1 + b)/(1 + 9,999) (Phipson & Smyth 2010), Benjamini-Hochberg
+over the 154 statistics per condition (q < 0.05); 95 % percentile bootstrap intervals from 9,999 resamples of the
+strata. The test's ρ uses the setpoint (rpm_target, temperature_step), not the measured value, so whole setpoints
+are the exchangeable units (housing temperature drifts within a setpoint; differs from the notebook's ρ by ≤ 0.008).
+Load: no test; share of strata whose ρ has the sign of the weighted mean.
+**Alternatives:** measured values in the test; cluster bootstrap over runs (9 units); p-values only.
+**Consequences:** `results/correlation_tests.csv`; 148/154 statistics significant for speed, 147/154 for temperature,
+so the intervals and effect sizes carry the result.
+
+## D359 — Paper 1: correlation tests on the measured operating point (2026-12-09)
+**Status:** Accepted
+**Context:** D358 tested ρ with the setpoint values; the user prefers the measured values (closer to the real
+conditions; the housing temperature drifts within a setpoint, in High Torq 150 at 60 kg by ~50 C in the last step).
+**Decision (user):** the test statistic is the conditional ρ with the measured rpm and housing temperature (the
+notebook's ρ); the null shuffles the setpoints' mean measured values among the setpoints of a stratum, each sweep
+keeping its deviation from its setpoint's mean (own construction, so whole setpoints stay the exchangeable units).
+Permutations, bootstrap, BH and load as D358.
+**Alternatives:** setpoint values (D358).
+**Consequences:** `correlation_tests.py`, `results/correlation_tests.csv` (same counts of significant statistics).
+
+## D360 — Paper 1: measured speed in the label, strata by nearest setpoint (2026-12-09)
+**Status:** Accepted
+**Context:** D55 took the speed from the frequency-converter command (the measured rpm was unreliable on the old rig);
+on this campaign the measured rpm is 7 rpm below the command (median; 12 % low at 100 rpm), ±10 rpm per sweep, and
+lags one sweep at a setpoint change. Housing temperature drifts off its step (23 % of sweeps nearer another step).
+**Decision (user):** for Paper 1, h_rel from the measured speed and housing temperature and the nominal load (the
+load cell is not used: no reading at 150 kg, drift with temperature). Sweeps measured outside 50-3600 rpm are excluded
+(D312's limits on the measured speed: 12 sweeps reading 0 rpm). Strata and setpoint units of the conditional analyses,
+and the temperature hold-out folds: the speed setpoint and temperature step nearest to the measured values.
+**Alternatives:** command speed (D55); load cell for 14/60 kg; strata by setpoints (D323); measured-value quantile bins.
+**Consequences:** `export_sweeps.py` (rpm_measured, rpm_command), `common.py` (h_rel, speed_bin, temperature_bin),
+`correlations.ipynb`, `correlation_tests.py`, `holdout.py`, `labels.ipynb`; 37,114 sweeps; all results to rerun.
+
+## D361 — Paper 1: iso-film test settings (2026-12-09)
+**Status:** Accepted; temperature dropped by D362
+**Context:** D357's iso-film test needed a bin width; the user looked at h_rel per run (`labels.ipynb`).
+**Decision (user: width; as D358/D359: the rest):** bins of 0.1 in ln h_rel within each run (about 42 per run; 325
+bins with at least 10 sweeps and two speed bins, 99 % of the sweeps; the excluded bins are the ends of each run's
+range, reached at one speed only). Weighted mean ρ with measured speed and with measured temperature inside the
+bins; permutation test with the speed (temperature) bins as units, BH, bootstrap intervals as D358/D359. Reference:
+the label itself through the same computation (+0.06 with speed, −0.10 with temperature: h_rel is not exactly
+constant inside a bin).
+**Alternatives:** width 0.05 (leakage +0.04), 0.2 (+0.11); continuous partial correlation on ln h_rel.
+**Consequences:** `iso_film.py`, `results/iso_film.csv`; the across-run comparison is still to design.
+
+## D362 — Paper 1: iso-film test with speed only (2026-12-09)
+**Status:** Accepted
+**Context:** D361 computed the iso-film ρ with speed and with temperature; inside a film bin the two are nearly the
+same (speed and temperature rise together, ρ +0.97).
+**Decision (user):** report only the iso-film ρ with speed, its test and interval (keep the paper clean); no ratios to
+the conditional ρ.
+**Alternatives:** both conditions (D361).
+**Consequences:** `iso_film.py` computes speed only; `results/iso_film.csv`.
+
+## D363 — Paper 1: LightGBM with tuned hyperparameters (2026-12-09)
+**Status:** Accepted
+**Context:** LightGBM ran with library defaults (D325) while ridge has its alpha chosen by cross-validation; the
+paper's claim is a gap (both sensors vs one), so the single-sensor models must not be under-fitted by default settings.
+**Decision (user: tune, nested, grouped folds; own choices: space and count):** per split seed, target and feature set
+at 100 % labels, scikit-learn RandomizedSearchCV on the training sweeps only, 20 candidates (random_state 0), R²,
+5 inner folds grouped by setpoint (run x speed bin x temperature bin; near-duplicate sweeps). Space over the parameters
+LightGBM's tuning guide names: num_leaves 8-128, min_child_samples 5-199, learning_rate 0.01-0.3 (log),
+n_estimators 100-500, colsample_bytree and subsample 0.5-1 (subsample_freq 1), reg_lambda 1e-3-10 (log); ranges own
+choices around the defaults, capped for cost (one search ~6 min on 2 cores). Random splits first; hold-outs later if
+the result calls for it.
+**Alternatives:** defaults only (D325); larger spaces or early stopping; tuning once and reusing (leaks across splits).
+**Consequences:** `lightgbm_tuned.py`, `results/lightgbm_tuned*.csv`. First search (seed 0, ln h_rel, both): inner
+CV R² 0.949 (defaults 0.927), test R² 0.958 (defaults 0.936).
+
+## D364 — Paper 1: SHAP summed per condition-profile cluster (2026-12-09)
+**Status:** Accepted
+**Context:** D357 planned SHAP of LightGBM summed by sensor, band and statistic; the user wants to compare what the
+model uses with the pre-regression clusters (D347) instead.
+**Decision (user: clusters; own choices, stated: sum, sensor share):** the tuned both-sensors LightGBM (D363) per
+split and target, refitted on the training sweeps; TreeSHAP of the test sweeps (LightGBM pred_contrib). Per group the
+mean over sweeps of |sum of the members' SHAP values| (SHAP is additive; a mean per feature would shrink with cluster
+size because correlated members split the credit). Groups: the D347 clusters (same cut as correlations.ipynb, written
+to results/clusters.csv), each also by its AE and UL members; and all AE vs all UL statistics. No band or statistic
+sums.
+**Alternatives:** sums by sensor, band and statistic (D357); redundancy clusters (feature-feature correlation); mean
+SHAP per cluster.
+**Consequences:** `shap_clusters.py`; `correlations.ipynb` writes `results/clusters.csv`; runs after
+`lightgbm_tuned.py`.
+
+## D365 — Paper 1: SHAP also for the single-sensor models (2026-12-09)
+**Status:** Accepted
+**Context:** D364 computed SHAP for the combined (both-sensors) model only.
+**Decision (user):** SHAP also for the AE-only and UL-only models, each with its own tuned parameters (D363), summed
+per cluster (their members) and per sensor as D364; shows whether a sensor relies on other statistics alone than in
+the combined model.
+**Alternatives:** combined model only (D364).
+**Consequences:** `shap_clusters.py` loops over the three feature sets; outputs get a `features` column.
+
+## D366 — Measured speed for the whole lubricant campaign (2026-12-10)
+**Status:** Accepted
+**Context:** D55 took the speed from the frequency-converter command because the measured rpm was unreliable on the
+September rig. On the November rig it is reliable (D360's check), and D360 switched Paper 1 to it; the harness label
+and the studies' speed covariates still used the command.
+**Decision (user):** dataset `herning_lubricant` uses the measured speed (`telem_rpm_meas`) everywhere: the harness
+labels (`herning_film`, κ) and exclusions (50-3600 rpm on the measured speed, as D360), and the speed covariate of
+the studies. The September run (`herning`) keeps D55.
+**Alternatives:** both datasets (departs from D55 where its reason holds); docs only, code later.
+**Consequences:** `harness/labels.py` (`SPEED`, `herning_rpm`); `tests/test_herning_film.py`; Paper 1's
+`export_sweeps.py` computes `rpm_command` itself; speed covariate in `studies/sensor_complementarity` (`cca.py`,
+`correlations.ipynb`), `studies/shared_private/herning_features.py`; stored labels, caches and results of those
+studies are from the command speed until rerun.

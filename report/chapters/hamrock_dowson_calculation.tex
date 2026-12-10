@@ -57,25 +57,175 @@ The inner race contact has the smaller $R_x$ and therefore normally the
 thinner film, so it is the one usually used to judge the lubrication
 condition.
 
-\section{Lubricants}
+\section{Lubricants}\label{sec:lubricants}
+% Values as in harness/film.py (D309, D352). The last column points to where each row is explained.
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{llccc l}
+    \toprule
+    Quantity & Unit & Keratech 22 & Hi-Power 22 & Hi-Torque 150 & See \\
+    \midrule
+    Base oil                   &                   & white mineral & PAO       & PAO       & Sec.~\ref{sec:datasheets} \\
+    $\nu_{40}$                 & mm$^2$/s          & 22.0          & 21.8      & 150.0     & Sec.~\ref{sec:datasheets} \\
+    $\nu_{100}$                & mm$^2$/s          & 4.29$^{a}$    & 4.8       & 17.7      & Sec.~\ref{sec:datasheets}, \ref{sec:vi} \\
+    VI                         &                   & 100$^{a}$     & 147       & 130$^{c}$ & Eqs.~\ref{eq:vi_low}--\ref{eq:vi_high} \\
+    $\rho_{15}$                & kg/m$^3$          & 845           & 819$^{b}$ & 855       & Sec.~\ref{sec:density} \\
+    $c$                        & $10^{-4}$\,K$^{-1}$ & 7.39        & 7.70      & 7.20      & Eq.~\ref{eq:expansion} \\
+    Proxy                      &                   & PARA\#1       & PAO4      & PAO16     & Sec.~\ref{sec:proxies} \\
+    $\alpha_\text{film}$, 50\,\textdegree C & GPa$^{-1}$ & 16.3   & 13.8      & 15.4      & Eq.~\ref{eq:alpha_film}, Tab.~\ref{tab:proxies} \\
+    $\alpha_\text{film}$, 80\,\textdegree C & GPa$^{-1}$ & 13.4   & 11.8      & 13.4      & Eq.~\ref{eq:alpha_film}, Tab.~\ref{tab:proxies} \\
+    $\alpha(T)$                &                   & \multicolumn{3}{c}{Roelands shape} & Eqs.~\ref{eq:alpha_T}--\ref{eq:k} \\
+    \bottomrule
+  \end{tabular}
 
+  \smallskip
+  \footnotesize
+  $^{a}$ Not on the datasheets: $\nu_{100}$ from an assumed VI of 100 (Sec.~\ref{sec:vi}).
+  $^{b}$ The datasheet gives only $\approx 0.9$: value of the proxy PAO4 (Sec.~\ref{sec:density}).
+  $^{c}$ Calculated from $\nu_{40}$ and $\nu_{100}$ with Eq.~\ref{eq:vi_high}; not on the datasheet.
+  \caption{Lubricant properties used for the film-thickness label (Hi-Power 22, Hi-Torque 150: Foodlube H1 power 22
+    and Foodlube high torq 150). $\alpha_\text{film}$ is that of the proxy base oil.}
+  \label{tab:lubricants}
+\end{table}
+
+\subsection{Datasheet values}\label{sec:datasheets}
+% Sources of nu_40, nu_100, VI and the density ranges.
 \begin{itemize}
-\item Keratech 22
-\item Foodlube H1 power 22
-\item Foodlube high torq 150
+\item Keratech 22: Kerax Ltd, \emph{Keratech 22 Technical Data Sheet} ($\nu_{40}$ = 22, specification 20--24
+  mm$^2$/s, ASTM D445); Kerax Ltd, \emph{Safety Data Sheet Keratech 22}, version 1.0, 2015 (relative density
+  0.83--0.86 kg/l at 15\,\textdegree C; $\nu_{100}$ not determined).
+\item Foodlube H1 power 22: ROCOL, \emph{FOODLUBE Hi-Power Range Technical Datasheet}, rev.\ 0825 (base fluid
+  $\nu_{40}$ = 21.8, $\nu_{100}$ = 4.8 mm$^2$/s, VI 147); safety data sheet (Chemwatch 24-3274, 2015): relative density
+  0.9.
+\item Foodlube high torq 150: ROCOL, \emph{FOODLUBE Hi-Torque Range Technical Datasheet}, rev.\ 0825 ($\nu_{40}$ = 150,
+  $\nu_{100}$ = 17.7 mm$^2$/s); ROCOL, \emph{FOODLUBE Hi-Torque Range Safety Data Sheet}, version 8.4, 2026 (relative
+  density 0.85--0.86, temperature not stated).
 \end{itemize}
+
+\subsection{Kinematic viscosity $\nu$}\label{sec:nu}
+Calculated through the ASTM D341 equation (ASTM D341, \emph{Standard Practice for Viscosity--Temperature Equations
+and Charts for Liquid Petroleum or Hydrocarbon Products}),
+\begin{equation}
+  \log_{10}\log_{10}(\nu + 0.7) = A - B \log_{10} T, \label{eq:d341}
+\end{equation}
+with $\nu$ in mm$^2$/s and $T$ in K; $A$ and $B$ are solved from $\nu_{40}$ and $\nu_{100}$ (Tab.~\ref{tab:lubricants}).
+
+\subsection{Viscosity index and $\nu_{100}$ of Keratech 22}\label{sec:vi}
+The viscosity index (ASTM D2270, \emph{Standard Practice for Calculating Viscosity Index from Kinematic Viscosity
+at 40 and 100\,\textdegree C}) compares the oil's $\nu_{40} = U$ with $L$ and $H$, the 40\,\textdegree C viscosities
+of the reference oils of VI 0 and 100 with the same $\nu_{100} = Y$ (Table 1 of the standard):
+\begin{align}
+  \text{VI} &= 100\,\frac{L - U}{L - H} && \text{for } \text{VI} \le 100, \label{eq:vi_low}\\
+  \text{VI} &= \frac{10^N - 1}{0.00715} + 100, \quad N = \frac{\log_{10} H - \log_{10} U}{\log_{10} Y}
+     && \text{for } \text{VI} > 100. \label{eq:vi_high}
+\end{align}
+Keratech 22 has no $\nu_{100}$ on its datasheets. Assuming VI = 100 gives $U = H(Y)$: $\nu_{100}$ is the $Y$ at which
+the standard's Table 1 gives $H = 22$ mm$^2$/s, i.e.\ $\nu_{100} = 4.29$ mm$^2$/s.
+% TODO: source for the typical VI range of mineral oils (95-105).
+VI = 100 is typical for mineral oils (VI 95--105, [source]); the paraffinic proxy PARA\#1 (Sec.~\ref{sec:proxies})
+has VI 99 from its measured $\nu_{40}$ and $\nu_{100}$ (Tab.~\ref{tab:proxies}).
+
+\subsection{Density $\rho$}\label{sec:density}
+\begin{equation}
+  \rho(T) = \rho_{15}\left(1 - c\,(T - 15\,\text{\textdegree C})\right). \label{eq:rho}
+\end{equation}
+$\rho_{15}$: midpoint of the range in the lubricant's safety data sheet (Sec.~\ref{sec:datasheets}); for Foodlube H1
+power 22, whose datasheet gives only $\approx 0.9$, the measured density of the proxy PAO4 at 15\,\textdegree C
+(Tab.~\ref{tab:proxies}). The thermal expansion coefficient $c$ is that of the proxy, from its measured densities at
+5, 15 and 100\,\textdegree C (Villamayor et al.\ 2023, Table 1):
+\begin{equation}
+  c = \frac{\rho_{5} - \rho_{100}}{95\,\text{K}\;\rho_{15}}. \label{eq:expansion}
+\end{equation}
+
+\subsection{Dynamic viscosity $\eta_0$}\label{sec:eta}
+\begin{equation}
+  \eta_0(T) = \rho(T)\,\nu(T), \label{eq:eta}
+\end{equation}
+with $\nu$ from Eq.~\ref{eq:d341} and $\rho$ from Eq.~\ref{eq:rho}.
+
+\subsection{Proxy base oils}\label{sec:proxies}
+Pressure--viscosity coefficients were not measured for the lubricants. They are taken from the base oil of the same
+chemistry and nearest viscosity grade measured by Villamayor et al.\ (A.\ Villamayor, M.J.G.\ Guimarey, F.\ Mariño,
+J.M.\ Liñeira del Río, F.\ Urquiola, R.\ Urchegui, M.J.P.\ Comuñas, J.\ Fernández, \emph{High-Pressure Thermophysical
+Properties of Eight Paraffinic, Naphthenic, Polyalphaolefin and Ester Base Oils}, Lubricants 11(2):55, 2023,
+doi:10.3390/lubricants11020055), who measured a low-viscosity grade (about 18 mm$^2$/s at 40\,\textdegree C) and a
+high-viscosity grade (about 120 mm$^2$/s) of each base-oil type.
 
 \begin{table}[htbp]
   \centering
-  \begin{tabular}{lccc}
+  \small
+  \begin{tabular}{lcccccccc}
     \toprule
-    Lubricant & Oil/Grease & Visc. @ 40 & Visc. @ 100 \\
-    Keratech 22 & Oil & 22 & \\
-    Foodlube H1 power 22 & 22 Oil & & \\
-    Foodlube high torq 150 & Oil & 150 & \\
+    Proxy & $\nu_{40}$ & $\nu_{100}$ & $\rho_{5}$ & $\rho_{15}$ & $\rho_{100}$ & $\alpha_\text{film,50}$
+      & $\alpha_\text{film,80}$ & $k_\alpha$ \\
+     & [mm$^2$/s] & [mm$^2$/s] & [kg/m$^3$] & [kg/m$^3$] & [kg/m$^3$] & [GPa$^{-1}$] & [GPa$^{-1}$] & [GPa$^{-1}$] \\
+    \midrule
+    PARA\#1 & 18.07  & 3.807 & 869.5 & 863.3 & 808.9 & 16.3 & 13.4 & 3.147 \\
+    PAO4    & 17.76  & 3.976 & 825.2 & 819.0 & 765.3 & 13.8 & 11.8 & 2.732 \\
+    PAO16   & 116.4  & 16.53 & 843.9 & 837.9 & 786.6 & 15.4 & 13.4 & 2.256 \\
+    \midrule
+    Source & \multicolumn{5}{c}{Villamayor et al.\ (2023), Table 1} & \multicolumn{2}{c}{Table 8}
+      & Eq.~\ref{eq:k} \\
     \bottomrule
   \end{tabular}
-  \caption{Lubricants}
-  \label{tab:luricants}
+  \caption{Proxy base oils (Villamayor et al.\ 2023). Temperatures 40, 100, 5, 15, 100, 50 and 80\,\textdegree C
+    correspond to the tabulated 313.15, 373.15, 278.15, 288.15, 373.15, 323.15 and 353.15 K.}
+  \label{tab:proxies}
 \end{table}
 
+\subsection{Pressure--viscosity coefficient $\alpha$}\label{sec:alpha}
+With the isoviscous pressure $p_\text{iv}(p) = \int_0^{p} \eta(0)/\eta(p')\,\mathrm{d}p'$, the reciprocal asymptotic
+isoviscous pressure and the film-thickness coefficient are (Bair, Liu \& Wang, \emph{The Pressure-Viscosity
+Coefficient for Newtonian EHL Film Thickness With General Piezoviscous Response}, J.\ Tribol.\ 128:624--631, 2006;
+Villamayor et al.\ 2023, Eqs.~7--9)
+\begin{equation}
+  \alpha^* = \frac{1}{p_\text{iv}(\infty)}, \qquad
+  \alpha_\text{film} = \frac{1 - e^{-3}}{p_\text{iv}(3/\alpha^*)}. \label{eq:alpha_film}
+\end{equation}
+$\alpha_\text{film}$ is the coefficient defined for use in classical film-thickness formulas such as
+Eq.~\ref{eq:hd_min}; $\alpha^*$ characterises the whole pressure--viscosity curve. Villamayor et al.\ give both at 50
+and 80\,\textdegree C (Tab.~\ref{tab:proxies}).
+
+\paragraph{Temperature dependence.} Roelands' pressure--viscosity relation (C.J.A.\ Roelands, \emph{Correlational
+Aspects of the Viscosity--Temperature--Pressure Relationship of Lubricating Oils}, PhD thesis, Technische Hogeschool
+Delft, 1966),
+\begin{equation}
+  \ln\frac{\eta(p)}{\eta_0} = \left(\ln \eta_0 + 9.67\right)\left[\left(1 + \frac{p}{p_0}\right)^{Z} - 1\right],
+  \qquad p_0 = 1.96\times 10^{8}\,\text{Pa}, \label{eq:roelands}
+\end{equation}
+with $\eta_0$ in Pa\,s, has the initial slope $\mathrm{d}\ln\eta/\mathrm{d}p\,|_{p=0} = Z(\ln\eta_0 + 9.67)/p_0$.
+This shape, with the proxy's own viscosity $\eta_\text{proxy}(T)$ (Eqs.~\ref{eq:d341}--\ref{eq:eta} with the proxy's
+values in Tab.~\ref{tab:proxies}), extends the two measured values to 30--100\,\textdegree C:
+\begin{equation}
+  \alpha(T) = k_\alpha\left(\ln \eta_\text{proxy}(T) + 9.67\right), \label{eq:alpha_T}
+\end{equation}
+where $k_\alpha$ is fitted by least squares to $\alpha_\text{film}$ at 50 and 80\,\textdegree C,
+\begin{equation}
+  k_\alpha = \frac{\sum_{T \in \{50, 80\}} \alpha_\text{film}(T)\, x(T)}{\sum_{T \in \{50, 80\}} x(T)^2}, \qquad
+  x(T) = \ln \eta_\text{proxy}(T) + 9.67. \label{eq:k}
+\end{equation}
+% Checks (D352): fitted alpha within 1.4 % of both measured values; Eq. d341 reproduces the proxies' Table 1
+% viscosities within 1 % at 30-100 C. The lubricants are thicker than their proxies; alpha is not carried over to
+% their viscosity because Eq. roelands overstates the change of alpha between grades (PARA#1 -> PARA#2 +11 %,
+% PAO4 -> PAO16 +22 %), so alpha is 1-2 % low for all three lubricants.
+
+\section{Relative film thickness label}\label{sec:label}
+The rig's bearing, materials and roughness do not change, so $R_x$, $E'$ and $k$ in Eq.~\ref{eq:hd_min} are
+constant, $u$ is proportional to the shaft speed $n$ and $w$ to the radial load $F$. The label is
+Eq.~\ref{eq:hd_min} relative to a reference operating point,
+\begin{equation}
+  h_\text{rel} = \frac{(\eta_0 n)^{0.68}\, \alpha^{0.49}\, F^{-0.073}}
+                      {(\eta_0 n)_\text{ref}^{0.68}\, \alpha_\text{ref}^{0.49}\, F_\text{ref}^{-0.073}},
+  \label{eq:h_rel}
+\end{equation}
+with $\eta_0$ from Eq.~\ref{eq:eta} and $\alpha$ from Eq.~\ref{eq:alpha_T} at the operating temperature. Reference:
+Keratech 22, 1000 rpm, 40\,\textdegree C, 60 kg (own choice; it only scales the label). The logarithm
+$\ln h_\text{rel}$ is used as a second target.
+
+\paragraph{Operating point.}
+\begin{itemize}
+\item $n$: measured rpm.
+\item $T$: housing temperature (Omron process value).
+\item $F$: the run's nominal clamp load (\texttt{expected\_load\_g} in the file metadata).
+\end{itemize}

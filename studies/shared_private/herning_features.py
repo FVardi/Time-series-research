@@ -66,7 +66,7 @@ def main():
     from harness import runs, windows
     from harness.data import canonical
     from harness.features import mssp_decimated, stored_features
-    from harness.labels import HERNING
+    from harness.labels import herning_rpm
 
     os.chdir(Path(__file__).resolve().parents[2])  # paths in the config are relative to the repository root
     cfg = runs.load_config(CONFIG)
@@ -103,7 +103,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     np.savez_compressed(
         OUT, X=X, names=np.array(feature_names(channels)), split=caps.split.to_numpy(str), label=caps.label.to_numpy(float),
-        speed=(caps.telem_vfd_cmd_hz * HERNING["rpm_per_cmd_hz"]).to_numpy(float),  # rpm, as the label (D55)
+        speed=herning_rpm(caps, cfg["dataset"]).to_numpy(float),  # rpm, as the label (measured, D366)
         temperature=caps.telem_omron_pv_c.to_numpy(float),  # C, housing
         load=np.array([json.loads(e)["test_parameters"]["expected_load_g"] / 1000 for e in caps.run_extras]),  # kg
         oil=caps.run_lubricant.to_numpy(str), run_id=caps.run_id.to_numpy(str), capture_id=caps.capture_id.to_numpy(str),

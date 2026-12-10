@@ -9,10 +9,13 @@ rpm swept 0–3,000 at temperature steps 30, 40, 45, …, 100 °C (housing). Sta
 **Conversion:** `scripts/convert_herning_lubricant.ps1` (one `convert_herning.py` call per file).
 
 ## Target
-`labels: herning_film` (D309): relative Hamrock–Dowson minimum film thickness from rpm (VFD command × 59.5),
-housing temperature, the run's oil and nominal clamp load (`harness/film.py`). κ (`labels: herning`) also works.
-Excluded sweeps: cool-down (temperature target 25) and VFD off (rpm outside 50–3,600); 100 rpm and < 38 °C are kept
-(D312).
+`labels: herning_film` (D309): relative Hamrock–Dowson minimum film thickness from the measured rpm (D366; the
+September run keeps the VFD command × 59.5, D55),
+housing temperature, the run's oil and nominal clamp load (`harness/film.py`). Oil properties (D352): α_film of a
+proxy base oil (Villamayor et al. 2023) with Roelands' temperature shape; densities from the SDS; Keratech ν₁₀₀
+from VI 100. κ (`labels: herning`) also works.
+Excluded sweeps: cool-down (temperature target 25) and measured rpm outside 50–3,600 (VFD off; D312, D366); 100 rpm
+and < 38 °C are kept (D312).
 
 ## Sample rate
 AE and UL both downsampled by 4 to 1.25 MHz (D314), inside the feature set; the canonical data stay at 5 MHz.
@@ -36,4 +39,4 @@ the 14 MSSP statistics over the whole sweep → (1, 154) per sweep (AE 70, UL 84
 - The label is a function of oil, temperature, rpm and load: options to separate lubrication from operating point
   (probing rpm and temperature, temperature hold-out) are not built.
 
-History: D309, D311, D312, D314, D316, D318.
+History: D309, D311, D312, D314, D316, D318, D352.

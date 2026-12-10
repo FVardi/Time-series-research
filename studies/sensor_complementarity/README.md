@@ -1,5 +1,8 @@
 # Sensor complementarity: do AE and UL carry complementary information? (D316-D319)
 
+**Moved (D356):** Paper 1 now runs from `papers/paper1_ae_ul/` (one exported sweep table, no harness configs); this
+folder is kept as it was and is no longer updated.
+
 Held-out conditions (D330, `holdout_pooled.csv`, 100 % labels, LightGBM, ln h_rel / h_rel): unseen temperature
 steps R² both 0.911 / 0.828, UL 0.824 / 0.648, AE 0.799 / 0.703; both is best in all 14 folds (gaps 0.06-0.14
 inside, larger at 30 and 100 C). Unseen loads (= unseen runs) R² both 0.476, AE 0.422, UL 0.263 (ln h_rel); the
