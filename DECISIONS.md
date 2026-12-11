@@ -123,6 +123,11 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D364 | 2026-12-09 | Paper 1 SHAP: tuned LightGBM, TreeSHAP on test sweeps, summed per D347 cluster (and its AE/UL members) and per sensor | Accepted |
 | D365 | 2026-12-09 | Paper 1 SHAP also for the AE-only and UL-only tuned models | Accepted |
 | D366 | 2026-12-10 | Measured speed for the whole `herning_lubricant` dataset (harness label, study speed covariates); the September run keeps D55's command speed | Accepted |
+| D367 | 2026-12-11 | OE microphones vs AE/UL (`eda/herning/oe_microphone_eda.ipynb`): captures paired with the next sweep; Paper 1's 14 statistics at octave bands, microphones 32 kHz down 6 octaves + broadband 0.5-32 kHz; Paper 1's correlations and split/probes, each sensor alone | Accepted |
+| D368 | 2026-12-11 | OE microphone notebook: AE/UL also as the mean of each statistic over the 9 sweeps nearest the pair (same run and setpoints; `AE9`, `UL9`); conditional ρ with speed and temperature in strata of ≥5 pairs (Paper 1: 10), load left out | Accepted; averaging superseded by D369 |
+| D369 | 2026-12-11 | OE microphone notebook: AE/UL averaged over the partner sweep's own visit of its setpoints (≤5 sweeps; `AE_visit`, `UL_visit`) instead of the 9 nearest sweeps, which copied rows between pairs | Accepted |
+| D370 | 2026-12-11 | OE microphone notebook: Paper 1's held-out temperature steps and loads (`holdout.py`) on the pairs, six datasets alone, all training labels, pooled scores | Accepted |
+| D371 | 2026-12-11 | OE microphone notebook: probes for measured speed and housing temperature (random split, six datasets); AE+UL, AE+mic, UL+mic, AE+UL+mic (AE_visit, UL_visit, mic_mch) on the random split and both held-out schemes | Accepted |
 
 ## Entries
 
@@ -1370,3 +1375,63 @@ the studies. The September run (`herning`) keeps D55.
 `export_sweeps.py` computes `rpm_command` itself; speed covariate in `studies/sensor_complementarity` (`cca.py`,
 `correlations.ipynb`), `studies/shared_private/herning_features.py`; stored labels, caches and results of those
 studies are from the command speed until rerun.
+
+## D367 — OE microphones against AE and UL in Paper 1's pipeline (2026-12-11)
+**Status:** Accepted
+**Context:** The scope files also hold OE captures from two microphones (machine, ambient; 80 kHz, 0.93 s, about one
+per 5 min, not simultaneous with the sweeps). Do they carry the film-thickness information that AE and UL carry?
+**Decision (user: grid, band range, split; own choices, stated: pairing, broadband):** Paper 1's 9 runs; each running
+capture (D312, D360) paired with the sweep after it (`near_sweep`), kept when that sweep is in Paper 1's table at the same
+setpoints; label and conditions from that sweep. Paper 1's 14 statistics over the whole signal at octave bands for all
+four sensors: AE/UL from Paper 1's table; microphones 32 kHz (0.8 x Nyquist, as AE's top, D316) down 6 octaves to
+0.5 kHz, broadband 0.5-32 kHz (AE's rule). Marginal Spearman's ρ with speed, temperature, load, h_rel; Paper 1's
+random 80/20 split (seed 0), ridge (CV alpha) and LightGBM (defaults), all labels, h_rel and ln h_rel; each sensor alone.
+**Alternatives:** 1/3-octave bands (for all four, or the microphones only); top 32 kHz down 5 octaves or UL's bands;
+an explicit 60/20/20 split.
+**Consequences:** `eda/herning/oe_microphone_eda.ipynb`; dataset card `herning_lubricant` (Open).
+
+## D368 — OE microphones: matched duration for AE/UL, conditional correlations on small strata (2026-12-11)
+**Status:** Accepted; the 9-sweep averaging superseded by D369
+**Context:** In D367 a microphone capture lasts 0.93 s against a sweep's 0.1 s, and with one capture per ~5 min the
+strata of Paper 1's conditional correlations (≥10 sweeps) are empty for temperature (5-8 pairs) and load (1-3).
+**Decision (user: both additions, minimum 5, speed and temperature; own choices, stated: how to average):** AE and UL
+also as two more datasets (`AE9`, `UL9`): per pair the mean of each Paper 1 statistic over the 9 sweeps (~0.93 s /
+0.1 s) nearest in time to the partner sweep at the same run and setpoints, from Paper 1's table. Conditional
+Spearman's ρ as Paper 1 (D322, D323) with strata of at least 5 pairs, for speed and temperature; load left out.
+**Alternatives:** statistics over the concatenated signals of the 9 sweeps (sweeps are 12 s apart); Paper 1's minimum
+of 10 (speed only); minimum 5 with load (25 strata, 131 pairs).
+**Consequences:** `eda/herning/oe_microphone_eda.ipynb` (six datasets in every step).
+
+## D369 — OE microphones: AE/UL averaged over the partner sweep's visit (2026-12-11)
+**Status:** Accepted
+**Context:** D368 averaged AE/UL over the 9 sweeps nearest the partner sweep at the same setpoints. Each setpoint pair
+is visited twice per run (up and down ramp, 5 sweeps each). In 86 cases two captures fall on the two visits (172 of
+1,427 pairs), and both got almost the same 9 sweeps, so almost the same AE/UL row and label ended up in training and test.
+**Decision (user):** average over the sweeps of the partner sweep's own visit (consecutive sweeps at its setpoints in
+Paper 1's table; 4-6 sweeps, 5 for 1,419 pairs, ~0.5 s); no sweep in two pairs (checked). Still one row per pair, mean of
+statistics. Datasets renamed `AE_visit`, `UL_visit`.
+**Alternatives:** sweeps as separate rows (about 9x more training rows than the microphones, and a test set of 0.1 s
+rows; fair only if the microphone captures are also cut into 0.1 s pieces); a grouped split; dropping the 172 pairs.
+**Consequences:** `eda/herning/oe_microphone_eda.ipynb`; D368's AE9/UL9 scores are not used.
+
+## D370 — OE microphones: held-out temperature steps and loads (2026-12-11)
+**Status:** Accepted
+**Context:** On random splits (D367-D369) a sensor can score by recognising the operating point; the question is
+whether the microphones still match AE/UL when a condition is unseen.
+**Decision (user):** Paper 1's held-out schemes (D330, `holdout.py`: its `SCHEMES` and `fit_predict`, ridge with CV
+grouped by temperature bin, LightGBM defaults) on the 1,427 pairs, each of the six datasets alone, all training labels,
+both targets; scores of the pooled held-out predictions, all and per oil, and R² per fold.
+**Alternatives:** probing speed and temperature; Paper 1's iso-film test (D357).
+**Consequences:** `eda/herning/oe_microphone_eda.ipynb` (last section).
+
+## D371 — OE microphones: probing the conditions, sensor combinations (2026-12-11)
+**Status:** Accepted
+**Context:** Whether the microphones' h_rel scores come from recognising the operating conditions, and whether
+AE, UL and a microphone complement each other.
+**Decision (user: both; own choices, stated: targets, sets):** (1) ridge and LightGBM for measured speed (rpm) and
+housing temperature (°C), raw units, on the random split, each of the six datasets alone (Paper 1 has no condition
+probes). (2) the singles and AE+UL, AE+mic, UL+mic, AE+UL+mic, features side by side, with AE = `AE_visit`, UL =
+`UL_visit` (closest to a capture's duration) and mic = `mic_mch` (the user left the microphone open); random split and
+both held-out schemes (D370), h_rel and ln h_rel; gain = R² of a combination minus that of its best member.
+**Alternatives:** single-sweep AE/UL in the combinations; the ambient microphone; held-out schemes for the condition probes.
+**Consequences:** `eda/herning/oe_microphone_eda.ipynb` (last section).

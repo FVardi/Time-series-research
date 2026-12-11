@@ -35,8 +35,9 @@ the 14 MSSP statistics over the whole sweep → (1, 154) per sweep (AE 70, UL 84
   (as D170). Configs `mssp_herning_lubricant_{both,ae,ul}.yaml`.
 
 ## Open
+- OE microphones (two, 80 kHz, ~160 captures per run, not simultaneous with the sweeps): compared with AE/UL in Paper 1's pipeline in `eda/herning/oe_microphone_eda.ipynb` (D367-D371); not a harness input.
 - Windowed per-band RMS as the SSL input (later).
 - The label is a function of oil, temperature, rpm and load: options to separate lubrication from operating point
   (probing rpm and temperature, temperature hold-out) are not built.
 
-History: D309, D311, D312, D314, D316, D318, D352.
+History: D309, D311, D312, D314, D316, D318, D352, D367, D368, D369, D370, D371.
