@@ -1,0 +1,47 @@
+quantity,value
+RankMe c_AE,4.791711807250977
+RankMe p_AE,6.6950507164001465
+RankMe c_UL,5.499547958374023
+RankMe p_UL,6.230751037597656
+"test canonical correlation c_AE ~ c_UL (shared), pair 1",0.9404551493158513
+"test canonical correlation c_AE ~ c_UL (shared), pair 2",0.8926025376570761
+"test canonical correlation c_AE ~ c_UL (shared), pair 3",0.8523701479327565
+"test canonical correlation c_AE ~ c_UL (shared), pair 4",0.7168921510766622
+"test canonical correlation c_AE ~ c_UL (shared), pair 5",0.7174988837385479
+"test canonical correlation c_AE ~ c_UL (shared), pair 6",0.48205681507716514
+"test canonical correlation c_AE ~ c_UL (shared), pair 7",0.3125342752633698
+"test canonical correlation c_AE ~ c_UL (shared), pair 8",0.21462240787729248
+"test canonical correlation p_AE ~ p_UL (private), pair 1",0.9172517674359174
+"test canonical correlation p_AE ~ p_UL (private), pair 2",0.7435842218518872
+"test canonical correlation p_AE ~ p_UL (private), pair 3",0.5946840107374414
+"test canonical correlation p_AE ~ p_UL (private), pair 4",0.5082522915904665
+"test canonical correlation p_AE ~ p_UL (private), pair 5",0.5229254932042046
+"test canonical correlation p_AE ~ p_UL (private), pair 6",0.3698207876668149
+"test canonical correlation p_AE ~ p_UL (private), pair 7",0.27856372681439806
+"test canonical correlation p_AE ~ p_UL (private), pair 8",0.1818945084453994
+"test canonical correlation p_AE ~ p_UL (private), pair 9",0.1369211618741939
+"test canonical correlation p_AE ~ p_UL (private), pair 10",0.09210751126794241
+"test canonical correlation p_AE ~ p_UL (private), pair 11",0.06717992014793545
+"test canonical correlation p_AE ~ p_UL (private), pair 12",0.02183508168703968
+"test canonical correlation c_AE ~ p_AE (within AE), pair 1",0.2881899693481344
+"test canonical correlation c_AE ~ p_AE (within AE), pair 2",0.2350586447010163
+"test canonical correlation c_AE ~ p_AE (within AE), pair 3",0.09140158512403071
+"test canonical correlation c_AE ~ p_AE (within AE), pair 4",0.08484156343955365
+"test canonical correlation c_AE ~ p_AE (within AE), pair 5",0.03017049152593147
+"test canonical correlation c_AE ~ p_AE (within AE), pair 6",-0.01921776648543373
+"test canonical correlation c_AE ~ p_AE (within AE), pair 7",0.045893937918208484
+"test canonical correlation c_AE ~ p_AE (within AE), pair 8",0.005127113713581889
+"test canonical correlation c_UL ~ p_UL (within UL), pair 1",0.28720557992814505
+"test canonical correlation c_UL ~ p_UL (within UL), pair 2",0.22331925962665797
+"test canonical correlation c_UL ~ p_UL (within UL), pair 3",0.2258795990764376
+"test canonical correlation c_UL ~ p_UL (within UL), pair 4",0.05695289000933299
+"test canonical correlation c_UL ~ p_UL (within UL), pair 5",0.008019489790652269
+"test canonical correlation c_UL ~ p_UL (within UL), pair 6",-0.022076389448695978
+"test canonical correlation c_UL ~ p_UL (within UL), pair 7",-0.00130690201843261
+"test canonical correlation c_UL ~ p_UL (within UL), pair 8",0.11064229327210144
+label R2 shared,0.3192352677722833
+label R2 unique AE (all - shared+private UL),0.06419679969737702
+label R2 unique UL (all - shared+private AE),0.25851723986123043
+log_label R2 shared,0.49062869544862786
+log_label R2 unique AE (all - shared+private UL),0.04342185620385153
+log_label R2 unique UL (all - shared+private AE),0.14463181788240054

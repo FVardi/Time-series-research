@@ -381,3 +381,192 @@ Result on Herning (9 Dec, W-MSE, seed 0; 2,640 training, 660 test sweeps), test 
   (UL), p_AE ~ p_UL 0.77, 0.51, although the HSIC term is small (0.04 at the end).
 So the trained representation is below the untrained encoder and far below the simple summary of the same input;
 the shared/private split is not achieved on Herning.
+
+## Diagnostic after step 2: `diagnostic_capacity.py` (D374)
+
+    uv run python studies/shared_private/diagnostic_capacity.py   # seconds; results/d374_diagnostic.csv
+
+Linear references at the JEPA's size, on the step 2 input's per-sweep mean + SD (54 numbers), harness ridge, 100 %
+labels. Test R² of ln h_rel (17 Dec, run in the cloud on copies of the two data files; the script reproduces it):
+- capacity: PCA-4 0.36, PCA-8 0.35, PCA-16 0.57, PCA-32 0.76, all 54 0.84; 8 per sensor (16) 0.56;
+- linear shared/private at 4 + 4 per sensor: shared (8) 0.37, private AE 0.11, private UL 0.07, all blocks (16)
+  0.52; CCA test canonical correlations of the 4 shared pairs 0.98, 0.89, 0.86, 0.75 (training: 5th 0.69, 6th 0.62);
+- for comparison (D355): JEPA all blocks 0.52 (shared 0.33, private AE 0.15, private UL 0.33), untrained 0.57.
+Reading: at 16 numbers per sweep no linear representation that does not see the label gets much beyond 0.57, and
+the exact linear shared/private split gets 0.52, the same as the JEPA. So the shortfall is mainly capacity: the film
+information beyond speed lies in low-variance directions (PCA-8 holds speed 0.90 but ln h_rel 0.35), and 16
+dimensions do not keep it; the JEPA objective does about as well as its linear counterpart. More than four shared
+directions are strongly correlated across the sensors, so a shared block of 4 per sensor is also on the small side.
+
+## Step 2 with larger blocks (D375)
+
+    uv run python studies/shared_private/jepa_herning.py wmse 8 12   # results/jepa_herning_third_wmse_c8p12*.csv
+
+D374 found the 4 + 4 blocks too small, so step 2 is rerun with 8 shared + 12 private per sensor (32 distinct
+dimensions, PCA-32's size); input, encoder, losses and training as D355. Comes before the temporal encoder, so the
+two changes can be told apart.
+
+Results (seed 0, test R² of ln h_rel; 4 + 4 in brackets):
+- shared 0.53 (0.33), private AE 0.39 (0.15), private UL 0.66 (0.33), shared + private UL 0.79 (0.47); at 10 %
+  labels shared + private UL 0.75; untrained encoder of the same size 0.75 (0.57); input mean + SD 0.84. The gain
+  is capacity: the trained blocks beat random features of the same size by at most 0.04.
+- all blocks at 100 % labels 0.45 (at 10 %: 0.77; load 0.30 vs 0.86): the probe breaks down, MAE worse too (0.56
+  vs 0.35). Likely cause (not checked): c and p are linearly near-identical on training sweeps (canonical
+  correlation 1.00), so their difference has almost no training variance; the CV picks a small alpha at 100 %
+  and the weight on that direction does not transfer to the test sweeps. The information split (unique AE/UL
+  negative) is therefore not interpretable from this run.
+- separation worse than 4 + 4: c ~ p canonical correlations AE 1.00, 0.97, 0.97, 0.94, ..., UL 1.00, 0.99, 0.99,
+  0.96, ...; p_AE ~ p_UL up to 0.88 (private blocks hold shared content); HSIC term 0.048 at the end (4 + 4:
+  0.042). Shared aligned (0.98-0.88 over all 8 pairs). RankMe c 2.6 / 2.2 of 8, p 3.4 / 3.4 of 12.
+- Reading (Claude): HSIC with one Gaussian kernel over the whole block does not detect a few copied directions
+  among many (each direction is a small part of the distance), so the separation term does not act on real data.
+
+## Linear separation term (D376)
+
+    uv run python studies/shared_private/jepa_herning.py wmse 8 12 linsep   # results/jepa_herning_third_wmse_c8p12_linsep*.csv
+
+Adds, per sensor, the sum of squared canonical correlations between c and p over the batch (cross-covariance of the
+separately whitened blocks) to HSIC, weight 1; about 0.37 for independent 8 × 12 blocks at batch 256. Blocks and
+everything else as D375.
+
+Results (seed 0, test R² of ln h_rel; D375 without the term in brackets):
+- separation works: c ~ p test canonical correlations AE 0.29, 0.24, 0.09, ... (1.00, 0.97, ...), UL 0.29, 0.22,
+  0.23, ... (1.00, 0.99, ...); `lin` 1.12 at the end (two sensors; ≈ 0.75 expected under independence); RankMe c
+  4.8 / 5.5 of 8, p 6.7 / 6.2 of 12 (2.6 / 2.2, 3.4 / 3.4).
+- probes: all blocks 0.80 at 100 % labels (0.45, broken), 0.78 at 10 %, 0.23 at 1 %; untrained encoder 0.75 / 0.73 /
+  0.37; input mean + SD 0.84 / 0.82 / 0.27. Trained beats untrained by 0.05 at 100 %, loses at 1 %.
+- information split now readable: ln h_rel shared 0.49, unique AE 0.04, unique UL 0.14; h_rel shared 0.32, unique AE
+  0.06, unique UL 0.26.
+- shared alignment weaker: c_AE ~ c_UL 0.94, 0.89, 0.85, 0.72, 0.72, 0.48, 0.31, 0.21 (all 8 ≥ 0.88 before); cross
+  loss 1.06 at the end (0.27).
+- new problem: the private blocks are correlated across the sensors, p_AE ~ p_UL 0.92, 0.74, 0.59, ...; speed is
+  split over c (0.52) and p (0.52; c + p_AE 0.94). Independence of c and p within a sensor does not keep
+  cross-sensor content out of p.
+
+## Separation between the private blocks (D377)
+
+    uv run python studies/shared_private/jepa_herning.py wmse 8 12 linsep privsep   # results/..._linsep_privsep*.csv
+
+Adds the same two terms as between c and p (normalised HSIC and the sum of squared canonical correlations, weight 1
+each) between p_AE and p_UL, so that what one sensor can predict of the other goes into the shared block; linear
+term about 0.56 for independent 12 × 12 blocks at batch 256. Everything else as D376.
+
+Results (seed 0; D376 without the term in brackets):
+- private blocks separated: p_AE ~ p_UL 0.24, 0.19, 0.11, ... (0.92, 0.74, 0.59, ...); `lin_pp` 0.51 at the end
+  (≈ 0.56 under independence); c ~ p AE 0.44, 0.27, ... (0.29, 0.24), UL 0.29, 0.18, ... (0.29, 0.22).
+- blocks now hold distinct conditions (test R², 100 % labels): shared speed 0.87 (0.52), private AE load 0.38 and
+  ln h_rel 0.06, private UL temperature 0.58; shared aligned in about 6 of 8 directions (0.95, 0.87, 0.75, 0.73,
+  0.71, 0.61, 0.41, 0.00; cf. D374's training CCA, 5th 0.69, 6th 0.62); RankMe c 4.4 / 4.3, p_AE 4.6, p_UL 7.4.
+- ln h_rel, all blocks 0.81 / 0.79 / 0.16 at 100 / 10 / 1 % labels (D376: 0.80 / 0.78 / 0.23); untrained encoder
+  0.75 / 0.73 / 0.37; input mean + SD 0.84 / 0.82 / 0.27. Split: shared 0.56, unique AE 0.03, unique UL 0.22
+  (h_rel: 0.40, 0.05, 0.23).
+- Reading (Claude): the decomposition now behaves as designed (speed shared, load AE-specific, temperature
+  UL-specific), but the trained encoder adds only 0.06 over random features of the same size, stays below the
+  input mean + SD and is worst of all at 1 % labels.
+
+## Nonlinear probe (D378) and temporal encoder (D379)
+
+    uv run python studies/shared_private/jepa_herning.py wmse 8 12 linsep privsep            # D377 again, + LightGBM
+    uv run python studies/shared_private/jepa_herning.py wmse 8 12 linsep privsep temporal   # temporal encoder
+
+Every run now also fits LightGBM (library defaults, as D325) next to ridge, and saves the sweep embeddings
+(`<stem>_embeddings.npz`). Question of D378: is the front end already the ceiling for the conditions (blocks,
+untrained encoder and input mean + SD close under LightGBM)? `temporal` (D379) replaces the per-window MLP with
+TS2Vec's official TSEncoder per sensor (1x1 band mixing, 10 dilated conv blocks over the 200 windows); for the
+private loss's context pass the target windows are zeroed and flagged in an extra mask channel. Losses, input and
+training as D377.
+
+Results (seed 0, test R² of ln h_rel at 100 / 10 % labels; LightGBM at 1 % is a constant prediction, R² -0.004,
+since 26 labelled sweeps leave no split with LightGBM's default of 20 sweeps per leaf):
+- D378, LightGBM, MLP encoder (D377's configuration): all blocks 0.913 / 0.760, untrained encoder 0.907 / 0.773,
+  input mean + SD 0.907 / 0.777, Paper 1's statistics 0.904 / 0.747 (ridge: 0.811, 0.751, 0.840, 0.774 at 100 %).
+  Every representation reaches the same ceiling, about 0.91, under a nonlinear probe: the front end (and Paper 1's
+  statistics) holds the same information about the film label, and the JEPA neither adds nor loses any; the gap
+  under ridge is linear readability. Shared block alone under LightGBM 0.832.
+- D379, temporal encoder: ridge all blocks 0.825 (MLP 0.811), untrained temporal encoder 0.818 (untrained MLP
+  0.751); LightGBM all blocks 0.888, untrained 0.906. Within-AE separation lost on the evaluated embeddings: c_AE ~
+  p_AE test 0.97, 0.94, 0.70 (MLP 0.44, 0.27), although `lin` ended at 1.05 for both sensors in training. Check on
+  the saved embeddings: c_AE ~ p_AE is 0.96 on the training sweeps and 0.97 in random batches of 256 too (sum of
+  squared canonical correlations 2.81 for AE alone), so the gap is between training mode and evaluation mode. Likely
+  cause (not tested): TS2Vec's dropout (0.1, on the encoder's output) adds noise independent between c and p in
+  training, which decorrelates low-variance directions after whitening; without dropout at evaluation those
+  directions are deterministic and correlated. Shared aligned in about 4 of 8 directions (0.93, 0.85, 0.80, 0.59);
+  RankMe c_AE 2.7.
+
+## Dropout off (D380) and the window-level shared block (D381)
+
+    uv run python studies/shared_private/jepa_herning.py wmse 8 12 linsep privsep temporal          # D380
+    uv run python studies/shared_private/jepa_herning.py wmse 8 12 linsep privsep temporal window   # D381
+
+D380: TS2Vec's output dropout off in the temporal encoder (D379's files renamed `*_temporal_dropout*`); the
+information split now also at 10 % labels. D381: a window block of 4 per window, used as its deviation from the
+sweep mean; AE's deviations at t-1..t+1 predict UL's at t (and the reverse) with a learned 1D convolution, W-MSE over
+all windows. Judged by window-level test canonical correlations d_AE ~ d_UL (trained vs untrained vs the input's own
+deviations) and a probe on the window blocks' SD per sweep, not by the film label (D378).
+
+Results (seed 0):
+- D380 (dropout off) restores the separation: c_AE ~ p_AE 0.33, 0.23 (with dropout 0.97, 0.94); RankMe c 6.1 / 6.3.
+  ln h_rel ridge at 10 / 100 % labels: all blocks 0.811 / 0.825, untrained 0.815 / 0.818, input mean + SD 0.820 /
+  0.840; LightGBM 0.754 / 0.875, 0.808 / 0.906, 0.777 / 0.907. Split ln h_rel at 10 %: shared 0.63, unique AE 0.03,
+  unique UL 0.17 (100 %: 0.65, 0.03, 0.16). Shared aligned in about 5 of 8 (0.94, 0.86, 0.83, 0.78, 0.62, ...).
+- D381 (window block): window-level test canonical correlations d_AE ~ d_UL trained 0.995, 0.989, 0.985, 0.982;
+  untrained 0.32, 0.07; input deviations 0.54, 0.14, 0.09, 0.08. Window loss 1.04 → 0.04. Window blocks' SD per
+  sweep: speed 0.73 (ridge). Sweep-level results as D380 (ln h_rel ridge 0.811 / 0.820). The 0.99 is suspected to be
+  a position code (D382), not synchronous events.
+
+## Position check for the window block (D382)
+
+    uv run python studies/shared_private/jepa_herning.py wmse 8 12 linsep privsep temporal window
+
+Adds d_AE ~ d_UL with UL from another sweep at the same window index, and the share of d's variance explained by
+window position (a planted position code gives 0.89 and 0.89).
+
+Results (seed 0): the window block is a position code. d_AE ~ d_UL trained 0.995, 0.990, 0.987, 0.983 within the
+same sweep and 0.995, 0.986, 0.984, 0.980 with UL from another sweep; window position explains 0.990 (AE) and 0.989
+(UL) of the test deviations' variance. The code spans the whole sweep (norm of the mean over sweeps about 0.9 at mid
+sweep, up to 1.5 for AE and 2.8 for UL at the ends; the sweep-specific part about 0.09). TS2Vec's receptive field
+(thousands of windows) reaches the zero padding from every window. The input's own deviations are real coupling:
+0.54 within the sweep, 0.04 across sweeps; untrained encoder 0.32 vs 0.06.
+
+## Local receptive field, interior windows (D383)
+
+    uv run python studies/shared_private/jepa_herning.py wmse 8 12 linsep privsep temporal          # depth 3, sweep level
+    uv run python studies/shared_private/jepa_herning.py wmse 8 12 linsep privsep temporal window   # + window block
+
+Temporal encoder depth 3 (receptive field ±30 windows); the window block, its loss and its diagnostics use only the
+interior windows 30..169, which cannot see the sweep's edges (checked: their outputs move exactly with a shifted
+input). Depth-10 runs kept as `*_temporal_depth10*`.
+
+Results (seed 0):
+- window block (`... temporal window`): window-level test canonical correlations d_AE ~ d_UL 0.810, 0.764, 0.751,
+  0.719 within the same sweep, 0.044, 0.046, 0.021, 0.017 with UL from another sweep; window position explains 0.017
+  (AE) and 0.015 (UL) of the deviations' variance: no position code. References on the same interior windows: input
+  deviations at lag 0 0.560, 0.149, 0.090, 0.078 (another sweep 0.027); untrained encoder 0.332, 0.032. Window loss
+  1.67 → 0.81. Window blocks' SD per sweep: speed 0.36 (ridge), ln h_rel 0.03.
+- sweep level with the window block: ln h_rel ridge at 10 / 100 % labels all blocks 0.834 / 0.847, untrained 0.813
+  / 0.825, input mean + SD 0.820 / 0.840 (the first run with the trained blocks above the input under ridge, by
+  0.01-0.014; one seed); LightGBM 0.765 / 0.899, 0.751 / 0.892, 0.777 / 0.907. Split ln h_rel at 10 %: shared 0.66,
+  unique AE 0.02, unique UL 0.16. Separation holds (c ~ p AE 0.33, UL 0.41; p_AE ~ p_UL 0.29).
+- depth 3 without the window block (`... temporal`): ln h_rel ridge 0.805 / 0.819, untrained 0.794 / 0.808; AE's c
+  and p not separated in one direction (c_AE ~ p_AE 0.94, then 0.21; `lin` 1.84 at the end, about 0.75 expected
+  under independence), UL separated (0.37).
+- Checks (D384, computed in a Claude Science notebook from the saved test embeddings and the input, not in this
+  script): (1) linear CCA between AE and UL input deviations with the same ±30-window context (all bands × 61 lags,
+  covariances over the training sweeps' interior windows, ridge 1e-3 relative): test 0.806, 0.756, 0.685, 0.684
+  (another sweep ≤ 0.036); lag-0 reproduces 0.560. The window block (0.810, 0.764, 0.751, 0.719) matches it on the
+  first two directions and exceeds it by 0.035-0.066 on the third and fourth: mostly linear structure, held in 4
+  dimensions instead of 1,647. (2) AE-UL cross-spectrum over the 140 interior windows (14.3 Hz resolution): the
+  block's first canonical pair has its cross-power at the lowest bin (14.3 Hz; 66-68 % below 30 Hz above 1000 rpm,
+  34 % below 1000 rpm), the same for every speed range; the input's own AE-UL cross-spectrum peaks near 3.8 × shaft
+  frequency (43, 86, 171 Hz for median ball-pass-like 32, 89, 158 Hz). So the window block holds slow common
+  fluctuations within the sweep (below about 30 Hz, not resolvable further in 70 ms), not the ball-pass modulation.
+  Likely reasons (not tested): the ±30-window receptive field smooths, slow components are the most predictable,
+  and the predictor's ±1-window lag cannot bridge the AE-UL phase offset of the modulation (D353).
+  Correction (same day): the measure in (2) was the magnitude of each sweep's cross-periodogram, which equals the
+  product of the two amplitude spectra, so it shows where both series have power, not coupling. Recomputed as
+  magnitude-squared coherence over the sweeps of each speed range (|mean A B*|² / (mean |A|² mean |B|²); no
+  coupling ≈ 1/n ≈ 0.005): window block 14 Hz 0.49 / 0.74 / 0.76 (<1000 / 1000-2000 / ≥2000 rpm), at the ball-pass
+  frequency 0.50 (29 Hz) / 0.25 (86 Hz) / 0.66 (157 Hz), median above 100 Hz 0.01-0.02; input 14 Hz 0.25 / 0.57 /
+  0.53, at ball pass 0.31 / 0.18 / 0.20, median above 100 Hz 0.05-0.16. So the block holds mostly slow common
+  fluctuations by power, but its ball-pass component is coupled more consistently than the input's (0.66 vs 0.20
+  above 2000 rpm); the input's own phase-consistent coupling is strongest at the lowest bin, not at the ball pass.

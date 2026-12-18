@@ -1,0 +1,71 @@
+representation,dims,target,r2
+input mean+SD both (54),54,ln h_rel,0.8395457659376748
+input mean+SD both (54),54,h_rel,0.6753279792201985
+input mean+SD both (54),54,speed,0.97208003207131
+input mean+SD both (54),54,temperature,0.8887774808862653
+input mean+SD both (54),54,load,0.9006372190164292
+input mean+SD AE (24),24,ln h_rel,0.6370815853121166
+input mean+SD AE (24),24,h_rel,0.49512053852311555
+input mean+SD AE (24),24,speed,0.9424802158936523
+input mean+SD AE (24),24,temperature,0.779446229535859
+input mean+SD AE (24),24,load,0.8375420215940094
+input mean+SD UL (30),30,ln h_rel,0.7475215364208284
+input mean+SD UL (30),30,h_rel,0.5282354590746914
+input mean+SD UL (30),30,speed,0.8940272036720769
+input mean+SD UL (30),30,temperature,0.7481536489567717
+input mean+SD UL (30),30,load,0.7361728945612702
+PCA-4 of input summary (both),4,ln h_rel,0.35549710259990175
+PCA-4 of input summary (both),4,h_rel,0.1909404417526155
+PCA-4 of input summary (both),4,speed,0.8940084806208154
+PCA-4 of input summary (both),4,temperature,0.3069436435405457
+PCA-4 of input summary (both),4,load,0.22436465270637418
+PCA-8 of input summary (both),8,ln h_rel,0.35112192739437265
+PCA-8 of input summary (both),8,h_rel,0.1891658698598484
+PCA-8 of input summary (both),8,speed,0.9025700738725231
+PCA-8 of input summary (both),8,temperature,0.3326382136256152
+PCA-8 of input summary (both),8,load,0.23688193572377658
+PCA-16 of input summary (both),16,ln h_rel,0.5688100323562475
+PCA-16 of input summary (both),16,h_rel,0.37057357614642183
+PCA-16 of input summary (both),16,speed,0.9237151421585187
+PCA-16 of input summary (both),16,temperature,0.6495727643536735
+PCA-16 of input summary (both),16,load,0.4837792592323906
+PCA-32 of input summary (both),32,ln h_rel,0.7621314989459199
+PCA-32 of input summary (both),32,h_rel,0.5786007919165261
+PCA-32 of input summary (both),32,speed,0.958150483049329
+PCA-32 of input summary (both),32,temperature,0.8113928981544516
+PCA-32 of input summary (both),32,load,0.775908938813433
+PCA-8 AE + PCA-8 UL (16),16,ln h_rel,0.5616450289360608
+PCA-8 AE + PCA-8 UL (16),16,h_rel,0.33982370368282777
+PCA-8 AE + PCA-8 UL (16),16,speed,0.9275537490959765
+PCA-8 AE + PCA-8 UL (16),16,temperature,0.6771049180179829
+PCA-8 AE + PCA-8 UL (16),16,load,0.6735401993498565
+"CCA shared (c_AE + c_UL, 8)",8,ln h_rel,0.37437901430604426
+"CCA shared (c_AE + c_UL, 8)",8,h_rel,0.22732898562971426
+"CCA shared (c_AE + c_UL, 8)",8,speed,0.9045066974282719
+"CCA shared (c_AE + c_UL, 8)",8,temperature,0.6109916122415211
+"CCA shared (c_AE + c_UL, 8)",8,load,0.7671038651006709
+CCA private AE (4),4,ln h_rel,0.10759195955124667
+CCA private AE (4),4,h_rel,0.10031971096507175
+CCA private AE (4),4,speed,0.003996285815859424
+CCA private AE (4),4,temperature,0.04533886448922986
+CCA private AE (4),4,load,0.04736529218140073
+CCA private UL (4),4,ln h_rel,0.06842828003568813
+CCA private UL (4),4,h_rel,0.05328286819244177
+CCA private UL (4),4,speed,0.016685286537005073
+CCA private UL (4),4,temperature,0.008538491056333974
+CCA private UL (4),4,load,0.0016407607881006037
+CCA shared + private AE (12),12,ln h_rel,0.48953958799555675
+CCA shared + private AE (12),12,h_rel,0.34183229755162037
+CCA shared + private AE (12),12,speed,0.9180605859452337
+CCA shared + private AE (12),12,temperature,0.655500350485698
+CCA shared + private AE (12),12,load,0.8102765477922436
+CCA shared + private UL (12),12,ln h_rel,0.4318335768428745
+CCA shared + private UL (12),12,h_rel,0.2790346353564076
+CCA shared + private UL (12),12,speed,0.920040893505303
+CCA shared + private UL (12),12,temperature,0.6183027940017958
+CCA shared + private UL (12),12,load,0.7728200980105553
+CCA all blocks (16),16,ln h_rel,0.5146568825224107
+CCA all blocks (16),16,h_rel,0.3657667251973309
+CCA all blocks (16),16,speed,0.9302070356841485
+CCA all blocks (16),16,temperature,0.6578680744737786
+CCA all blocks (16),16,load,0.8170694539572831

@@ -123,11 +123,24 @@ Entries are not edited afterwards, except their status: a replaced decision is m
 | D364 | 2026-12-09 | Paper 1 SHAP: tuned LightGBM, TreeSHAP on test sweeps, summed per D347 cluster (and its AE/UL members) and per sensor | Accepted |
 | D365 | 2026-12-09 | Paper 1 SHAP also for the AE-only and UL-only tuned models | Accepted |
 | D366 | 2026-12-10 | Measured speed for the whole `herning_lubricant` dataset (harness label, study speed covariates); the September run keeps D55's command speed | Accepted |
-| D367 | 2026-12-11 | OE microphones vs AE/UL (`eda/herning/oe_microphone_eda.ipynb`): captures paired with the next sweep; Paper 1's 14 statistics at octave bands, microphones 32 kHz down 6 octaves + broadband 0.5-32 kHz; Paper 1's correlations and split/probes, each sensor alone | Accepted |
+| D367 | 2026-12-11 | OE microphones vs AE/UL (`eda/herning/oe_microphone_eda.ipynb`): captures paired with the next sweep; Paper 1's 14 statistics at octave bands, microphones 32 kHz down 6 octaves + broadband 0.5-32 kHz; Paper 1's correlations and split/probes, each sensor alone | Accepted; AE/UL inputs by D372 |
 | D368 | 2026-12-11 | OE microphone notebook: AE/UL also as the mean of each statistic over the 9 sweeps nearest the pair (same run and setpoints; `AE9`, `UL9`); conditional ρ with speed and temperature in strata of ≥5 pairs (Paper 1: 10), load left out | Accepted; averaging superseded by D369 |
 | D369 | 2026-12-11 | OE microphone notebook: AE/UL averaged over the partner sweep's own visit of its setpoints (≤5 sweeps; `AE_visit`, `UL_visit`) instead of the 9 nearest sweeps, which copied rows between pairs | Accepted |
 | D370 | 2026-12-11 | OE microphone notebook: Paper 1's held-out temperature steps and loads (`holdout.py`) on the pairs, six datasets alone, all training labels, pooled scores | Accepted |
 | D371 | 2026-12-11 | OE microphone notebook: probes for measured speed and housing temperature (random split, six datasets); AE+UL, AE+mic, UL+mic, AE+UL+mic (AE_visit, UL_visit, mic_mch) on the random split and both held-out schemes | Accepted |
+| D372 | 2026-12-16 | OE microphone notebook: AE/UL only as the visit means (`AE_visit`, `UL_visit`, D369); single-sweep AE/UL dropped, four datasets | Accepted |
+| D373 | 2026-12-16 | OE microphone notebook: SHAP per sensor and per cluster of redundant statistics (1 − \|Spearman ρ\|, Ward, K by silhouette) instead of the D347 condition profile | Accepted |
+| D374 | 2026-12-17 | Shared-private study: diagnostic after step 2, linear references at the JEPA's size on the step 2 input (per-sweep mean + SD): PCA to 4/8/16/32 dims and 8 per sensor (capacity); CCA shared (4 per sensor) + PCA of the residual as private (4 per sensor); harness ridge, 100 % labels (`diagnostic_capacity.py`) | Accepted |
+| D375 | 2026-12-18 | Shared-private study, step 2 with larger blocks: 8 shared + 12 private per sensor (block sizes on the command line, `jepa_herning.py wmse 8 12`); input (D355), encoder, losses and training unchanged; before the temporal encoder | Accepted |
+| D376 | 2026-12-18 | Shared-private study: linear separation term added to HSIC (`linsep`): per sensor the sum of squared canonical correlations between c and p over the batch (cross-covariance of the separately whitened blocks), weight 1; run with 8 + 12 blocks, everything else as D375 | Accepted |
+| D377 | 2026-12-18 | Shared-private study: separation also between the private blocks p_AE and p_UL (`privsep`): normalised HSIC (weight 1) + sum of squared canonical correlations (weight 1), as D341/D376 for c and p; run with 8 + 12 blocks and `linsep`, everything else as D376 | Accepted |
+| D378 | 2026-12-18 | Shared-private study: nonlinear probe next to ridge in `jepa_herning.py` (LightGBM, library defaults, as D325) on every representation, label fraction and target; sweep embeddings saved (`_embeddings.npz`); D377's configuration rerun to get it | Accepted |
+| D379 | 2026-12-18 | Shared-private study: temporal encoder (`temporal`): TS2Vec's official TSEncoder per sensor (1x1 band mixing, 10 dilated conv blocks, hidden 64, kernel 3), input bands + mask channel, target windows zeroed in the context pass, targets from the unmasked sweep; losses (sweep level), input (D355) and training as D377 | Accepted |
+| D380 | 2026-12-18 | Shared-private study: TS2Vec's output dropout (0.1) off in the temporal encoder (separation was met in training mode only, c_AE ~ p_AE 0.96 at evaluation); D379's results kept as `*_temporal_dropout*`; information split also at 10 % labels (ridge) in every run | Accepted |
+| D381 | 2026-12-18 | Shared-private study: window-level shared block (`window`): 4 per window, used as its deviation from the sweep mean; AE's whitened deviations at t-1..t+1 predict UL's at t through a learned 1D convolution (kernel 3) and the reverse, W-MSE over all windows, weight 1; diagnostics: window-level test canonical correlations (trained, untrained, input deviations), probe on the window blocks' SD per sweep | Accepted |
+| D382 | 2026-12-18 | Shared-private study: position check for the window block — canonical correlations of d_AE with d_UL from another sweep at the same window index, and the share of d's variance explained by window position; test deviations saved | Accepted |
+| D383 | 2026-12-18 | Shared-private study: temporal encoder depth 3 (receptive field 61 windows, ±30) instead of TS2Vec's 10; window block, its loss and diagnostics on the interior windows 30..169 only, which cannot see the sweep's edges; depth-10 runs kept as `*_temporal_depth10*` | Accepted |
+| D384 | 2026-12-18 | Shared-private study: checks of the D383 window block — linear CCA with the same ±30-window context as reference, and the AE-UL cross-spectrum over the sweep by speed range (computed outside the repo script) | Accepted |
 
 ## Entries
 
@@ -1377,7 +1390,7 @@ the studies. The September run (`herning`) keeps D55.
 studies are from the command speed until rerun.
 
 ## D367 — OE microphones against AE and UL in Paper 1's pipeline (2026-12-11)
-**Status:** Accepted
+**Status:** Accepted; single-sweep AE/UL replaced by the visit means (D372)
 **Context:** The scope files also hold OE captures from two microphones (machine, ambient; 80 kHz, 0.93 s, about one
 per 5 min, not simultaneous with the sweeps). Do they carry the film-thickness information that AE and UL carry?
 **Decision (user: grid, band range, split; own choices, stated: pairing, broadband):** Paper 1's 9 runs; each running
@@ -1435,3 +1448,226 @@ probes). (2) the singles and AE+UL, AE+mic, UL+mic, AE+UL+mic, features side by 
 both held-out schemes (D370), h_rel and ln h_rel; gain = R² of a combination minus that of its best member.
 **Alternatives:** single-sweep AE/UL in the combinations; the ambient microphone; held-out schemes for the condition probes.
 **Consequences:** `eda/herning/oe_microphone_eda.ipynb` (last section).
+
+## D372 — OE microphones: AE/UL only from the capture's visit (2026-12-16)
+**Status:** Accepted
+**Context:** D367-D371 compared the microphones with single-sweep AE/UL (the partner sweep, 0.1 s) and with the
+visit means (D369). The capture is recorded within the partner sweep's visit (same setpoints, seconds before it).
+**Decision (user):** AE and UL are used only as the mean of each statistic over the sweeps of that visit (`AE_visit`,
+`UL_visit`): the sweeps recorded at the same visit as the microphone capture. Single-sweep AE/UL dropped; four
+datasets (AE_visit, UL_visit, mic_mch, mic_amb) in every step.
+**Alternatives:** keeping single-sweep AE/UL as a reference (D367-D371).
+**Consequences:** `eda/herning/oe_microphone_eda.ipynb`; results of the remaining datasets unchanged.
+
+## D373 — OE microphones: SHAP grouped by sensor and by clusters of redundant statistics (2026-12-16)
+**Status:** Accepted
+**Context:** Single-statistic SHAP (Paper 1's TreeSHAP, D364) splits credit among correlated statistics, so a sensor
+with many redundant statistics looks weaker than one with a single clean statistic. Paper 1 groups SHAP by its
+condition-profile clusters (D347), but on the 1,427 microphone pairs the load and oil strata hold 1-3 pairs (D368).
+**Decision (user):** cluster the 252 statistics of AE, UL and `mic_mch` by redundancy: distance 1 − |Spearman ρ| between
+statistics over all pairs, Ward linkage (scikit-learn's recipe for correlated features), K by the highest mean silhouette
+on the same distances over K = 2-12 (Paper 1's range). Group importance (D364's mean |sum of SHAP|) per cluster in the
+singles AE, UL, mic and in AE+UL+mic, per sensor in AE+UL+mic, and per cluster and sensor within AE+UL+mic. Own
+choices, stated: LightGBM with library defaults (D325) on the random split (seed 0); targets speed, temperature,
+ln h_rel; sensor share = sensor importance / sum over the three sensors.
+**Alternatives:** D347's profile reduced to speed and temperature (plus marginal load); both clusterings side by side.
+**Consequences:** `eda/herning/oe_microphone_eda.ipynb` (last section). The silhouette still rises at K = 12 (0.28), so K
+sits at the range's edge; a wider range would give more, smaller clusters.
+
+## D374 — Shared-private study: capacity vs objective after step 2 (2026-12-17)
+**Status:** Accepted
+**Context:** Step 2 on Herning (D355) was negative: all blocks (16 numbers per sweep) 0.52 on ln h_rel, the untrained
+encoder 0.57, ridge on the input's mean + SD (54 numbers) 0.84. Three candidate reasons: too few dimensions, a
+cross-sensor objective that rewards speed, HSIC that does not bite.
+**Decision (user: run it; settings own choices):** linear references on the same input summary, fitted on the
+training sweeps: PCA to 4, 8, 16, 32 dimensions and 8 per sensor (capacity); CCA between the sensors' summaries for
+the shared part (4 directions per sensor) and the top 4 principal components of each sensor's residual for the
+private part (the JEPA's block sizes). Harness ridge, 100 % labels, test R² for ln h_rel, h_rel, speed,
+temperature, load.
+**Alternatives:** larger JEPA blocks directly; private part by within-sweep predictability (as synthetic.py).
+**Consequences:** `studies/shared_private/diagnostic_capacity.py`, results/d374_diagnostic.csv; README.
+
+## D375 — Shared-private study: step 2 with larger blocks (2026-12-18)
+**Status:** Accepted
+**Context:** D374: the JEPA's 4 + 4 blocks per sensor are the main limit (exact linear shared/private at 4 + 4 gives
+0.52 on ln h_rel, as the JEPA; PCA-32 0.76, all 54 input numbers 0.84). More than four shared directions are strongly
+correlated across the sensors (training canonical correlations 5th 0.69, 6th 0.62).
+**Decision (user: sizes and order as suggested by Claude):** rerun step 2 with 8 shared + 12 private per sensor
+(8 + 12 + 12 = 32 distinct dimensions, PCA-32's size). Block sizes are now command-line arguments of
+`jepa_herning.py` (default 4 + 4, D355's file names); other sizes add `_c<k>p<k>` to the result files. Everything
+else unchanged: D355's input (1/3-octave log power, 0.5 ms windows, Paper 1's ranges), per-window MLP with hidden
+width 64, mean pooling, W-MSE, identity private predictor, HSIC, training. Done before, and separately from, the
+temporal encoder (1×1 band mixing + 1D convolutions over windows, user 18 Dec), so a gain can be attributed to
+capacity or to temporal structure (D263).
+**Alternatives:** the temporal encoder first or both together (gain not attributable); other sizes (e.g. 6 shared);
+a wider hidden layer (not changed: one refinement at a time).
+**Consequences:** `jepa_herning.py` (block sizes as arguments); results/jepa_herning_third_wmse_c8p12*.csv; README.
+Open before the temporal encoder: UL's 1/3-octave bands below about 10 kHz have bandwidth × window length below 1 at
+0.5 ms (lowest band 0.08), so their per-window power is mostly estimation noise; fine for sweep means, not for
+window-level structure. The UL grid (e.g. the 3.2 kHz bandwidth floor) is to be settled before that swap.
+
+## D376 — Shared-private study: linear separation term (2026-12-18)
+**Status:** Accepted
+**Context:** D375 (8 + 12 blocks): c and p linearly near-identical in both sensors (top test canonical correlation
+1.00), private blocks correlated across the sensors (up to 0.88), while the HSIC term ended at 0.048; the trained
+blocks beat an untrained encoder of the same size by at most 0.04. Reading: HSIC with one Gaussian kernel over the
+whole block (median bandwidth) does not register a few copied directions among 8-12.
+**Decision (user: fix separation before the temporal encoder; the term and weight as suggested by Claude):** add
+SEP_LIN × Σ_sensors ‖Ŵ_cᵀ Ŵ_p / (B − 1)‖²_F, with Ŵ_c, Ŵ_p the batch-whitened c and p (W-MSE's Cholesky whitening),
+which is the sum of their squared canonical correlations over the batch (checked numerically; under independence
+about K_SHARED·K_PRIVATE/B ≈ 0.37 at 8 × 12 and B = 256, not 0). HSIC kept for nonlinear dependence. SEP_LIN = 1
+(own choice, as SEP). Switch `linsep` on the command line (`jepa_herning.py wmse 8 12 linsep`); the term is logged
+in every run (column `lin`). Blocks 8 + 12, input and everything else as D375.
+**Alternatives:** D-JEPA's mean squared linear cross-correlation of unwhitened blocks (scale-dependent); HSIC per
+pair of dimensions or with several bandwidths; a larger SEP weight on HSIC alone.
+**Consequences:** `jepa_herning.py`; results/jepa_herning_third_wmse_c8p12_linsep*.csv; README.
+
+## D377 — Shared-private study: separation between the private blocks (2026-12-18)
+**Status:** Accepted
+**Context:** D376 separated c and p within each sensor (top canonical correlation 0.29), but the private blocks are
+correlated across the sensors (p_AE ~ p_UL 0.92, 0.74, 0.59, ...) and speed is split over c and p (0.52 each, 0.94
+together). Independence within a sensor does not keep cross-sensor content out of the private blocks.
+**Decision (user: add the term; HSIC and linear as suggested by Claude):** with `privsep`, add between p_AE and p_UL
+the same two terms used between c and p: normalised HSIC (weight SEP = 1, D341) and the sum of squared canonical
+correlations over the batch (weight SEP_LIN = 1, D376; about K_PRIVATE²/B ≈ 0.56 under independence at 12 × 12,
+B = 256). Reason for both: the model defines the private blocks as independent, nonlinear dependence included, and
+one rule for every pair that must be independent; on Herning the linear term is expected to do most of the work
+(whole-block HSIC barely acted, D375). Both terms logged in every run (`sep_pp`, `lin_pp`). Run:
+`jepa_herning.py wmse 8 12 linsep privsep`; everything else as D376.
+**Alternatives:** linear term only; also c_AE vs p_UL and c_UL vs p_AE (implied approximately when c_AE ≈ c_UL and
+c ⊥ p within each sensor, so not added).
+**Consequences:** `jepa_herning.py`; results/jepa_herning_third_wmse_c8p12_linsep_privsep*.csv; README.
+
+## D378 — Shared-private study: nonlinear probe and saved embeddings (2026-12-18)
+**Status:** Accepted
+**Context:** After D377 the blocks reproduce the conditions about as well as ridge on the input mean + SD (speed
+0.96 vs 0.97, temperature 0.87 vs 0.89, load 0.88 vs 0.90) and beat an untrained encoder of the same size by 0.06
+on ln h_rel. h_rel is a deterministic function of speed, temperature, load and oil, so the question is whether the
+front end is already the ceiling and the linear probe the limit (LightGBM on Paper 1's statistics: 0.94 on h_rel).
+**Decision (user: run the check; probe settings from D325):** `jepa_herning.py` fits LightGBM (LGBMRegressor with
+the library's defaults, random_state 0, as studies/sensor_complementarity/lightgbm_probe.py) next to the harness
+ridge on every representation (blocks, untrained encoder, input mean + SD, Paper 1's statistics), label fraction and
+target; column `probe` in the probe table; the information split stays on ridge. Sweep embeddings (trained and
+untrained, train and test) are saved to `<stem>_embeddings.npz`, so later probes need no retraining. Run D377's
+configuration again (`wmse 8 12 linsep privsep`), which overwrites its files with the same ridge numbers (up to
+GPU nondeterminism) plus LightGBM.
+**Alternatives:** tuned LightGBM (D363); kNN or an MLP probe.
+**Consequences:** `jepa_herning.py`; README.
+
+## D379 — Shared-private study: temporal encoder (2026-12-18)
+**Status:** Accepted
+**Context:** User (18 Dec): per-sensor encoder over bands × windows, a 1x1 band-mixing layer first, then standard 1D
+convolutions over the windows; input masking with zeroed target windows and a mask channel for the within-sweep
+private prediction. Built after the block size (D375) and separation (D376, D377) changes, one change at a time.
+**Decision (user: the design and the go-ahead; Claude: the standard pieces):** with `temporal`, each sensor's encoder
+is TS2Vec's official TSEncoder (external/ts2vec/models/encoder.py; its input projection is the 1x1 band mixing, then
+10 dilated convolution blocks, hidden width 64, kernel 3, dropout 0.1 — TS2Vec's defaults), output K_SHARED +
+K_PRIVATE per window; TS2Vec's own random latent masking off (mask='all_true'). Input per window: the bands plus a
+mask channel (1 = masked). Context pass of the private loss: the target windows (TS-JEPA's random 70 % per sweep,
+as before) zeroed and flagged; the target set's p and every other embedding (sweep means, shared block, evaluation)
+from the unmasked sweep, as TS-JEPA's target encoder sees the whole series. Checked: masked windows have no effect on
+the context pass. Losses stay at sweep level (D377), input stays D355's (Claude's suggestion, option 1: the band
+mixing pools the noisy narrow UL bands; front end changed only if the temporal encoder shows UL is the limit),
+blocks 8 + 12, training as before. Window-level losses (shared, private) are the next step, not part of this one.
+**Alternatives:** TS2Vec's NaN path (zeroing after the projection, no mask channel); target from a context-zeroed
+pass; a shallower plain convolution stack; UL with longer windows or fewer bands.
+**Consequences:** `jepa_herning.py`; results/jepa_herning_third_wmse_c8p12_linsep_privsep_temporal*; README.
+
+## D380 — Shared-private study: dropout off in the temporal encoder; split at 10 % labels (2026-12-18)
+**Status:** Accepted
+**Context:** D379: within-AE separation held in training (`lin` 1.05 for both sensors) but not at evaluation (c_AE ~
+p_AE 0.97 on the test sweeps, 0.96 on the training sweeps and 0.97 in batches of 256, all in evaluation mode).
+TS2Vec's TSEncoder applies dropout (0.1) to its output in training only; its noise is independent between c and p
+and, after whitening, can hide their dependence in low-variance directions (explanation not tested yet; the rerun
+tests it). Under LightGBM every representation reaches about 0.91 on ln h_rel (D378), so the film label cannot
+judge the encoder; the user also wants the ridge at 10 % labels used.
+**Decision (user):** the temporal encoder's output dropout is replaced by the identity (departs from TS2Vec's
+default; checked: training and evaluation outputs now equal). The D379 run's files are renamed
+`*_temporal_dropout*`; `temporal` now means without dropout. The information split (shared, unique AE, unique UL) is
+computed from the ridge probes at 10 % as well as 100 % labels in every run; the probe tables already hold ridge at
+1, 10 and 100 %.
+**Alternatives:** keep the dropout and compute the separation terms on two passes; separation in evaluation mode.
+**Consequences:** `jepa_herning.py`; results renamed; README.
+
+## D381 — Shared-private study: window-level shared block (2026-12-18)
+**Status:** Accepted
+**Context:** User's two-scale aim (17 Dec): shared information also at window level (synchronous events). Build
+order (D263): sweep c, p (done) → window shared → window private. The film label cannot judge this block (D378), so
+it is judged by window-level diagnostics. Coupling in the input (D351, D353): weak on average (r(0) significant in 23
+% of sweeps, median 0.055), cross peak at 0 to +0.5 ms at low speed, ball-pass-like modulation.
+**Decision (user: go ahead; settings Claude's, own choices, simplest first):** with `window`, the encoder outputs a
+third block w of K_WINDOW = 4 per window (own choice: weak coupling). It is used only as d_t = w_t − mean_t(w_t), its
+deviation from the sweep mean, so it cannot hold the sweep's state, which c carries and which would make window
+prediction trivial. Loss: AE's batch-whitened d at windows t−1, t, t+1 predicts UL's whitened d at t through a
+learned linear map (1D convolution, kernel 3: ±0.5 ms covers the coupling peak), and the reverse; W-MSE whitening
+over all windows of the batch (B × 200 rows); weight 1 as the sweep-level cross term; W-MSE only. No separation term
+for w (its sweep mean is zero by construction, so it has no sweep-level dependence on c or p). Diagnostics: test
+canonical correlations between d_AE and d_UL at lag 0 over all test windows (fitted on training windows) for the
+trained and the untrained encoder and for the input's own deviations from the sweep mean (AE bands vs UL bands, the
+linear reference); a probe on the window blocks' SD over windows per sweep and sensor (their activity).
+**Alternatives:** window block as the deviation of c itself (no extra block); a wider lag window or a learned delay
+(CardioState-JEPA); a separation term between d and the per-window c, p; more window dimensions.
+**Consequences:** `jepa_herning.py`; results/..._temporal_window*; README.
+
+## D382 — Shared-private study: position check for the window block (2026-12-18)
+**Status:** Accepted
+**Context:** D381 run: window-level test canonical correlations d_AE ~ d_UL 0.995, 0.989, 0.985, 0.982 for the
+trained encoder, against 0.54, 0.14, 0.09, 0.08 for the input's own deviations and 0.32 for the untrained encoder;
+the window loss fell from 1.04 to 0.04. Too high for noisy window powers. Suspected shortcut: TS2Vec's 10 dilated
+layers reach the zero padding at the sweep's edges from every window, so the output can encode the window's
+position; a function of position is identical in both sensors and survives subtracting the sweep mean.
+**Decision (user: run the check; Claude: the check):** in the window diagnostics, also (1) canonical correlations of
+d_AE with d_UL taken from the next sweep at the same window index (np.roll over sweeps), for trained, untrained and
+input deviations: a pure position code stays high, synchronous events drop to about 0; (2) per sensor, the share of
+the test deviations' variance explained by the window index alone (variance of the mean over sweeps at each index /
+total). Checked on a planted code (four sine functions of position times a sweep amplitude, plus noise): another
+sweep 0.89, position share 0.89. Test deviations saved in the embeddings file (`test_d_AE`, `test_d_UL`). No change
+to the method; rerun `... temporal window`.
+**Alternatives:** go straight to a fix (local receptive field and loss on interior windows only, or centring over
+sweeps at each window index).
+**Consequences:** `jepa_herning.py`; README.
+
+## D383 — Shared-private study: local receptive field and interior windows for the window block (2026-12-18)
+**Status:** Accepted
+**Context:** D382 run: the window block is a position code. d_AE ~ d_UL 0.995 also with UL from another sweep,
+window position explains 0.99 of its variance, every test sweep follows the same stepped curve. With depth 10 the
+encoder's receptive field (8,189 windows) reaches the zero padding at both sweep edges from every window, so each
+window can encode its position, which is identical in AE and UL. The input's own window deviations show real
+coupling: 0.54 within the sweep, 0.04 across sweeps.
+**Decision (user: depth 3 as suggested by Claude):** the temporal encoder uses depth 3 (TSEncoder's `depth`;
+departs from TS2Vec's default 10): blocks 0..3 with two kernel-3 convolutions at dilation 2^i each, receptive field
+61 windows (±30 windows, ±15 ms; covers one ball-pass period above about 520 rpm). The window block is used only on
+the interior windows 30..169 (140 of 200), whose receptive field stays inside the sweep: its deviation is taken from
+the interior windows' mean, and the window loss, the window-level canonical correlations (input deviations on the
+same windows), the position check and the window-SD probe use these windows only. Checked: for interior windows the
+encoder's output moves exactly with a shifted input (difference 0.0), an edge window's does not (0.17). Sweep-level
+blocks still average over all 200 windows (a pure position code averages to a constant there). Runs with depth 10
+(D380, D382) renamed `*_temporal_depth10*`; `temporal` now means depth 3. Rerun both `... temporal` (sweep level
+with the new depth) and `... temporal window`.
+**Alternatives:** depth 2 (±14 windows, 172 interior windows); subtracting the mean over sweeps at each window index
+(leaves a code whose amplitude depends on the sweep); circular padding (the seam is a position marker shared by both
+sensors).
+**Consequences:** `jepa_herning.py`; results renamed; README.
+
+## D384 — Shared-private study: checks of the window block (2026-12-18)
+**Status:** Accepted
+**Context:** D383: the window block's AE-UL test canonical correlations (0.81, 0.76, 0.75, 0.72) exceed the lag-0
+input reference (0.56, 0.15), but the encoder sees ±30 windows of context and the reference none; and it is not
+known what the shared content is.
+**Decision (user: run the checks; settings Claude's):** (1) linear CCA between AE and UL input deviations (same
+standardisation, interior windows, deviation from the interior mean) with each window's ±30 neighbours (all bands ×
+61 lags; covariances accumulated over the training sweeps; ridge 1e-3 × mean variance), tested on the test sweeps
+and against UL from another sweep. (2) Per test sweep the magnitude of the AE-UL cross-spectrum over the interior
+windows (Hann, 14.3 Hz resolution) of the window block's first canonical pair and of the input's band-mean
+deviations, normalised per sweep, averaged by measured speed (<1000, 1000-2000, ≥2000 rpm). Computed in a Claude
+Science notebook from the saved test embeddings and the input files, not in `jepa_herning.py`.
+**Results:** (1) 0.806, 0.756, 0.685, 0.684 (another sweep ≤ 0.036): the block matches linear-with-context on two
+directions, exceeds it by 0.035-0.066 on two. (2) Block cross-power at the lowest bin (14.3 Hz) for every speed
+range; input cross-power peaks near 3.8 × shaft frequency. The block holds slow common fluctuations, not the
+ball-pass-like modulation.
+**Correction (same day):** the cross-spectrum magnitude per sweep equals the product of the two amplitude spectra,
+so it shows co-located power, not coupling. Recomputed as magnitude-squared coherence over the sweeps of each
+speed range: the block's ball-pass component is coherent (0.66 at 157 Hz above 2000 rpm; input 0.20), though small
+in power; the input's coherence is highest at the lowest bin (0.53-0.57 above 1000 rpm). Numbers in the README.
+**Consequences:** README; figure window_block_cross_spectrum.png sent in chat (shows the product spectrum, not
+coherence).
